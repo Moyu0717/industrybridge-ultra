@@ -1,0 +1,333 @@
+{
+ "id": "student",
+ "title": "a student",
+ "question": "Find AI hackathons in Malaysia I can join as a student.",
+ "recorded_at": "2026-12-25T05:29:11.006Z",
+ "answer": "**AI‑focused hackathons you can join as a student (Malaysia)**  \n\n| Hackathon | Organiser | Registration deadline | Format | Team size |\n|---|---|---|---|---|\n| Agentic AI for SMEs Challenge | Melaka Factory Futures Network | 25 Jan 2027 | Online | 2‑4 members |\n| Melaka Smart Factory AI Sprint 2027 | Melaka Factory Futures Network | 20 Jan 2027 | Hybrid (Melaka) | 3‑4 members |\n\nAll listed events are currently open for student sign‑ups. Good luck!",
+ "events": [
+  {
+   "t": 130,
+   "phase": "start",
+   "kind": "run",
+   "id": "s3",
+   "origin": "127.0.0.1:8102",
+   "status": "running",
+   "wall": 1798176543693,
+   "input": "Find AI hackathons in Malaysia I can join as a student."
+  },
+  {
+   "t": 135,
+   "phase": "start",
+   "kind": "agent",
+   "id": "s4",
+   "parent": "s3",
+   "origin": "127.0.0.1:8102",
+   "agent": "concierge",
+   "status": "running",
+   "network": "industrybridge",
+   "wall": 1798176543698
+  },
+  {
+   "t": 137,
+   "phase": "start",
+   "kind": "model_call",
+   "id": "s5",
+   "parent": "s4",
+   "origin": "127.0.0.1:8102",
+   "status": "running",
+   "wall": 1798176543700
+  },
+  {
+   "t": 1773,
+   "phase": "end",
+   "kind": "model_call",
+   "id": "s5",
+   "parent": "s4",
+   "origin": "127.0.0.1:8102",
+   "status": "ok",
+   "durationMs": 1636,
+   "respModel": "openai/gpt-oss-120b",
+   "wall": 1798176545336,
+   "toolCalls": [
+    "program_scout"
+   ]
+  },
+  {
+   "t": 1774,
+   "phase": "note",
+   "kind": "plan",
+   "parent": "s4",
+   "origin": "127.0.0.1:8102",
+   "agent": "concierge",
+   "wall": 1798176545337,
+   "next": [
+    "answer"
+   ]
+  },
+  {
+   "t": 1775,
+   "phase": "start",
+   "kind": "tool",
+   "id": "s8",
+   "parent": "s4",
+   "origin": "127.0.0.1:8102",
+   "status": "running",
+   "tool": "program_scout",
+   "toolKind": "agent",
+   "wall": 1798176545338,
+   "args": {
+    "request": "AI hackathon Malaysia student join"
+   }
+  },
+  {
+   "t": 1776,
+   "phase": "start",
+   "kind": "agent",
+   "id": "s9",
+   "parent": "s8",
+   "origin": "127.0.0.1:8102",
+   "agent": "program_scout",
+   "status": "running",
+   "network": "industrybridge",
+   "wall": 1798176545339
+  },
+  {
+   "t": 1778,
+   "phase": "note",
+   "kind": "gate",
+   "parent": "s9",
+   "peerOrigin": "iobdfmahakcpimtktvbv.supabase.co",
+   "wall": 1798176545341,
+   "target": "mcp",
+   "state": "asked"
+  },
+  {
+   "t": 2183,
+   "phase": "note",
+   "kind": "gate",
+   "parent": "s9",
+   "peerOrigin": "iobdfmahakcpimtktvbv.supabase.co",
+   "wall": 1798176545747,
+   "target": "mcp",
+   "state": "decided",
+   "decision": "always",
+   "why": ""
+  },
+  {
+   "t": 2665,
+   "phase": "start",
+   "kind": "model_call",
+   "id": "s18",
+   "parent": "s9",
+   "origin": "127.0.0.1:8102",
+   "status": "running",
+   "wall": 1798176546228
+  },
+  {
+   "t": 3672,
+   "phase": "end",
+   "kind": "model_call",
+   "id": "s18",
+   "parent": "s9",
+   "origin": "127.0.0.1:8102",
+   "status": "ok",
+   "durationMs": 1007,
+   "respModel": "openai/gpt-oss-120b",
+   "wall": 1798176547235,
+   "toolCalls": [
+    "mcp_search_programs"
+   ]
+  },
+  {
+   "t": 3673,
+   "phase": "note",
+   "kind": "plan",
+   "parent": "s9",
+   "origin": "127.0.0.1:8102",
+   "agent": "program_scout",
+   "wall": 1798176547236,
+   "next": [
+    "answer"
+   ]
+  },
+  {
+   "t": 3673,
+   "phase": "start",
+   "kind": "tool",
+   "id": "s21",
+   "parent": "s9",
+   "origin": "127.0.0.1:8102",
+   "status": "running",
+   "tool": "mcp_search_programs",
+   "toolKind": "MCP",
+   "wall": 1798176547237,
+   "args": {
+    "kind": "hackathon",
+    "limit": "6",
+    "query": "AI hackathon Malaysia",
+    "status": "open"
+   }
+  },
+  {
+   "t": 3674,
+   "phase": "start",
+   "kind": "mcp_call",
+   "id": "s22",
+   "parent": "s21",
+   "peerOrigin": "iobdfmahakcpimtktvbv.supabase.co",
+   "method": "tools/call",
+   "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-data",
+   "status": "running",
+   "wall": 1798176547238,
+   "args": {
+    "name": "search_programs",
+    "arguments": {
+     "kind": "hackathon",
+     "limit": 6,
+     "query": "AI hackathon Malaysia",
+     "status": "open"
+    }
+   }
+  },
+  {
+   "t": 4516,
+   "phase": "end",
+   "kind": "mcp_call",
+   "id": "s22",
+   "parent": "s21",
+   "peerOrigin": "iobdfmahakcpimtktvbv.supabase.co",
+   "method": "tools/call",
+   "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-data",
+   "status": "ok",
+   "durationMs": 841,
+   "wall": 1798176548079,
+   "args": {
+    "name": "search_programs",
+    "arguments": {
+     "kind": "hackathon",
+     "limit": 6,
+     "query": "AI hackathon Malaysia",
+     "status": "open"
+    }
+   }
+  },
+  {
+   "t": 4517,
+   "phase": "end",
+   "kind": "tool",
+   "id": "s21",
+   "parent": "s9",
+   "origin": "127.0.0.1:8102",
+   "status": "ok",
+   "durationMs": 844,
+   "tool": "mcp_search_programs",
+   "toolKind": "MCP",
+   "wall": 1798176548080,
+   "args": {
+    "kind": "hackathon",
+    "limit": "6",
+    "query": "AI hackathon Malaysia",
+    "status": "open"
+   }
+  },
+  {
+   "t": 4518,
+   "phase": "start",
+   "kind": "model_call",
+   "id": "s26",
+   "parent": "s9",
+   "origin": "127.0.0.1:8102",
+   "status": "running",
+   "wall": 1798176548081
+  },
+  {
+   "t": 5862,
+   "phase": "end",
+   "kind": "model_call",
+   "id": "s26",
+   "parent": "s9",
+   "origin": "127.0.0.1:8102",
+   "status": "ok",
+   "durationMs": 1344,
+   "respModel": "openai/gpt-oss-120b",
+   "wall": 1798176549425,
+   "toolCalls": []
+  },
+  {
+   "t": 5863,
+   "phase": "end",
+   "kind": "agent",
+   "id": "s9",
+   "parent": "s8",
+   "origin": "127.0.0.1:8102",
+   "agent": "program_scout",
+   "status": "ok",
+   "durationMs": 4087,
+   "network": "industrybridge",
+   "wall": 1798176549426
+  },
+  {
+   "t": 5865,
+   "phase": "end",
+   "kind": "tool",
+   "id": "s8",
+   "parent": "s4",
+   "origin": "127.0.0.1:8102",
+   "status": "ok",
+   "durationMs": 4091,
+   "tool": "program_scout",
+   "toolKind": "agent",
+   "wall": 1798176549429,
+   "args": {
+    "request": "AI hackathon Malaysia student join"
+   }
+  },
+  {
+   "t": 5867,
+   "phase": "start",
+   "kind": "model_call",
+   "id": "s198",
+   "parent": "s4",
+   "origin": "127.0.0.1:8102",
+   "status": "running",
+   "wall": 1798176549430
+  },
+  {
+   "t": 7185,
+   "phase": "end",
+   "kind": "model_call",
+   "id": "s198",
+   "parent": "s4",
+   "origin": "127.0.0.1:8102",
+   "status": "ok",
+   "durationMs": 1319,
+   "respModel": "openai/gpt-oss-120b",
+   "wall": 1798176550749,
+   "toolCalls": []
+  },
+  {
+   "t": 7186,
+   "phase": "end",
+   "kind": "agent",
+   "id": "s4",
+   "parent": "s3",
+   "origin": "127.0.0.1:8102",
+   "agent": "concierge",
+   "status": "ok",
+   "durationMs": 7051,
+   "network": "industrybridge",
+   "wall": 1798176550749
+  },
+  {
+   "t": 7187,
+   "phase": "end",
+   "kind": "run",
+   "id": "s3",
+   "origin": "127.0.0.1:8102",
+   "status": "ok",
+   "durationMs": 7057,
+   "wall": 1798176550750,
+   "input": "Find AI hackathons in Malaysia I can join as a student."
+  }
+ ]
+}

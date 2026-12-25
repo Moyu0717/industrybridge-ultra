@@ -1,0 +1,14 @@
+IndustryBridge
+Copyright 2026 Moyu0717, Chong Kai Li and NEOHXY
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository also contains work of others, under its own licence:
+
+- agents/runtime/ is the nsDeploy browser runtime from Cognizant AI Lab, Apache License 2.0
+  (agents/runtime/LICENSE.txt). Our changes are marked "IndustryBridge change" in the code.
+- agents/cafe/pixelify-sans.woff2 is the font Pixelify Sans, SIL Open Font License 1.1
+  (agents/cafe/pixelify-sans-LICENSE.txt).
+- Some icons in poster/templates.js are simplified shapes from Lucide, ISC License.
+
+Names and logos of companies, universities and events belong to their owners.

@@ -1,0 +1,202 @@
+/* IndustryBridge agents: shared look for the agent pages (same palette as the main site). */
+:root{
+  --bg:#f3f3f0;--bg-2:#f7f7f4;--surface:#fff;--surface-2:#fafaf8;--line:#e4e4df;--line-2:#d3d3cc;
+  --fg:#121210;--body-2:#3b3b36;--muted:#696962;--dim:#a6a69f;--ink:#0b0b0a;
+  --moss:#7d9a45;--moss-deep:#5c7a2c;--moss-soft:rgba(111,138,58,.12);
+  --ok:#2f7145;--warn:#8a5509;--warn-soft:rgba(214,150,40,.14);--bad:#b83a4b;--bad-soft:rgba(184,58,75,.08);
+  --font-display:"Inter Tight","Inter","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* the vendored chat runtime reads these */
+  --ns-font:var(--font-body);--ns-primary:var(--moss-deep);--ns-accent:var(--moss-deep);--ns-border:var(--line);
+  --ns-fg:var(--fg);--ns-muted:var(--muted);--ns-panelbg:var(--surface-2);--ns-msgbg:var(--surface);--ns-user-bg:var(--ink);--ns-user-fg:#fff
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.5 var(--font-body);background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+a{color:var(--moss-deep)}
+:focus-visible{outline:2px solid var(--moss-deep);outline-offset:2px}
+.ib-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;height:60px;padding:0 24px;background:var(--ink);color:#fff}
+.ib-brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font:600 19px/1 var(--font-display);letter-spacing:-.02em;white-space:nowrap}
+.ib-brand svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib-bar nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.ib-bar nav a,.ib-bar nav button{color:#c9c9c2;text-decoration:none;font:inherit;font-size:14px;padding:7px 11px;border:0;border-radius:999px;background:none;white-space:nowrap;cursor:pointer}
+.ib-bar nav :is(a,button):hover{color:#fff}
+.ib-bar nav button[aria-expanded="true"]{background:#2a2a27;color:#fff}
+.ib-bar nav a[aria-current]{background:#2a2a27;color:#fff}
+.ib-bar :focus-visible{outline-color:#c3d697}
+
+/* the chat or the café, and the agents panel beside it */
+.ib-work{position:relative;display:grid;grid-template-columns:minmax(0,1fr);height:calc(100dvh - 60px);min-height:0;overflow:hidden}
+.ib-stage{position:relative;min-width:0;min-height:0}
+.ib-work>[data-ns-slot="header"]{display:none}
+.ib-work [data-ns-slot="chat"]{min-height:0!important;height:100%;overflow:hidden}
+.ib-work .ns-chat{border:0;border-radius:0;background:transparent;min-height:0!important;height:100%}
+.ib-work .ns-msgs{padding:26px max(24px,calc((100% - 760px)/2));gap:14px;scroll-behavior:smooth}
+.ib-work .ns-msgs>.ns-msg.bot:first-child{display:none}
+.ib-work .ns-msg{border-radius:16px;padding:12px 16px;line-height:1.55;max-width:88%}
+.ib-work .ns-msg.bot{border:1px solid var(--line);max-width:100%}
+.ib-work .ns-msg.user{border-bottom-right-radius:5px}
+.ib-work .ns-turn-status{border:0!important;background:transparent!important;padding:4px 2px}
+.ib-work .ns-action-status{order:3;border-top:1px solid var(--line);color:var(--muted);padding:8px max(24px,calc((100% - 760px)/2))!important}
+.ib-work .ns-action-status p{margin:6px 0 0}
+.ib-work .ns-inputbar{border-top:1px solid var(--line);padding:14px max(24px,calc((100% - 760px)/2));background:var(--bg-2);flex-wrap:nowrap}
+.ib-work .ns-inputbar input{border-radius:12px;padding:12px 14px;font:inherit;border-color:var(--line-2);background:#fff}
+.ib-work .ns-inputbar button{border-radius:12px;font:600 14px/1 var(--font-body);white-space:nowrap}
+.ib-work .ns-send{background:var(--ink)}
+.ib-side{position:absolute;z-index:40;inset:0 0 0 auto;width:min(410px,100%);overflow:auto;background:var(--surface);border-left:1px solid var(--line-2);box-shadow:-18px 0 44px rgba(20,26,14,.18);scrollbar-width:thin}
+.ib-side[hidden]{display:none}
+@media (min-width:1200px){.ib-work[data-side="open"]{grid-template-columns:minmax(0,1fr) clamp(370px,28vw,430px)}.ib-side{position:static;width:auto;box-shadow:none}}
+.ib-more{padding:14px 18px 28px}
+.ib-more>summary{cursor:pointer;font-size:13.5px;color:var(--muted);padding:6px 0}
+.ib-more #ib-map{margin-top:12px}
+#ib-gate{display:grid;gap:10px;padding:14px 14px 4px;background:var(--warn-soft)}
+#ib-gate:empty{display:none}
+#ib-gate .ns-consent{max-width:none;margin:0 0 10px;padding:16px 16px 14px;border-radius:14px;background:var(--surface);border:1.5px solid var(--warn)!important;white-space:normal}
+.ib-tools{position:absolute;z-index:30;right:14px;top:14px;display:flex;gap:8px;align-items:center}
+.ib-view{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--surface);border:1px solid var(--line-2)}
+.ib-view button{min-height:34px;font:600 13px/1 var(--font-body);padding:0 13px;border:0;border-radius:999px;background:none;color:var(--body-2);cursor:pointer}
+.ib-view button[aria-pressed="true"]{background:var(--ink);color:#fff}
+#ib-side-open{min-height:42px;padding:0 16px;border:0;border-radius:999px;background:#a6e86b;color:#142008;font:600 13.5px/1 var(--font-body);cursor:pointer;white-space:nowrap}
+#ib-side-open.wait{background:#ffc24a;color:#2a1d18}
+.ib-work[data-side="open"] #ib-side-open{display:none}
+.ib-hint{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.ib-log-btn{margin-top:20px;background:none;border:0;padding:0;font:500 13px/1.4 var(--font-body);color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ib-log-btn:hover{color:var(--fg)}
+.ib-side [data-ns-slot="agents"] .ns-agents{display:none!important}
+.ib-side [data-ns-slot="agents"] .ns-graph{display:none}
+.ib-side [data-ns-slot="agents"] .ns-log{max-height:360px;margin-top:12px}
+.ib-model{position:fixed;z-index:60;top:60px;right:0;bottom:0;width:min(400px,100vw);overflow:auto;padding:20px 22px 32px;background:var(--surface);border-left:1px solid var(--line-2);box-shadow:-18px 0 44px rgba(20,26,14,.16)}
+.ib-model[hidden]{display:none}
+.ib-model-head{display:flex;align-items:center;justify-content:space-between}
+.ib-model h2{font:600 20px/1.2 var(--font-display);letter-spacing:-.01em;margin:0}
+.ib-model h3{font:600 14px/1.2 var(--font-display);margin:22px 0 4px}
+.ib-model-head button{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--body-2);font-size:24px;line-height:1;cursor:pointer}
+.ib-model-head button:hover{background:var(--bg)}
+.ib-model-now{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--moss-soft);font-size:14px}
+.ib-model-now strong{display:block}
+#ib-model-free{margin-top:10px;font:600 13.5px/1 var(--font-body);padding:10px 14px;border-radius:10px;border:1px solid var(--line-2);background:#fff;color:var(--fg);cursor:pointer}
+.ib-model .ns-settings{border:0;font-size:13.5px}
+.ib-model .ns-settings>summary{display:none}
+.ib-model .ns-settings-body{padding:10px 0 4px;gap:12px}
+.ib-model .ns-settings-body input,.ib-model .ns-settings-body select{font:inherit;padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;background:#fff}
+.ib-model .ns-key-help{order:9;margin-top:6px}
+.ib-model label:has(#ns-profile option:only-child){display:none}
+.ib-model #ns-apply{align-self:stretch;padding:12px;border-radius:10px;font:600 14px/1 var(--font-body);background:var(--ink)}
+
+/* first screen: what to ask */
+.ib-welcome{margin:auto 0;padding:10px 0 26px}
+.ib-welcome h1{font:600 clamp(28px,3.4vw,42px)/1.08 var(--font-display);letter-spacing:-.035em;margin:0 0 12px;text-wrap:balance}
+.ib-welcome>p{margin:0 0 24px;color:var(--body-2);max-width:56ch}
+.ib-asks{display:grid;gap:10px}
+.ib-ask{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-2);
+  border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .15s,transform .15s}
+.ib-ask:hover{border-color:var(--moss-deep);transform:translateY(-1px)}
+.ib-ask em{font-style:normal;font-weight:600;font-size:13px;color:var(--moss-deep)}
+.ib-ask svg{width:18px;height:18px;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib-welcome>p.ib-replays{margin:16px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.ib-replays button{font:inherit;color:var(--moss-deep);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ns-msgs:has(.ns-msg.user) .ib-welcome{display:none}
+.ib-recorded{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--body-2);background:var(--warn-soft);border-radius:10px;padding:8px 12px}
+.ib-recorded button{font:600 13px/1 var(--font-body);background:var(--ink);color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+
+/* consent prompt and trust card */
+.ib-work .ns-consent{background:var(--surface);border:1.5px solid var(--warn)!important;max-width:600px;white-space:normal}
+.ib-work .ns-consent-title{font:600 16px/1.3 var(--font-display);margin-bottom:4px}
+.ib-work .ns-consent-why{font-size:14px;color:var(--body-2);margin:0 0 6px}
+.ib-work .ns-consent-sub{color:var(--muted);font-size:12px;margin-bottom:8px;overflow-wrap:anywhere}
+.ib-work .ns-consent-req{font-style:normal;color:var(--body-2);font-size:13px;background:var(--bg-2);border-radius:8px;padding:8px 10px;margin-bottom:10px;overflow-wrap:anywhere}
+.ib-work .ns-consent-actions{flex-wrap:wrap}
+.ib-work .ns-consent-actions button{background:var(--surface);color:var(--fg);border:1px solid var(--line-2);border-radius:10px;padding:9px 16px;font-family:inherit}
+.ib-work .ns-consent-actions button.main{background:var(--ink);border-color:var(--ink);color:#fff}
+.ib-work .ns-consent-actions button.ghost{border-color:transparent;color:var(--bad)}
+.ib-work .ns-consent-done{color:var(--ok);margin-top:10px}
+.ib-work .ns-consent:has(.ib-trust-red) .ns-consent-done{color:var(--bad)}
+.ns-pass-rows{margin:10px 0 12px;display:grid;grid-template-columns:104px minmax(0,1fr);font-size:14px;border-top:1px solid var(--line)}
+.ns-pass-rows dt,.ns-pass-rows dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.ns-pass-rows dt{color:var(--muted)}
+.ns-pass-rows dd{display:grid;gap:6px}
+.ns-pass-rows label{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.ns-pass-rows input{min-width:0;font:600 14px/1.3 var(--font-body);color:var(--fg);padding:6px 9px;border:1px solid var(--line-2);border-radius:8px;background:#fff}
+.ns-pass-rows input:disabled{background:none;border-color:transparent;padding-left:0}
+.ns-pass-rows small{font-size:12px;color:var(--muted)}
+.ns-pass-rows .ns-pass-why{color:var(--bad);font-weight:600}.ns-pass-rows .ns-pass-why:empty{display:none}
+
+/* phones and small windows: the chat, a bar that says who is working, and the panel as a sheet from below */
+@media (max-width:940px){
+  .ib-bar{padding:0 16px;gap:12px}
+  .ib-bar nav a,.ib-bar nav button{padding:7px 9px;font-size:13.5px}
+  .ib-stage{display:grid;grid-template-rows:auto minmax(0,1fr)}
+  .ib-stage>[data-ns-slot="chat"]{grid-row:2}
+  .ib-tools{position:static;grid-row:1;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+  .ib-view{display:none}
+  #ib-side-open,.ib-work[data-side="open"] #ib-side-open{display:block;width:100%;min-height:44px}
+  .ib-side{inset:auto 0 0;width:auto;max-height:82%;border:0;border-top:1px solid var(--line-2);border-radius:20px 20px 0 0;box-shadow:0 -18px 44px rgba(20,26,14,.28);animation:ib-up .22s ease-out}
+  .ib-work .ns-msgs{padding:18px 16px}
+  .ib-work .ns-inputbar,.ib-work .ns-action-status{padding-left:16px!important;padding-right:16px!important}
+  .ib-ask{grid-template-columns:1fr auto;gap:4px 12px}
+  .ib-ask em{grid-column:1}.ib-ask span{grid-column:1}.ib-ask svg{grid-column:2;grid-row:1/span 2}
+  #ns-newchat{display:none}
+}
+@keyframes ib-up{from{transform:translateY(40%)}}
+@media (max-width:620px){.ib-brand span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* the café: the same chat as a blackboard on its wall, and the input on its floor. --room, --wall and --floor come from
+   cafe-scene.js (page.js, layBoard): where the room ends, the foot of its back wall, and the line above the input. */
+@font-face{font-family:"Pixelify Sans";src:url("./cafe/pixelify-sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--font-pixel:"Pixelify Sans","Inter Tight",system-ui,sans-serif}
+.ib-work[data-view="cafe"] .ib-stage *{font-variant-ligatures:none!important} /* the pixel font draws "fi" as something that reads as "A" */
+#ib-cafe{isolation:isolate;z-index:0}
+#ib-cafe[hidden],#ib-fold[hidden]{display:none}
+.ib-work[data-view="cafe"] .ib-stage{--mid:calc(var(--room)/2);--board:min(var(--room) - 28px,760px);container-type:size}
+.ib-work[data-view="cafe"] .ib-view{background:#1d1a17;border-color:#1d1a17}
+.ib-work[data-view="cafe"] .ib-view button{color:#d6d0c7}
+.ib-work[data-view="cafe"] .ib-view button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.ib-work[data-view="cafe"] [data-ns-slot="chat"]{position:absolute;inset:0;z-index:2;pointer-events:none}
+.ib-work[data-view="cafe"] .ns-action-status{display:none}
+
+.ib-work[data-view="cafe"] .ns-msgs{pointer-events:auto;position:absolute;z-index:2;left:var(--mid);top:12px;translate:-50% 0;width:var(--board);max-height:calc(var(--floor) - 26px);height:auto;padding:12px 20px 14px;gap:8px;
+  scrollbar-color:#5b6c60 transparent;scrollbar-width:thin;background:#22302a;color:#eee4cf;border:7px solid #7b4e2f;border-radius:0;box-shadow:0 0 0 3px #2a1d18,0 6px 0 3px rgba(42,29,24,.35)}
+.ib-work[data-view="cafe"][data-stage="work"] .ns-msgs,.ib-work[data-view="cafe"][data-fold="yes"] .ns-msgs{--board:min(var(--room)*.6,560px);max-height:calc(var(--px)*58px);overflow:hidden;gap:6px;padding:9px 18px 10px}
+.ib-work[data-view="cafe"]:is([data-stage="work"],[data-fold="yes"]) .ns-msg:has(~ .ns-msg.user){display:none} /* only the question at work */
+.ib-work[data-view="cafe"][data-fold="yes"] .ns-msg.bot{display:none}
+.ib-work[data-view="cafe"] .ns-msgs .ns-consent{display:none} /* the panel shows what was asked and answered */
+.ib-work[data-view="cafe"] .ns-msg{max-width:100%;background:none;border:0;padding:0;border-radius:0;color:inherit}
+.ib-work[data-view="cafe"] .ns-msg.user{align-self:flex-start;width:100%;font:600 clamp(15.5px,calc(var(--px)*6.6px),20px)/1.3 var(--font-body);color:#fff8e6;padding:0 0 8px;border-bottom:1px dashed #5b6c60}
+.ib-work[data-view="cafe"][data-stage="answer"]:not([data-fold="yes"]) .ns-msg.user{padding-right:140px}
+.ib-work[data-view="cafe"][data-stage="work"] .ns-msg.user,.ib-work[data-view="cafe"][data-fold="yes"] .ns-msg.user{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none;padding:0;border:0}
+.ib-work[data-view="cafe"] .ns-msg.bot+.ns-msg.user{margin-top:22px}
+.ib-work[data-view="cafe"] .ns-msg.bot a{color:#a6e86b}
+.ib-work[data-view="cafe"] .ns-msg :is(strong,h1,h2,h3,th){color:#fff8e6}
+.ib-work[data-view="cafe"] .ns-msg :is(code,pre,td,th,table){background:none;border-color:#46564b;color:inherit}
+.ib-work[data-view="cafe"] .ns-turn-status{color:#cfd8c4;padding:0;--ns-primary:#a6e86b}
+.ib-work[data-view="cafe"] .ib-recorded{background:none;color:#ffd98a;padding:0;gap:4px 10px;justify-content:space-between;width:100%}
+.ib-work[data-view="cafe"] .ib-recorded button{background:#a6e86b;color:#142008}
+.ib-work[data-view="cafe"]:is([data-stage="work"],[data-fold="yes"]) .ib-recorded button{display:none}
+.ib-work[data-view="cafe"] .ns-msgs :focus-visible{outline-color:#a6e86b}
+#ib-fold{position:absolute;z-index:3;top:26px;left:calc(var(--mid) + min(var(--room) - 28px,760px)/2 - 22px);translate:-100% 0;min-height:32px;padding:0 13px;border:0;border-radius:999px;background:#a6e86b;color:#142008;font:600 13px/1 var(--font-body);cursor:pointer}
+.ib-work[data-fold="yes"] #ib-fold{top:calc(var(--px)*58px + 8px);left:var(--mid);translate:-50% 0}
+
+.ib-work[data-view="cafe"] .ib-welcome{margin:0;padding:0}
+.ib-work[data-view="cafe"] .ib-welcome h1{font:600 clamp(18px,calc(var(--px)*8px),25px)/1.2 var(--font-pixel);letter-spacing:0;color:#a6e86b;margin:0 0 3px}
+.ib-work[data-view="cafe"] .ib-welcome>p{margin:0 0 7px;font-size:13px;line-height:1.4;color:#cfd8c4;max-width:none}
+.ib-work[data-view="cafe"] .ib-asks{gap:0}
+.ib-work[data-view="cafe"] .ib-ask{background:none;border:0;border-top:1px dashed #5b6c60;border-radius:0;padding:7px 2px;gap:10px;grid-template-columns:76px minmax(0,1fr) 16px;font-size:14px;line-height:1.35;color:#fff8e6}
+.ib-work[data-view="cafe"] .ib-ask:hover{background:#2c3d35;transform:none}
+.ib-work[data-view="cafe"] .ib-ask em{font:500 15px/1.3 var(--font-pixel);color:#a6e86b}
+.ib-work[data-view="cafe"] .ib-ask svg{width:16px;stroke:#a6e86b}
+.ib-work[data-view="cafe"] .ib-welcome>.ib-replays{margin:0;padding-top:7px;border-top:1px dashed #5b6c60;color:#cfd8c4;font-size:13px}
+.ib-work[data-view="cafe"] .ib-replays button{color:#ffd98a}
+@container (max-height:690px){ /* a small window: the board stays above the Concierge */
+  .ib-work[data-view="cafe"] .ib-welcome>p:not(.ib-replays){display:none}
+  .ib-work[data-view="cafe"] .ib-ask{padding:5px 2px;gap:8px;grid-template-columns:68px minmax(0,1fr) 14px;font-size:13px}
+  .ib-work[data-view="cafe"] .ib-ask em{font-size:14px}
+  .ib-work[data-view="cafe"][data-stage="ask"] .ns-msgs{padding:8px 18px 9px}
+}
+.ib-work[data-view="cafe"][data-stage="ask"] .ac-tag.bar .ac-say{display:none} /* the first board already says hello */
+
+.ib-work[data-view="cafe"] .ns-inputbar{pointer-events:auto;position:absolute;z-index:3;left:var(--mid);bottom:16px;translate:-50% 0;width:min(var(--room) - 40px,760px);padding:7px 7px 7px 10px;border:0;border-radius:999px;background:#fff;box-shadow:0 6px 24px rgba(30,20,10,.28)}
+.ib-work[data-view="cafe"] .ns-inputbar input{border:0;background:none;box-shadow:none!important;outline:0}
+.ib-work[data-view="cafe"] .ns-inputbar:focus-within{box-shadow:0 6px 24px rgba(30,20,10,.28),0 0 0 3px #a6e86b}
+.ib-work[data-view="cafe"] .ns-inputbar button{border-radius:999px}

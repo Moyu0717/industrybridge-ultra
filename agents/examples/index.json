@@ -1,0 +1,17 @@
+[
+ {
+  "id": "pcb",
+  "title": "a factory",
+  "file": "pcb.json"
+ },
+ {
+  "id": "sponsors",
+  "title": "an organiser",
+  "file": "sponsors.json"
+ },
+ {
+  "id": "student",
+  "title": "a student",
+  "file": "student.json"
+ }
+]

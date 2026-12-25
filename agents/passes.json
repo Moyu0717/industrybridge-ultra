@@ -1,0 +1,22 @@
+{
+  "note": "What an agent from another website may get and do. agents/runtime/visitor-pass.js enforces it. A partner that is not listed gets one line that the visitor confirms, and no searches.",
+  "passes": {
+    "https://neohxy.github.io/industrybridge-prototype/peers/sponsor-scout/sponsor_scout": {
+      "fields": {
+        "topic": { "label": "Topic", "maxLength": 60, "description": "What the event is about, for example: AI hackathon" },
+        "place": { "label": "Place", "maxLength": 40, "description": "City or state" },
+        "people": { "label": "People", "type": "integer", "description": "How many people are expected" }
+      },
+      "searches": [
+        { "label": "Past events search", "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-data", "tools": ["search_library"], "max_calls": 3 }
+      ],
+      "per_question": 1,
+      "answer_limit": 3000
+    }
+  },
+  "public_words": [
+    "hackathon", "hackathons", "competition", "competitions", "challenge", "innovation", "event", "events", "program", "programme", "workshop", "conference", "student", "students", "university", "college", "school", "national", "campus",
+    "ai", "artificial", "intelligence", "machine", "learning", "data", "robotics", "iot", "fintech", "finance", "health", "healthcare", "education", "agriculture", "agritech", "green", "energy", "climate", "sustainability", "smart", "city", "manufacturing", "semiconductor", "cybersecurity", "security", "software", "web", "mobile", "app", "game", "gaming", "design", "social", "tourism", "logistics", "food", "halal", "islamic", "startup", "business", "technology", "tech", "digital", "engineering", "science", "and", "for", "the", "of", "in", "on",
+    "malaysia", "malaysian", "kuala", "lumpur", "kl", "selangor", "johor", "bahru", "jb", "penang", "pulau", "pinang", "george", "town", "melaka", "malacca", "perak", "ipoh", "kedah", "alor", "setar", "kelantan", "kota", "bharu", "terengganu", "pahang", "kuantan", "negeri", "sembilan", "seremban", "perlis", "sabah", "kinabalu", "sarawak", "kuching", "miri", "labuan", "putrajaya", "cyberjaya", "petaling", "jaya", "shah", "alam", "online"
+  ]
+}

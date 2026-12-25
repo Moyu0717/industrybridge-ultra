@@ -1,0 +1,63 @@
+/* The phone page: a room (../agents/desk-room.css), a blackboard, a phone, and the panel of the agents. Colours are the café's. */
+:root{--font-pixel:"Pixelify Sans","Inter Tight",system-ui,sans-serif;--lime:#a6e86b;--night:#142008;--slate:#22302a}
+.ph{position:relative;display:grid;grid-template-columns:minmax(0,1fr);height:calc(100dvh - 60px);min-height:0;overflow:hidden}
+.ph-stage{position:relative;min-width:0;min-height:0;overflow:hidden;container-type:size}
+#ph-room{position:absolute;inset:0;--desk:1}
+
+/* the blackboard */
+.ph-board{position:absolute;z-index:5;left:28px;top:24px;width:min(560px,100cqw - 420px);max-height:calc(100cqh - 330px);overflow:auto;scrollbar-width:thin;scrollbar-color:#5b6c60 transparent;padding:16px 22px 18px;background:var(--slate);color:#eee4cf;border:7px solid #7b4e2f;box-shadow:0 0 0 3px #2a1d18,0 6px 0 3px rgba(42,29,24,.35)}
+.ph-board :is(h1,h2){font:600 clamp(22px,2.9cqw,30px)/1.15 var(--font-pixel);font-variant-ligatures:none;color:var(--lime);margin:0 0 8px;text-wrap:balance}
+.ph-board h2{font-size:clamp(20px,2.5cqw,26px)}
+.ph-board p{margin:0 0 12px;line-height:1.5;color:#eee4cf}
+.ph-board .ph-small{font-size:13px;line-height:1.45;color:#c6cfbd;margin:8px 0 0}
+.ph-go{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
+.ph-go button{min-height:44px;padding:0 18px;border:1.5px solid #8fa28f;border-radius:999px;background:none;color:#fff8e6;font:600 15px/1 var(--font-body);cursor:pointer}
+.ph-go button:hover{border-color:#fff8e6}
+.ph-go .main{background:var(--lime);border-color:var(--lime);color:var(--night)}
+.ph-go .main:hover{background:#bdf388;border-color:#bdf388}
+.ph-board :focus-visible{outline-color:var(--lime)}
+.ph-floor{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-top:12px;border-top:1px dashed #5b6c60;font-weight:600;font-size:14px;color:#fff8e6}
+.ph-floor span{display:inline-flex;align-items:center;gap:6px}
+.ph-floor input{width:112px;font:600 15px/1 var(--font-body);padding:8px 10px;border:1px solid #5b6c60;border-radius:8px;background:#1a2520;color:#fff8e6}
+.ph-board dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 16px;margin:0;font-size:15px;line-height:1.4}
+.ph-board dt{color:#b5c0ab}.ph-board dd{margin:0;color:#fff8e6}
+.ph-board ul{margin:0 0 6px;padding:0;list-style:none;display:grid;gap:8px}
+.ph-board li{padding-left:18px;position:relative;line-height:1.45;color:#fff8e6}
+.ph-board li::before{content:"";position:absolute;left:2px;top:.52em;width:7px;height:7px;background:var(--lime)}
+.ph-board .ph-small+.ph-go{margin:14px 0 0}
+#ph-real:not(:empty){margin-top:12px;padding-top:12px;border-top:1px dashed #5b6c60}
+#ph-real a{color:var(--lime)}#ph-real p{margin:0 0 8px}
+#ph-real form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#ph-real input{width:104px;font:600 16px/1 var(--font-body);letter-spacing:.08em;padding:10px;border:1px solid #5b6c60;border-radius:8px;background:#1a2520;color:#fff8e6}
+#ph-real button{min-height:40px;padding:0 14px;border:1.5px solid #8fa28f;border-radius:999px;background:none;color:#fff8e6;font:600 14px/1 var(--font-body);cursor:pointer}
+#ph-real output{font-size:13px;color:#ffd98a}
+
+@container (max-height:720px){.ph-board{padding:10px 18px 12px;max-height:calc(100cqh - 296px)}.ph-board h1{font-size:22px;margin-bottom:5px}.ph-board p{font-size:14px;line-height:1.4;margin-bottom:8px}.ph-board .ph-small{font-size:12.5px;margin-top:5px}.ph-go{margin-bottom:9px}.ph-go button{min-height:38px}.ph-floor{padding-top:8px}.ph-floor input{padding:5px 9px}}
+
+/* the phone */
+.ph-phone{position:absolute;z-index:6;left:calc(81cqw - 168px);top:50%;translate:0 -50%;width:336px;height:min(660px,100cqh - 32px)}
+/* the panel */
+.ph-side{position:absolute;z-index:40;inset:0 0 0 auto;width:min(410px,100%);overflow:auto;background:var(--surface);border-left:1px solid var(--line-2);box-shadow:-18px 0 44px rgba(20,26,14,.18);scrollbar-width:thin}
+.ph[data-side="shut"] .ph-side{display:none}
+#ph-agents{position:absolute;z-index:8;right:28px;top:14px;min-height:42px;padding:0 16px;border:0;border-radius:999px;background:var(--lime);color:var(--night);font:600 13.5px/1 var(--font-body);cursor:pointer}
+.ph[data-side="open"] #ph-agents{display:none}
+@media (min-width:1200px){.ph[data-side="open"]{grid-template-columns:minmax(0,1fr) clamp(350px,27vw,410px)}.ph-side{position:static;width:auto;box-shadow:none}}
+@container (min-width:0){.ph-phone{max-width:calc(100cqw - 32px)}}
+@media (min-width:941px){#ph-room{--desk:.62}.ph[data-side="shut"] .ph-phone{top:calc(50% + 20px);height:min(660px,100cqh - 84px)}}
+
+/* a phone in the hand: the board, then the phone fills the screen, and the panel comes from below */
+@media (max-width:940px){
+  .ph-stage{display:flex;flex-direction:column;overflow:auto;background:#5b3822}
+  #ph-room{display:none}
+  .ph-board{position:static;width:auto;max-height:none;overflow:visible;margin:14px 14px 12px;padding:14px 16px 16px;flex:none}
+  .ph-phone{position:relative;left:auto;top:auto;translate:none;width:auto;max-width:none;height:auto;flex:1 0 auto;margin:0 14px 74px;border-radius:26px;padding:7px}
+  .hs-top{display:none}.hs-screen{border-radius:20px;padding-top:14px}
+  .ph[data-now="idle"] .ph-phone{display:none}
+  .ph:is([data-now="ring"],[data-now="talk"]) .ph-stage{overflow:hidden}
+  .ph:is([data-now="ring"],[data-now="talk"]) .ph-phone{flex:1 1 0;min-height:0}
+  .ph[data-now="ring"] .ph-board dl :is(dt,dd):nth-of-type(n+2),.ph[data-now="talk"] .ph-board{display:none}
+  .ph[data-now="talk"] .ph-phone{margin-top:14px}
+  .ph[data-now="over"] .ph-phone{max-height:60cqh}
+  #ph-agents,.ph[data-side="open"] #ph-agents{display:block;position:fixed;inset:auto 14px 14px;min-height:48px;box-shadow:0 6px 24px rgba(30,20,10,.4)}
+  .ph-side{position:fixed;inset:auto 0 0;width:auto;max-height:82dvh;border:0;border-radius:20px 20px 0 0;box-shadow:0 -18px 44px rgba(20,26,14,.4);animation:ib-up .22s ease-out}
+}

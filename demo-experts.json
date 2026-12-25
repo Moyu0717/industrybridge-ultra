@@ -1,0 +1,36 @@
+[
+ {
+  "id": "DX01",
+  "n": "Dr. Lim Shu Fen (demo expert)",
+  "t": "Senior Lecturer (fictional)",
+  "f": "Demo Research Lab (fictional)",
+  "fl": "Industrial Vision Systems and Defect Detection; Few-shot learning; Edge AI",
+  "h": 12,
+  "c": 310,
+  "s": null,
+  "p": [
+   [
+    2025,
+    "Demo paper: Few-label anomaly detection for AOI images"
+   ]
+  ],
+  "g": []
+ },
+ {
+  "id": "DX02",
+  "n": "Assoc. Prof. Ravi Chandran (demo expert)",
+  "t": "Associate Professor (fictional)",
+  "f": "Demo Research Lab (fictional)",
+  "fl": "Electronic Packaging and Soldering Technologies; Reliability testing",
+  "h": 18,
+  "c": 640,
+  "s": null,
+  "p": [
+   [
+    2024,
+    "Demo paper: Bridging failures in fine-pitch QFP reflow"
+   ]
+  ],
+  "g": []
+ }
+]

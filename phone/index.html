@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>An AI calls the expert · IndustryBridge</title>
+  <meta name="description" content="A company asks, an AI phones the expert, reads every price back, and anyone can watch the four agents and hang up. Try the call on your screen." />
+  <link rel="preload" href="../agents/cafe/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../agents/agents.css" />
+  <link rel="stylesheet" href="./handset.css" />
+  <link rel="stylesheet" href="../agents/desk-room.css" />
+  <link rel="stylesheet" href="./phone.css" />
+</head>
+<body>
+  <header class="ib-bar">
+    <a class="ib-brand" href="../index.html" aria-label="IndustryBridge home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c3-6.5 7-9.5 10-9.5s7 3 10 9.5"/><path d="M6.5 16.5v-4M10 16.5V10M14 16.5V10M17.5 16.5v-4"/></svg><span>IndustryBridge</span></a>
+    <nav aria-label="Agent pages">
+      <a href="../agents/">Agents</a>
+      <a href="./" aria-current="page">Phone</a>
+      <a href="../agents/trust.html">Trust card</a>
+      <a href="../agents/agent-manifest.json">Published files</a>
+    </nav>
+  </header>
+  <main class="ph" data-now="idle">
+    <div class="ph-stage">
+      <div id="ph-room"></div>
+      <section class="ph-board" id="ph-board" aria-live="polite"></section>
+      <section class="ph-phone" id="ph-phone" aria-label="The phone"></section>
+      <button type="button" id="ph-agents" aria-controls="ph-side" aria-expanded="false" hidden>Agents</button>
+    </div>
+    <aside class="ph-side" id="ph-side" aria-label="Agents on the call"></aside>
+  </main>
+  <script type="module" src="./page.js"></script>
+</body>
+</html>

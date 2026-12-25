@@ -1,0 +1,50 @@
+# Records real agent runs and commits them to the branch it runs on:
+#   agents: "Watch a saved run" on the agents page (agents/examples)
+#   trial:  the sample story of the one-click trial (trial/recorded.json)
+name: Record saved runs
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "agents or trial"
+        type: choice
+        options: [agents, trial]
+        default: agents
+      ids:
+        description: "Comma separated run ids (blank = all, see agents/test/record.mjs)"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Record the trial story
+        if: inputs.what == 'trial'
+        run: node trial/tools/record.mjs
+      - name: Install Playwright (Chromium)
+        if: inputs.what == 'agents'
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install playwright@1 >/dev/null
+          npx playwright install --with-deps chromium
+      - name: Record the agents page
+        if: inputs.what == 'agents'
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          IDS: ${{ inputs.ids }}
+        run: |
+          (python3 -m http.server 8099 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 1
+          node agents/test/record.mjs http://127.0.0.1:8099/agents/ "$IDS"
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add agents/examples trial && git diff --cached --quiet || { git commit -m "Saved agent runs (${{ inputs.what }})" && git pull --rebase && git push; }

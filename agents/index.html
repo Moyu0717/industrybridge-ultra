@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>IndustryBridge agents</title>
+  <meta name="description" content="Bring an industry problem. A team of AI agents writes the brief and finds the experts, companies, hackathons and sponsors that fit, in your own browser." />
+  <link rel="preload" href="./cafe/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./agents.css" />
+</head>
+<body>
+  <header class="ib-bar">
+    <a class="ib-brand" href="../index.html" aria-label="IndustryBridge home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c3-6.5 7-9.5 10-9.5s7 3 10 9.5"/><path d="M6.5 16.5v-4M10 16.5V10M14 16.5V10M17.5 16.5v-4"/></svg><span>IndustryBridge</span></a>
+    <nav aria-label="Agent pages">
+      <a href="./" aria-current="page">Agents</a>
+      <a href="../phone/">Phone</a>
+      <a href="./trust.html">Trust card</a>
+      <a href="./spec-checks.html">Spec checks</a>
+      <a href="./agent-manifest.json">Published files</a>
+      <button type="button" id="ib-model-open" aria-controls="ib-model" aria-expanded="false">AI model</button>
+    </nav>
+  </header>
+  <main id="app" class="ib-work">
+    <div data-ns-slot="header"></div>
+    <div class="ib-stage">
+      <div id="ib-cafe" hidden></div>
+      <section data-ns-slot="chat" aria-label="Chat with the agents">Loading the IndustryBridge agents…</section>
+      <button type="button" id="ib-fold" hidden></button>
+      <div class="ib-tools">
+        <div class="ib-view" role="group" aria-label="How to show the agents">
+          <button type="button" data-view="cafe" aria-pressed="false">Café</button>
+          <button type="button" data-view="chat" aria-pressed="false">Simple</button>
+        </div>
+        <button type="button" id="ib-side-open" aria-controls="ib-side" aria-expanded="false">Agents</button>
+      </div>
+    </div>
+    <aside class="ib-side" id="ib-side" aria-label="Agents" hidden>
+      <div id="ib-gate" aria-live="polite"></div>
+      <div id="ib-panel"></div>
+      <details class="ib-more">
+        <summary>How they are connected</summary>
+        <div id="ib-map"></div>
+        <button type="button" class="ib-log-btn" id="ib-log">Show the technical log</button>
+        <div data-ns-slot="agents"></div>
+      </details>
+    </aside>
+    <aside id="ib-model" class="ib-model" aria-labelledby="ib-model-title" hidden>
+      <div class="ib-model-head"><h2 id="ib-model-title">AI model</h2><button type="button" id="ib-model-close" aria-label="Close">×</button></div>
+      <p class="ib-model-now"><strong id="ib-model-now"></strong> <span id="ib-model-where"></span></p>
+      <button type="button" id="ib-model-free" hidden>Go back to the free AI</button>
+      <h3>Use your own key</h3>
+      <p class="ib-hint">Your browser sends the key straight to your AI provider. It is saved only in this browser and never reaches IndustryBridge or a partner.</p>
+      <div data-ns-slot="settings"></div>
+      <p class="ib-hint"><a href="./settings.html">Check a key, or manage saved keys</a></p>
+    </aside>
+  </main>
+  <script type="module" src="./page.js"></script>
+</body>
+</html>

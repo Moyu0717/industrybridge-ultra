@@ -1,0 +1,137 @@
+# Tests only. Nothing in this repository deploys: the shared Supabase backend is deployed from
+# NEOHXY/industrybridge-prototype and the Jira app from Moyu0717/IndustryBridge.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  jira-app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: jira-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with: { deno-version: v2.x }
+      - run: deno test --allow-all --no-check supabase/functions/tests/
+      - run: deno test --allow-all --no-check nebius/
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: The container for Nebius builds, starts without a package server and answers
+        run: |
+          docker build -q -f nebius/Dockerfile -t agents .
+          docker run -d --name agents --read-only -p 8080:8080 -e SUPABASE_URL=http://127.0.0.1:9 -e SUPABASE_ANON_KEY=a -e SUPABASE_SERVICE_ROLE_KEY=s -e WORKER_SECRET=w -e WORKER_EVERY_S=0 agents
+          for i in $(seq 30); do curl -sf http://127.0.0.1:8080/health && break; sleep 1; done
+          curl -sf http://127.0.0.1:8080/health | grep -q '"voice"' || { docker logs agents; exit 1; }
+          curl -sf -X POST -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' http://127.0.0.1:8080/functions/v1/ib-match -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -q search_experts
+
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Every migration, access rule and MCP tool on an in-memory Postgres
+        working-directory: supabase/tests
+        run: |
+          npm i --no-save @electric-sql/pglite@0.2.17
+          ls *.test.mjs | xargs -P 4 -I{} sh -c 'node {} ../migrations > /tmp/{}.log 2>&1; c=$?; tail -n 3 /tmp/{}.log; [ $c -eq 0 ] || { cat /tmp/{}.log; exit 1; }'
+
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: The agents in the trial and on the phone page are the ones in supabase/functions
+        run: |
+          npm i --no-save --no-package-lock esbuild@0.25 >/dev/null
+          node trial/tools/build-agents.mjs && git diff --exit-code --stat trial/agents.js phone/agents.js
+      - name: The trial with stand-in models
+        run: node trial/test/world.test.mjs
+      - name: Install Playwright (Chromium)
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install playwright@1 >/dev/null
+          npx playwright install chromium
+      - name: The trial in a browser, all seven sides and on a phone
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+        run: |
+          (python3 -m http.server 8099 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 1
+          node trial/test/trial.e2e.mjs http://127.0.0.1:8099/
+      - name: A problem nobody fits, from the Jira label to the decision (recorded answers)
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+        run: node trial/test/open.e2e.mjs http://127.0.0.1:8099/
+      - name: Nobody on the list fits, and the crew looks on the web (recorded answers)
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+        run: node trial/test/hunt.e2e.mjs http://127.0.0.1:8099/
+      - name: Signing in and registering, on a desktop and a phone (stand-in server)
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+        run: node trial/test/register.e2e.mjs http://127.0.0.1:8099/
+      - name: Ask by phone on the website, and the phone page (stand-in AI and server)
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+        run: |
+          node phone/test/site.e2e.mjs http://127.0.0.1:8099/
+          node phone/test/phone.e2e.mjs http://127.0.0.1:8099/phone/
+
+  agents-page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install Playwright (Chromium)
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install playwright@1 >/dev/null
+          npx playwright install chromium
+      - name: Agents page against a fake AI and fake MCP servers
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          SHOT: /tmp/agents-e2e.png
+        run: |
+          (python3 -m http.server 8099 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 1
+          node agents/test/agents.e2e.mjs http://127.0.0.1:8099/agents/
+          node agents/test/page.e2e.mjs http://127.0.0.1:8099/agents/
+          node agents/test/trust.e2e.mjs http://127.0.0.1:8099/agents/
+          node agents/test/keys.e2e.mjs http://127.0.0.1:8099/agents/
+          node agents/test/hostile.e2e.mjs http://127.0.0.1:8099/agents/
+          node agents/test/panel.e2e.mjs http://127.0.0.1:8099/agents/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agents-e2e-screenshot
+          path: /tmp/agents-e2e.png

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Trust card · IndustryBridge agents</title>
+  <meta name="description" content="Check another site's agent network before your agents contact it: HTTPS, file changes since first seen, our history." />
+  <link rel="stylesheet" href="./agents.css" />
+  <style>
+    main { font-size: 15px; max-width: 760px; margin: 24px auto; padding: 0 16px; }
+    form { display: flex; gap: 8px; margin: 12px 0; }
+    input { flex: 1; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 8px; font: inherit; }
+    button { padding: 8px 14px; border: 0; border-radius: 8px; background: var(--moss-deep); color: #fff; font-weight: 600; cursor: pointer; }
+    .samples button { background: var(--moss-soft); color: var(--moss-deep); margin: 0 6px 6px 0; font-weight: 500; }
+    .muted { color: var(--muted); font-size: 13px; }
+    #out .ib-trust { font-size: 14px; padding: 12px 14px; }
+  </style>
+</head>
+<body>
+  <header class="ib-bar">
+    <a class="ib-brand" href="../index.html" aria-label="IndustryBridge home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c3-6.5 7-9.5 10-9.5s7 3 10 9.5"/><path d="M6.5 16.5v-4M10 16.5V10M14 16.5V10M17.5 16.5v-4"/></svg><span>IndustryBridge</span></a>
+    <nav aria-label="Agent pages">
+      <a href="./">Agents</a>
+      <a href="../phone/">Phone</a>
+      <a href="./trust.html" aria-current="page">Trust card</a>
+      <a href="./spec-checks.html">Spec checks</a>
+      <a href="./agent-manifest.json">Published files</a>
+      <a href="./settings.html">AI model</a>
+    </nav>
+  </header>
+  <main>
+    <h1 style="font:600 30px/1.1 var(--font-display);letter-spacing:-.03em;margin:8px 0 10px">Check an agent before you let it in</h1>
+    <p>Before our agents contact another site's agent network, the trust card checks what we can check: the address is
+      HTTPS, the site is not refused, the files load, and they are the <b>same files</b> we saw the first time (or that our
+      team pinned). It also counts earlier red checks. It cannot prove an agent is honest.</p>
+    <form id="f"><input id="url" type="url" required placeholder="https://site.example/network_name" aria-label="Agent network address" /><button>Check</button></form>
+    <div class="samples muted">Try:
+      <button type="button" data-u="https://neohxy.github.io/industrybridge-prototype/peers/sponsor-scout/sponsor_scout">Sponsor Scout (our partner peer)</button>
+      <button type="button" data-u="https://neohxy.github.io/industrybridge-prototype/peers/tampered-scout/agent-manifest.json#sponsor_scout">Tampered test peer</button>
+    </div>
+    <div id="out" aria-live="polite"></div>
+    <p class="muted">Uses the read-only MCP server <code>ib-trust</code> (tool <code>verify_agent</code>). The module
+      <a href="./trust-card.js">trust-card.js</a> has no dependencies, so other sites can use it too.</p>
+  </main>
+  <script type="module">
+    import { verifyAgent, trustCardHtml, injectTrustCss } from "./trust-card.js";
+    injectTrustCss();
+    const out = document.getElementById("out"), input = document.getElementById("url");
+    async function check(u) {
+      out.textContent = "Checking…";
+      try { out.innerHTML = trustCardHtml(await verifyAgent(u)); }
+      catch (e) { out.textContent = "The trust service could not be reached: " + e.message; }
+    }
+    document.getElementById("f").addEventListener("submit", (e) => { e.preventDefault(); check(input.value.trim()); });
+    document.querySelectorAll("[data-u]").forEach((b) => b.addEventListener("click", () => { input.value = b.dataset.u; check(b.dataset.u); }));
+    const q = new URLSearchParams(location.search).get("url");
+    if (q) { input.value = q; check(q); }
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+*
+!supabase/functions
+!nebius/server.ts
+supabase/functions/tests
