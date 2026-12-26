@@ -107,6 +107,7 @@
   const css = `
   .tr-open{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:10px;padding:0 18px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;opacity:.92}
   .tr-open:hover{opacity:1;background:rgba(255,255,255,.1)}
+  #trial-more{margin:12px 0 0;font-size:14px;color:#55554e}#trial-more a{color:inherit;font-weight:600;text-underline-offset:3px}#trial-more a:hover{color:#121210}
   .tr-small{margin:7px 0 0;font-size:12.5px;line-height:1.45;opacity:.72;text-align:center}
   dialog.tr-dlg{border:0;padding:0;border-radius:20px;width:min(760px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto;background:#fff;color:#121210;box-shadow:0 30px 80px rgba(20,20,15,.35);font-family:"Inter","Segoe UI",system-ui,sans-serif;font-size:14.5px;line-height:1.5}
   dialog.tr-dlg::backdrop{background:rgba(18,18,16,.55)}
@@ -321,7 +322,8 @@
       // the same button on the first screen: the sign-in card only shows after scrolling
       const copy = document.getElementById('lp-copy');
       if (copy) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn primary lg'; b.id = 'trial-hero'; b.textContent = 'Try it without an account'; b.style.marginTop = '16px'; b.onclick = choose; copy.appendChild(b);
-        addEventListener('scroll', () => { b.style.visibility = innerWidth > 900 && scrollY > innerHeight * .3 ? 'hidden' : ''; }, { passive: true }); }
+        const more = document.createElement('p'); more.id = 'trial-more'; more.innerHTML = 'Or <a href="agents/">watch the agents work</a> or <a href="phone/">let an AI call you</a>'; copy.appendChild(more);
+        addEventListener('scroll', () => { b.style.visibility = more.style.visibility = innerWidth > 900 && scrollY > innerHeight * .3 ? 'hidden' : ''; }, { passive: true }); }
     }
     if (!kind) return;
     const el = bar.el = document.createElement('div');

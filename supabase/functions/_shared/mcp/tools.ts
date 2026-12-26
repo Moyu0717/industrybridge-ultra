@@ -8,6 +8,15 @@ import { int, type McpServer, str, strList, type Tool, type ToolCtx, ToolError, 
 import { siteOf, WebError, type WebSearchResult } from '../web/page.ts';
 
 const ID = 'uuid or readable code';
+const partnersIn = viaRpc('mcp_search_partners');
+/** Nobody in that state: companies from other states are a better answer than none. Each one says where it is. */
+async function partnersNearby(args: Record<string, unknown>, ctx: ToolCtx) {
+  const here = await partnersIn(args, ctx);
+  if (!args.state || !Array.isArray(here) || here.length) return here;
+  const { state: _none, ...anywhere } = args;
+  const all = await partnersIn(anywhere, ctx);
+  return Array.isArray(all) ? all.map((p) => ({ ...p, outside: args.state })) : all;
+}
 const limit = int('How many results (1–50, default 10).');
 
 /** A tool returning one record: "not found" becomes a clear message instead of null. */
@@ -106,11 +115,11 @@ const matchTools: Tool[] = [
   },
   {
     name: 'search_partners', title: 'Search partners',
-    description: 'Find Malaysian solution companies (services, clients, past projects) by words, optionally in one state.',
+    description: 'Find Malaysian solution companies (services, clients, past projects) by words, optionally in one state. When that state has none, companies from other states come back, marked "outside".',
     inputSchema: { type: 'object', properties: {
       query: str('e.g. "machine vision factory automation".'), state: str('Malaysian state, e.g. "Penang".'), limit,
     } },
-    call: viaRpc('mcp_search_partners'),
+    call: partnersNearby,
   },
   {
     name: 'get_challenge', title: 'Get a challenge',

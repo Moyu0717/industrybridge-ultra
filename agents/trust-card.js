@@ -45,7 +45,7 @@ export function trustCardHtml(card) {
     ["Site not refused", yes(c.origin_allowed)],
     ["Files load and are a valid network", yes(c.reachable && c.valid)],
     ["Files unchanged since " + (c.pinned_at ? String(c.pinned_at).slice(0, 10) : "first seen"), c.first_seen ? "first seen now" : yes(c.digest_match)],
-    ["Red checks before", String(c.history?.red_checks ?? 0)],
+    ["Failed checks before", String(c.history?.red_checks ?? 0)],
   ];
   return `<div class="ib-trust ib-trust-${v}" data-verdict="${v}" role="group" aria-label="Trust card">` +
     `<div class="ib-trust-head"><i class="ib-trust-dot" aria-hidden="true"></i><b>Trust card: ${LABEL[v]}</b> <span>${esc(card?.network || "")} · ${esc(card?.origin || "")}</span></div>` +

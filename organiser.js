@@ -495,7 +495,7 @@ button.og-row{width:100%;text-align:left;cursor:pointer;font:inherit;color:inher
       <div class="og-form" id="og-p-more" hidden></div>
       <div class="two">
         <label class="field" style="margin:0">Budget<select class="field-select" id="og-p-budget">${BUDGETS.map(b => `<option${b === 'RM 50k - 150k' ? ' selected' : ''}>${b}</option>`).join('')}</select></label>
-        <label class="field" style="margin:0">State<select class="field-select" id="og-p-state">${STATES.map(s => `<option${s === 'Melaka' ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
+        <label class="field" style="margin:0">State<select class="field-select" id="og-p-state"><option value="">Choose</option>${STATES.map(s => `<option>${s}</option>`).join('')}</select></label>
         <label class="field" style="margin:0">Needed by<input class="text-input" type="date" id="og-p-deadline"></label>
         <label class="field" style="margin:0">Who may see it<select class="field-select" id="og-p-conf"><option value="invited">Invited solvers only</option><option value="public">Public (company name shown)</option></select></label>
         ${orgs.length ? `<label class="field" style="margin:0">Company<select class="field-select" id="og-p-org"><option value="">Just me</option>${orgs.map(o => `<option value="${o.org_id}">${esc((o.organisations && o.organisations.name) || 'My company')}</option>`).join('')}</select></label>` : ''}
@@ -512,7 +512,7 @@ button.og-row{width:100%;text-align:left;cursor:pointer;font:inherit;color:inher
       e.preventDefault();
       const b = $('#og-p-go'), m = $('#og-p-msg');
       const row = { owner_id: meId(), title: $('#og-p-title').value.trim(), problem_text: [$('#og-p-text').value.trim(), more && more()].filter(Boolean).join('\n\n').slice(0, 4000), budget_band: $('#og-p-budget').value,
-        location_state: $('#og-p-state').value, deadline: $('#og-p-deadline').value || null, confidentiality: $('#og-p-conf').value, status: 'draft',
+        location_state: $('#og-p-state').value || null, deadline: $('#og-p-deadline').value || null, confidentiality: $('#og-p-conf').value, status: 'draft',
         org_id: ($('#og-p-org') && $('#og-p-org').value) || null };
       if (row.problem_text.length < 40) { m.className = 'og-msg bad'; m.textContent = 'Tell us a bit more about the problem (at least a few sentences).'; return; }
       busy(b, true, 'Posting…'); m.className = 'og-msg'; m.textContent = '';

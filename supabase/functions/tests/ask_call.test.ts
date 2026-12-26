@@ -1,6 +1,6 @@
 // deno test supabase/functions/tests/  (no keys, no network): a call that a company asked for, from the press to the mail.
 import { assert, assertEquals } from "jsr:@std/assert@1";
-import { AskRole, briefFacts, howLong, noteSafe, plainBrief, writeBrief, yesNo } from "../_shared/ask_call.ts";
+import { AskRole, briefFacts, howLong, noteSafe, plainBrief, somebodyElse, writeBrief, yesNo } from "../_shared/ask_call.ts";
 import { answered, askRole, callNews, machine, numberToDial, type PhoneDeps, resultMail, startAsk } from "../_shared/phone_out.ts";
 import { type CallState, callToken, Concierge, HOTLINE_AGENTS, VoiceSession } from "../_shared/voice.ts";
 import { cleanLine, Watch, type WatchEvent } from "../_shared/watch.ts";
@@ -188,12 +188,23 @@ Deno.test("no, wrong person, not now, never again", async () => {
   const at = async (words: string[], answers: any[] = []) => { const x = world({ status: "dialing", call_sid: "CA1", brief: "A company wants a camera." }); x.w.answers = { "phone.caller": answers }; const say = await x.pickUp(); let last = ""; for (const t of words) last = await say(t); return { ...x, last }; };
   const wrong = await at(["No, she is not here."]);
   assert(wrong.hung() && wrong.w.facts.result.outcome === "wrong_person" && !/camera/.test(JSON.stringify(wrong.w.sent)));
+  // a yes with another name is not a yes: it asks once more, and nothing about the problem is said before that
+  const other = await at(["Yes, this is Dr Tan, who is this?", "No."]);
+  assert(other.hung() && other.w.facts.result.outcome === "wrong_person" && !/camera/.test(JSON.stringify(other.w.sent)) && other.w.sent.some((m) => /I am looking for/.test(m.token ?? "")), JSON.stringify(other.w.sent));
+  const wife = await at(["Yes, I am his wife.", "Yes, that is me."]);
+  assert(!wife.hung() && /good time/.test(wife.last), wife.last);
   const busy = await at(["Speaking.", "I am driving, maybe tomorrow."]);
   assert(busy.hung() && busy.w.facts.result.outcome === "call_later" && !/camera/.test(JSON.stringify(busy.w.sent)));
   const no = await at(["Yes", "Yes", "Not for me.", "Yes, tell them."], [turn("declined", { reason: "no time this year" })]);
   assert(no.hung() && no.w.responds[0].p_answer === "declined" && no.w.responds[0].p_reason === "no time this year");
   const never = await at(["Yes", "Please stop calling me."]);
   assert(never.hung() && never.w.stopped && never.w.facts.result.outcome === "no_calls");
+});
+
+Deno.test("who is on the phone", () => {
+  const lim = ["lim", "shu", "fen"];
+  for (const s of ["Yes, this is Dr Tan", "Hello, this is Mr. Raj speaking", "yes i am his assistant", "Saya Encik Ahmad", "This is Farah", "My name is Nurul"]) assert(somebodyElse(s, lim), s);
+  for (const s of ["Yes", "Yes, this is Dr. Lim", "This is Lim Shu Fen", "Speaking", "This is she", "I am driving", "I'm in a meeting", "this is me", "yes i am", "Hello?", "Who is this?", "I am the one"]) assert(!somebodyElse(s, lim), s);
 });
 
 Deno.test("nobody picks up, a machine picks up, the phone company refuses", async () => {

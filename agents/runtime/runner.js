@@ -11,6 +11,7 @@
 import { ChatMessageType, filterSlyData, allowedDownstreamSly, parseExternalAgent } from "./kernel.js";
 import { actionContext, proposalRefs } from "./actions.js";
 import { asData, fillPass, passFor, passSchema, passSearch, passText, passUses, plainAnswer } from "./visitor-pass.js"; // IndustryBridge change
+import { collectMarks } from "./demo-marks.js"; // IndustryBridge change
 import { AgentOff, offSignal, peerKey, whileOn } from "./agent-switch.js"; // IndustryBridge change
 import { parseAgentResponse, agentPresentationContext } from "./cruse.js";
 import { applyPendingSteering, runInterruptibleModelCall } from "./turn-control.js";
@@ -404,7 +405,9 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
         return `The user declined to send this request to ${host}. Continue without it.`;
       }
     }
-    return whileOn(ctx.agentSwitch, ctx.switchKeys || [], (signal) => entry.client.callTool(entry.mcpName, args, parentSpan, signal)); // IndustryBridge change
+    const found = await whileOn(ctx.agentSwitch, ctx.switchKeys || [], (signal) => entry.client.callTool(entry.mcpName, args, parentSpan, signal)); // IndustryBridge change
+    if (ctx.composition) collectMarks(ctx.composition.madeUp ||= new Map(), found); // names of made-up entries keep their mark in the answer
+    return found;
   }
 
   if (entry.kind === "link") {
@@ -442,7 +445,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
       if (decision === "decline") {
         ctx.trace.note("consent", { parent: parentSpan, origin: ctx.displayOrigin, peerOrigin: host, decision: "declined" });
         if (ctx.agentSwitch?.isOff(peerKey(entry.url))) return offMessage(entry.label || host);
-        return gate.closed ? `${entry.label || host} could not come in: ${gate.closed} Tell the visitor in one sentence and go on without it.` : `The user declined to contact ${host}. Proceed without it and note that to the user.`;
+        return gate.closed ? `${entry.label || host} could not come in: ${gate.closed} Tell the visitor in one sentence and go on without it.` : `The visitor chose to keep ${entry.label || host} outside, so nothing was sent to it. This is not a failure. Do not ask it again. Say in one sentence that you went on without it because they kept it outside, and that they can ask the same question again and let it in. Then help with what you have.`;
       }
       requestText = passText(gate.values); // as the visitor saw it, or changed it
     }

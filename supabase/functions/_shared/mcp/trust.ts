@@ -145,7 +145,7 @@ export async function verifyAgent(raw: string, deps: TrustDeps): Promise<TrustCa
       }
     }
   }
-  if (card.checks.history.red_checks > 0 && card.verdict !== 'red') reasons.push(`This site had ${card.checks.history.red_checks} red check(s) before.`);
+  if (card.checks.history.red_checks > 0 && card.verdict !== 'red') reasons.push(card.checks.history.red_checks === 1 ? 'It failed one check before.' : `It failed ${card.checks.history.red_checks} checks before.`);
   const rec = await deps.record({ key, origin, manifest_sri: card.sri.manifest, network_sri: card.sri.network, verdict: card.verdict, checks: card.checks })
     .catch((e) => { console.error('trust_record', e); return null; });
   if (rec?.red_checks !== undefined) card.checks.history.red_checks = rec.red_checks;

@@ -74,6 +74,7 @@
   <script type="module">
     import { Engine, TraceBus, AgentNetwork, validateNetwork, parseHocon } from "./runtime/index.js";
     import { reviewActions } from "./runtime/action-transport.js";
+    import { trustCheck } from "./trust-card.js";
 
     const $ = (id) => document.getElementById(id);
     const AGENTS = new URL("./", location.href).href.replace(/\/$/, "");
@@ -109,15 +110,24 @@
     const events = (engine, kind) => engine.trace.events.filter((e) => e.kind === kind);
 
     let consentLog = null;
-    function askConsent(info) {
+    async function askConsent(info) {
       if (info.kind === "mcp") {
         consentLog?.(`asked about the read-only data server ${info.peerOrigin}: allowed for this check`, "warn");
-        return Promise.resolve("allow");
+        return "allow";
       }
+      // As on the agents page: our trust service reads the partner's files first, this browser does not. Only the files it
+      // read may run here, so without its answer the partner stays outside.
+      const trust = await trustCheck(info), files = trust.card?.sri;
+      if (trust.verdict === "red" || !files?.manifest || !files?.network) {
+        consentLog?.(trust.verdict === "red" ? "the trust check refused this partner" : "the trust service did not answer, so the partner stays outside. Try again in a minute", "warn");
+        return "decline";
+      }
+      consentLog?.(`trust check: ${trust.card.reasons?.[0] || trust.verdict}`, "ok");
+      if (info.gate) info.gate.files = files;
       return new Promise((resolve) => {
         const d = $("consent");
-        $("consent-text").innerHTML = `<strong>${esc(info.peerLabel || info.peerOrigin)}</strong> (${esc(info.peerOrigin)}) is a partner network on another site. Send it this request?<br><code>${esc(String(info.requestText || "").slice(0, 160))}</code>`;
-        const done = (v) => { d.close(); resolve(v); };
+        $("consent-text").innerHTML = `<strong>${esc(info.peerLabel || info.peerOrigin)}</strong> (${esc(info.peerOrigin)}) is a partner network on another site. Send it this request?<br><code>${esc(String(info.requestText || "").slice(0, 160))}</code>${trust.html || ""}`;
+        const done = (v) => { d.close(); consentLog?.(`you chose: ${v}`); resolve(v); };
         d.querySelectorAll("button").forEach((b) => { b.onclick = () => done(b.value); });
         d.oncancel = () => done("decline");
         d.showModal();
@@ -275,8 +285,8 @@
       consentLog = log;
       engine.onConsent = async (info) => {
         if (info.kind === "network") fetchedBeforeAnswer = NET.filter((n) => n.at >= start && hostOf(n.url) === peerOrigin).length;
-        const d = await askConsent(info);
-        if (info.kind === "network") { decision = d; log(`you chose: ${d}`); }
+        const asked = NET.length, d = await askConsent(info);
+        if (info.kind === "network") { decision = d; fetchedBeforeAnswer += NET.slice(asked).filter((n) => hostOf(n.url) === peerOrigin).length; }
         return d;
       };
       const r = await engine.runTurn("Who could sponsor an AI hackathon in Johor Bahru for 150 students?", { slyData: { ...PRIVATE } });

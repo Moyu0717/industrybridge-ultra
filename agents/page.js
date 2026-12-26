@@ -121,6 +121,10 @@ async function start() {
     if (ev.kind === "gate" && ev.state === "decided") map.decided(ev.peerOrigin, ev.decision);
     if (ev.kind === "gate" && ev.state === "asked" && app.dataset.view === "cafe") showSide(true); // the question is in the panel
     map.apply(ev); cafe.apply(ev); steps.apply(ev);
+    if (ev.kind === "model_call" && ev.waitingMs) { // on a phone this line is all there is to see
+      const t = document.querySelector(".ns-turn-status-text");
+      if (t) t.textContent = `The free AI is busy. Trying again in ${Math.round(ev.waitingMs / 1000)} seconds…`;
+    }
     if (ev.kind === "gate" && ev.target === "network") { // the line under the question, while the visitor decides
       const t = document.querySelector(".ns-turn-status-text"), who = names.get(peerKey(ev.peerUrl)) || ev.peerOrigin;
       if (t && ev.state !== "decided") t.textContent = ev.state === "asked" ? `Checking ${who} on the bridge…` : ev.verdict === "red" ? `${who} may not come in` : ev.files ? `${who} is at the door. You decide` : `${who} waits outside. You decide`;

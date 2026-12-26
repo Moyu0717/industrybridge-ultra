@@ -22,6 +22,8 @@ Page: https://moyu0717.github.io/industrybridge-ultra/agents/. Network URL for o
 | `agent-panel.js`, `agent-steps.js` | the agents panel (also used by [the phone](../phone/), the jury and the photo): what each agent did, does and means to do, what it got, and its switch. `agent-steps.js` turns the runtime's trace into its lines |
 | `runtime/agent-switch.js` | turning an agent off: stops its running calls and keeps it out until the visitor turns it on. Enforced in the runtime, not in the panel |
 | `test/panel.e2e.mjs` | compares every line in the café and the panel with the requests that really left the page |
+| `runtime/demo-marks.js`, `test/demo-marks.test.mjs` | made-up people and organisations keep their "(demo)" mark in every answer, whatever the AI model writes |
+| `test/spec.e2e.mjs` | the spec checks page, in a browser |
 | `test/keys.e2e.mjs` | where a visitor's own AI key goes: only to its provider, never to us |
 | `test/hostile.e2e.mjs` | a hostile partner website against the page: 21 checks |
 | `test/agents.e2e.mjs` | browser test (Playwright): fake router + fake MCP, or `LIVE=1` against the live site |

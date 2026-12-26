@@ -2,79 +2,79 @@
  "id": "sponsors",
  "title": "an organiser",
  "question": "Who could sponsor an AI hackathon in Johor Bahru for 150 students?",
- "recorded_at": "2026-12-25T05:27:58.524Z",
- "answer": "**Potential sponsors for an AI hackathon in Johor Bahru (≈150 participants)**  \n\n| Sponsor | Fit score (0‑100) | Evidence |\n|--------|-------------------|----------|\n| Google | 90 | Sponsored **Project 2030: MyAI Future Hackathon** (May 2026, Johor Bahru) |\n| Dell Technologies | 85 | Sponsored **UTMxHackathon'25** (April 2025, Johor Bahru) |\n| TalentCorp | 80 | Sponsored **Project 2030: MyAI Future Hackathon** (May 2026, Johor Bahru) |\n| 1337 Ventures | 70 | Sponsored **Project 2030: MyAI Future Hackathon** (May 2026, Johor Bahru) |",
+ "recorded_at": "2026-12-26T09:36:58.418Z",
+ "answer": "**Potential sponsors for an AI hackathon in Johor Bahru (≈150 participants)**  \n\n| Rank | Sponsor | Score (0‑100) | Evidence (event & year) |\n|------|---------|--------------|--------------------------|\n| 1 | Google | 92 | *Project 2030: MyAI Future Hackathon* – 2026 (Johor Bahru) |\n| 2 | TalentCorp | 84 | *Project 2030: MyAI Future Hackathon* – 2026 (Johor Bahru) |\n| 3 | 1337 Ventures | 78 | *Project 2030: MyAI Future Hackathon* – 2026 (Johor Bahru) |\n| 4 | Dell Technologies | 66 | *UTMxHackathon'25* – 2025 (Johor Bahru) |\n| 5 | AWS (optional) | 45 | *Great Malaysia AI Hackathon* – 2025 (Kuala Lumpur) |\n\nThese sponsors have previously supported AI‑focused events in Malaysia and match the size and location of your hackathon. You can now approach the top‑ranked sponsors (Google, TalentCorp, 1337 Ventures) with your event details.",
  "events": [
   {
-   "t": 136,
+   "t": 298,
    "phase": "start",
    "kind": "run",
    "id": "s3",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "status": "running",
-   "wall": 1798176467964,
+   "wall": 1798277809765,
    "input": "Who could sponsor an AI hackathon in Johor Bahru for 150 students?"
   },
   {
-   "t": 141,
+   "t": 311,
    "phase": "start",
    "kind": "agent",
    "id": "s4",
    "parent": "s3",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "agent": "concierge",
    "status": "running",
    "network": "industrybridge",
-   "wall": 1798176467969
+   "wall": 1798277809778
   },
   {
-   "t": 143,
+   "t": 314,
    "phase": "start",
    "kind": "model_call",
    "id": "s5",
    "parent": "s4",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "status": "running",
-   "wall": 1798176467971
+   "wall": 1798277809782
   },
   {
-   "t": 3023,
+   "t": 2421,
    "phase": "end",
    "kind": "model_call",
    "id": "s5",
    "parent": "s4",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 2880,
+   "durationMs": 2107,
    "respModel": "openai/gpt-oss-120b",
-   "wall": 1798176470851,
+   "wall": 1798277811889,
    "toolCalls": [
     "sponsors"
    ]
   },
   {
-   "t": 3024,
+   "t": 2422,
    "phase": "note",
    "kind": "plan",
    "parent": "s4",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "agent": "concierge",
-   "wall": 1798176470852,
+   "wall": 1798277811890,
    "next": [
     "answer"
    ]
   },
   {
-   "t": 3025,
+   "t": 2423,
    "phase": "start",
    "kind": "tool",
    "id": "s8",
    "parent": "s4",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "status": "running",
    "tool": "sponsors",
    "toolKind": "linked network",
-   "wall": 1798176470853,
+   "wall": 1798277811891,
    "args": {
     "people": "150",
     "place": "Johor Bahru",
@@ -82,22 +82,22 @@
    }
   },
   {
-   "t": 3028,
+   "t": 2428,
    "phase": "note",
    "kind": "gate",
    "parent": "s8",
    "peerOrigin": "neohxy.github.io",
-   "wall": 1798176470856,
+   "wall": 1798277811896,
    "target": "network",
    "state": "asked"
   },
   {
-   "t": 3817,
+   "t": 3177,
    "phase": "note",
    "kind": "gate",
    "parent": "s8",
    "peerOrigin": "neohxy.github.io",
-   "wall": 1798176471645,
+   "wall": 1798277812644,
    "target": "network",
    "state": "checked",
    "verdict": "green",
@@ -106,57 +106,57 @@
    "reason": "Same files as when first seen (2026-12-25)."
   },
   {
-   "t": 4220,
+   "t": 3246,
    "phase": "note",
    "kind": "gate",
    "parent": "s8",
    "peerOrigin": "neohxy.github.io",
-   "wall": 1798176472048,
+   "wall": 1798277812713,
    "target": "network",
    "state": "decided",
    "decision": "allow",
    "why": ""
   },
   {
-   "t": 4222,
+   "t": 3247,
    "phase": "start",
    "kind": "remote_fetch",
    "id": "s13",
    "parent": "s8",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "peerOrigin": "neohxy.github.io",
    "url": "https://neohxy.github.io/industrybridge-prototype/peers/sponsor-scout/sponsor_scout",
    "status": "running",
-   "wall": 1798176472050
+   "wall": 1798277812715
   },
   {
-   "t": 4626,
+   "t": 3385,
    "phase": "end",
    "kind": "remote_fetch",
    "id": "s13",
    "parent": "s8",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "peerOrigin": "neohxy.github.io",
    "url": "https://neohxy.github.io/industrybridge-prototype/peers/sponsor-scout/sponsor_scout",
    "status": "ok",
-   "durationMs": 405,
+   "durationMs": 138,
    "brand": "Sponsor Scout",
    "network": "sponsor_scout",
-   "wall": 1798176472454
+   "wall": 1798277812853
   },
   {
-   "t": 4628,
+   "t": 3387,
    "phase": "start",
    "kind": "remote_call",
    "id": "s15",
    "parent": "s8",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "peerOrigin": "neohxy.github.io",
    "method": "fetch-and-run-locally",
    "status": "running",
    "brand": "Sponsor Scout",
    "network": "sponsor_scout",
-   "wall": 1798176472455,
+   "wall": 1798277812855,
    "requestPayload": {
     "user_message": {
      "text": "Topic: AI hackathon\nPlace: Johor Bahru\nPeople: 150"
@@ -164,7 +164,7 @@
    }
   },
   {
-   "t": 4628,
+   "t": 3388,
    "phase": "start",
    "kind": "agent",
    "id": "s16",
@@ -173,47 +173,47 @@
    "agent": "sponsor_ranker",
    "status": "running",
    "network": "sponsor_scout",
-   "wall": 1798176472456
+   "wall": 1798277812855
   },
   {
-   "t": 5395,
+   "t": 3888,
    "phase": "start",
    "kind": "model_call",
    "id": "s23",
    "parent": "s16",
    "origin": "neohxy.github.io",
    "status": "running",
-   "wall": 1798176473223
+   "wall": 1798277813355
   },
   {
-   "t": 6955,
+   "t": 4933,
    "phase": "end",
    "kind": "model_call",
    "id": "s23",
    "parent": "s16",
    "origin": "neohxy.github.io",
    "status": "ok",
-   "durationMs": 1561,
+   "durationMs": 1045,
    "respModel": "openai/gpt-oss-120b",
-   "wall": 1798176474783,
+   "wall": 1798277814400,
    "toolCalls": [
     "mcp_search_library"
    ]
   },
   {
-   "t": 6956,
+   "t": 4934,
    "phase": "note",
    "kind": "plan",
    "parent": "s16",
    "origin": "neohxy.github.io",
    "agent": "sponsor_ranker",
-   "wall": 1798176474784,
+   "wall": 1798277814402,
    "next": [
     "answer"
    ]
   },
   {
-   "t": 6956,
+   "t": 4934,
    "phase": "start",
    "kind": "tool",
    "id": "s26",
@@ -222,14 +222,14 @@
    "status": "running",
    "tool": "mcp_search_library",
    "toolKind": "MCP",
-   "wall": 1798176474784,
+   "wall": 1798277814402,
    "args": {
     "limit": "10",
     "query": "AI Johor Bahru"
    }
   },
   {
-   "t": 6957,
+   "t": 4935,
    "phase": "start",
    "kind": "mcp_call",
    "id": "s27",
@@ -238,7 +238,7 @@
    "method": "tools/call",
    "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-data",
    "status": "running",
-   "wall": 1798176474785,
+   "wall": 1798277814403,
    "args": {
     "name": "search_library",
     "arguments": {
@@ -248,7 +248,7 @@
    }
   },
   {
-   "t": 7824,
+   "t": 5271,
    "phase": "end",
    "kind": "mcp_call",
    "id": "s27",
@@ -257,8 +257,8 @@
    "method": "tools/call",
    "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-data",
    "status": "ok",
-   "durationMs": 867,
-   "wall": 1798176475652,
+   "durationMs": 336,
+   "wall": 1798277814739,
    "args": {
     "name": "search_library",
     "arguments": {
@@ -268,47 +268,47 @@
    }
   },
   {
-   "t": 7825,
+   "t": 5273,
    "phase": "end",
    "kind": "tool",
    "id": "s26",
    "parent": "s16",
    "origin": "neohxy.github.io",
    "status": "ok",
-   "durationMs": 869,
+   "durationMs": 339,
    "tool": "mcp_search_library",
    "toolKind": "MCP",
-   "wall": 1798176475653,
+   "wall": 1798277814741,
    "args": {
     "limit": "10",
     "query": "AI Johor Bahru"
    }
   },
   {
-   "t": 7826,
+   "t": 5275,
    "phase": "start",
    "kind": "model_call",
    "id": "s31",
    "parent": "s16",
    "origin": "neohxy.github.io",
    "status": "running",
-   "wall": 1798176475654
+   "wall": 1798277814743
   },
   {
-   "t": 9517,
+   "t": 7291,
    "phase": "end",
    "kind": "model_call",
    "id": "s31",
    "parent": "s16",
    "origin": "neohxy.github.io",
    "status": "ok",
-   "durationMs": 1690,
+   "durationMs": 2016,
    "respModel": "openai/gpt-oss-120b",
-   "wall": 1798176477345,
+   "wall": 1798277816758,
    "toolCalls": []
   },
   {
-   "t": 9517,
+   "t": 7292,
    "phase": "end",
    "kind": "agent",
    "id": "s16",
@@ -316,37 +316,37 @@
    "origin": "neohxy.github.io",
    "agent": "sponsor_ranker",
    "status": "ok",
-   "durationMs": 4889,
+   "durationMs": 3904,
    "network": "sponsor_scout",
-   "wall": 1798176477345
+   "wall": 1798277816759
   },
   {
-   "t": 9519,
+   "t": 7294,
    "phase": "end",
    "kind": "remote_call",
    "id": "s15",
    "parent": "s8",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "peerOrigin": "neohxy.github.io",
    "method": "fetch-and-run-locally",
    "status": "ok",
-   "durationMs": 4891,
+   "durationMs": 3907,
    "brand": "Sponsor Scout",
    "network": "sponsor_scout",
-   "wall": 1798176477347
+   "wall": 1798277816762
   },
   {
-   "t": 9520,
+   "t": 7297,
    "phase": "end",
    "kind": "tool",
    "id": "s8",
    "parent": "s4",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 6495,
+   "durationMs": 4874,
    "tool": "sponsors",
    "toolKind": "linked network",
-   "wall": 1798176477348,
+   "wall": 1798277816765,
    "args": {
     "people": "150",
     "place": "Johor Bahru",
@@ -354,50 +354,50 @@
    }
   },
   {
-   "t": 9521,
+   "t": 7299,
    "phase": "start",
    "kind": "model_call",
-   "id": "s299",
+   "id": "s535",
    "parent": "s4",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "status": "running",
-   "wall": 1798176477349
+   "wall": 1798277816766
   },
   {
-   "t": 10519,
+   "t": 8605,
    "phase": "end",
    "kind": "model_call",
-   "id": "s299",
+   "id": "s535",
    "parent": "s4",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 998,
+   "durationMs": 1307,
    "respModel": "openai/gpt-oss-120b",
-   "wall": 1798176478347,
+   "wall": 1798277818073,
    "toolCalls": []
   },
   {
-   "t": 10519,
+   "t": 8606,
    "phase": "end",
    "kind": "agent",
    "id": "s4",
    "parent": "s3",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "agent": "concierge",
    "status": "ok",
-   "durationMs": 10378,
+   "durationMs": 8295,
    "network": "industrybridge",
-   "wall": 1798176478347
+   "wall": 1798277818074
   },
   {
-   "t": 10520,
+   "t": 8608,
    "phase": "end",
    "kind": "run",
    "id": "s3",
-   "origin": "127.0.0.1:8102",
+   "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 10385,
-   "wall": 1798176478348,
+   "durationMs": 8310,
+   "wall": 1798277818075,
    "input": "Who could sponsor an AI hackathon in Johor Bahru for 150 students?"
   }
  ]

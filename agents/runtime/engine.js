@@ -17,6 +17,7 @@ import { createTurnEventStream } from "./execution-stream.js";
 import { TurnControl } from "./turn-control.js";
 import { ActionRegistry, actionBindings, cloneData } from "./actions.js";
 import { plainAnswer, quietParts, sri } from "./visitor-pass.js"; // IndustryBridge change
+import { keepMarks } from "./demo-marks.js"; // IndustryBridge change
 import { loadActionModule, registerRemoteActions } from "./action-transport.js";
 import { randomUuid } from "./web-crypto.js";
 
@@ -558,6 +559,7 @@ export class Engine {
         result.text = plainAnswer(result.text, 12000, this.answerHosts || []);
         result.presentation = quietParts(result.presentation);
       }
+      result.text = keepMarks(result.text, ctx.composition.madeUp); // IndustryBridge change: made-up entries stay marked
       this.rememberActionPresentation(result);
       // Persist this turn so the next turn has conversation context.
       this.history.push({ role: "user", content: message });

@@ -26,7 +26,7 @@ const sri = (f) => "sha256-" + createHash("sha256").update(fs.readFileSync(path.
 const until = async (fn, ms = 15000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await fn()) return true; await new Promise((r) => setTimeout(r, 40)); } return false; };
 
 const browser = await chromium.launch();
-async function open({ size = [1366, 768], url = BASE, verdict = "green", trustMs = 60, slow = {}, storage = {} } = {}) {
+async function open({ size = [1366, 768], url = BASE, verdict = "green", trustMs = 60, trustHeld = null, slow = {}, storage = {} } = {}) {
   const page = await browser.newPage({ viewport: { width: size[0], height: size[1] }, deviceScaleFactor: SHOTS ? 2 : 1 });
   const seen = { ai: [], search: [], peer: [], errors: [], offered: [], got: "" };
   page.on("pageerror", (e) => seen.errors.push(String(e)));
@@ -59,7 +59,7 @@ async function open({ size = [1366, 768], url = BASE, verdict = "green", trustMs
     if (body.method === "initialize") return reply({ protocolVersion: "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: server, version: "test" } });
     if (body.method === "tools/list") return reply({ tools: ["search_programs", "get_program", "search_library"].map((n) => ({ name: n, description: n, inputSchema: { type: "object", properties: { query: { type: "string" } } } })) });
     if (server !== "ib-trust") { seen.search.push(body.params.name); await wait(slow.search ?? 60); return reply({ content: [{ type: "text", text: "{}" }], structuredContent: { result: { hits: [] } }, isError: false }); }
-    await wait(trustMs);
+    await (trustHeld ?? wait(trustMs));
     const card = { verdict, origin: PEER.slice(0, 24), network: "sponsor_scout", checks: { https: true, origin_allowed: true, reachable: true, valid: true, digest_match: verdict !== "red", first_seen: false, history: { red_checks: 0 } },
       reasons: [verdict === "red" ? "Its files changed since they were pinned." : "Same files as pinned."], sri: { manifest: sri("agent-manifest.json"), network: sri("sponsor_scout.network.json") }, note: "" };
     reply({ content: [{ type: "text", text: JSON.stringify(card) }], structuredContent: { result: card }, isError: false });
@@ -84,7 +84,8 @@ async function open({ size = [1366, 768], url = BASE, verdict = "green", trustMs
 const SWITCH = (name) => `.ap-row[aria-label="${name}"] .ap-sw`;
 
 { // over the bridge, one step at a time
-  const { page, seen, row, lamp, ask, done, prompt, shot } = await open({ trustMs: 900 });
+  let answer; const trustHeld = new Promise((go) => answer = go); // the check answers when the test says so, however slow the machine is
+  const { page, seen, row, lamp, ask, done, prompt, shot } = await open({ trustHeld });
   ok(await page.locator("#ib-cafe").isVisible() && await page.locator("#ib-side").isVisible(), "a large screen opens in the café, with the panel beside it");
   await shot("cafe-1-start");
   await ask(ASK);
@@ -93,6 +94,7 @@ const SWITCH = (name) => `.ap-row[aria-label="${name}"] .ap-sw`;
   ok(l.lamp === "amber" && !l.up && (await row(PARTNER)).state === "check", "while the trust check runs the lamp is amber and the partner stands on the bridge", JSON.stringify(l));
   await page.waitForTimeout(250); await shot("cafe-2-bridge");
   ok(!(await prompt().count()) && !seen.peer.length, "nobody is asked and nothing is fetched before the check has answered");
+  answer();
   await prompt().waitFor({ timeout: 8000 });
   l = await lamp();
   ok(l.lamp === "green" && (await row(PARTNER)).state === "wait", "a green check turns the lamp green, and the partner waits for the visitor", JSON.stringify(l));

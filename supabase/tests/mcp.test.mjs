@@ -170,6 +170,8 @@ await call(IB_MATCH, 'search_experts', { query: 'x', confidential: true }, 'anon
 check('search_experts: confidential is passed to the embedder', confidentialSeen === true);
 r = await use(IB_MATCH, 'search_partners', { query: 'vision', state: 'Penang' }, 'anon');
 check(`search_partners "vision" in Penang (visitor): ${r.data?.length} partner(s), all in Penang, with projects`, r.data.length > 0 && r.data.every(p => p.state === 'Penang' && Array.isArray(p.projects)));
+r = await use(IB_MATCH, 'search_partners', { query: 'vision', state: 'Perlis' }, 'anon');
+check('search_partners in a state without one: companies from elsewhere, and they say so', r.data?.length > 0 && r.data.every(p => p.state !== 'Perlis' && p.outside === 'Perlis'), JSON.stringify(r.data ?? r).slice(0, 200));
 r = await use(IB_MATCH, 'get_challenge', { challenge: 'CH001' }, 'c01');
 check('get_challenge (client C01): brief and the client flag', r.data?.code === 'CH001' && r.data.is_client === true && !('owner_id' in r.data));
 check('get_challenge (student): an invite-only draft is not visible', (await call(IB_MATCH, 'get_challenge', { challenge: 'CH001' }, 's01')).isError);

@@ -52,7 +52,7 @@ function drawBoard() {
     board.querySelector('input').onchange = e => { floor = Math.max(0, Math.round(Number(e.target.value) || 0)); };
     realLine();
   } else if (kind === 'phone_in') {
-    board.innerHTML = s === 'over' ? `<h2>The call is over</h2><p>The words of the call are gone. Nothing was saved.</p>${again()}` : `<h2>You are on the hotline</h2><p>Ask about funding, past hackathons, experts or companies. The AI looks it up in our lists and reads the answer.</p>`;
+    board.innerHTML = s === 'over' ? `<h2>The call is over</h2><p>The words of the call are gone. Nothing was saved.</p>${again()}` : `<h2>You are on the hotline</h2><p>Ask about hackathons you can join, past ones, experts or companies. The AI looks it up in our lists and reads the answer.</p>`;
   } else if (s === 'over') {
     if (!ended()) { board.innerHTML = '<h2>The call is over</h2><p>The Note writer sums it up for the company.</p>'; return; }
     const f = world.facts, lines = resultLines(f.result, f.status);

@@ -34,12 +34,14 @@ check('a changed network is logged red and does NOT re-pin', changed.first_seen 
 check('last_match false after the change', (await one(`select last_match from agent_pins where network_url = $1`, [U])).last_match === false);
 const pin = (await as('service_role', `select trust_pin($1) p`, [U])).rows[0].p;
 check('trust_pin returns the pin and the red count', pin.network_sri === 'sha256-N' && pin.red_checks === 1);
+const near = (await as('service_role', `select trust_record($1,$2,'sha256-M','sha256-N','green','{}'::jsonb) r`, [U + '_2', O])).rows[0].r;
+check('a red check of another network on the same website does not count', near.red_checks === 0);
 check('unknown url: trust_pin is null', (await as('service_role', `select trust_pin('https://x.example/n') p`)).rows[0].p === null);
 await as('service_role', `select trust_pin_set($1, 'sha256-M', 'sha256-OTHER')`, [U]);
 check('the team re-pins on purpose', (await one(`select network_sri, pinned_by from agent_pins where network_url = $1`, [U])).pinned_by === 'team');
 check('no pin from a failed fetch (null digests)', (await as('service_role', `select trust_record('https://y.example/n','https://y.example',null,null,'amber','{}') r`)).rows[0].r.first_seen === false
   && !(await one(`select 1 x from agent_pins where network_url = 'https://y.example/n'`)));
-check('2 checks logged for the site', (await one(`select count(*)::int n from trust_checks where origin = $1`, [O])).n === 2);
+check('3 checks logged for the site', (await one(`select count(*)::int n from trust_checks where origin = $1`, [O])).n === 3);
 
 // demo secrets: the invite-only demo challenge's company, demo floors, demo emails
 const CH = (await one(`select id from challenges where code = 'CH001'`)).id;
