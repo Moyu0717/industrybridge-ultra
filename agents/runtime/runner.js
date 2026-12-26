@@ -12,6 +12,7 @@ import { ChatMessageType, filterSlyData, allowedDownstreamSly, parseExternalAgen
 import { actionContext, proposalRefs } from "./actions.js";
 import { asData, fillPass, passFor, passSchema, passSearch, passText, passUses, plainAnswer } from "./visitor-pass.js"; // IndustryBridge change
 import { collectMarks } from "./demo-marks.js"; // IndustryBridge change
+import { stayedOut } from "./no-answer.js"; // IndustryBridge change
 import { AgentOff, offSignal, peerKey, whileOn } from "./agent-switch.js"; // IndustryBridge change
 import { parseAgentResponse, agentPresentationContext } from "./cruse.js";
 import { applyPendingSteering, runInterruptibleModelCall } from "./turn-control.js";
@@ -421,7 +422,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
     const host = hostOfUrl(entry.url);
     // IndustryBridge change: another website is reached only with a pass (visitor-pass.js).
     if (ctx.pass) return "An agent from another website cannot contact further websites.";
-    if (ctx.agentSwitch?.isOff(peerKey(entry.url))) return offMessage(entry.label || host);
+    if (ctx.agentSwitch?.isOff(peerKey(entry.url))) { stayedOut(ctx.composition, ctx.agentLabel?.(peerKey(entry.url)) || entry.label || host, "off"); return offMessage(entry.label || host); }
     const outside = requiresThirdPartyApproval(entry.url, ctx.baseOrigin);
     const pass = outside ? passFor(ctx.passes, entry.url) : null;
     const gate = pass ? { ...fillPass(pass, args, ctx.question), uses: passUses(pass), files: null } : null;
@@ -444,8 +445,9 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
       });
       if (decision === "decline") {
         ctx.trace.note("consent", { parent: parentSpan, origin: ctx.displayOrigin, peerOrigin: host, decision: "declined" });
-        if (ctx.agentSwitch?.isOff(peerKey(entry.url))) return offMessage(entry.label || host);
-        return gate.closed ? `${entry.label || host} could not come in: ${gate.closed} Tell the visitor in one sentence and go on without it.` : `The visitor chose to keep ${entry.label || host} outside, so nothing was sent to it. This is not a failure. Do not ask it again. Say in one sentence that you went on without it because they kept it outside, and that they can ask the same question again and let it in. Then help with what you have.`;
+        if (ctx.agentSwitch?.isOff(peerKey(entry.url))) { stayedOut(ctx.composition, ctx.agentLabel?.(peerKey(entry.url)) || entry.label || host, "off"); return offMessage(entry.label || host); }
+        stayedOut(ctx.composition, ctx.agentLabel?.(peerKey(entry.url)) || entry.label || host, gate?.closed ? "closed" : "visitor");
+        return gate.closed ? `${entry.label || host} could not come in: ${gate.closed} Tell the visitor in one sentence and go on without it.` : `The visitor chose to keep ${entry.label || host} outside, so nothing was sent to it. This is not a failure. Do not ask it again. Say in one sentence that you went on without it because they kept it outside, and that they can ask the same question again and let it in. Then help with what the other agents returned. Name no company, person or event from your own memory.`;
       }
       requestText = passText(gate.values); // as the visitor saw it, or changed it
     }

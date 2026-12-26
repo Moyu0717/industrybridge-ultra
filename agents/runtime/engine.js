@@ -18,6 +18,7 @@ import { TurnControl } from "./turn-control.js";
 import { ActionRegistry, actionBindings, cloneData } from "./actions.js";
 import { plainAnswer, quietParts, sri } from "./visitor-pass.js"; // IndustryBridge change
 import { keepMarks } from "./demo-marks.js"; // IndustryBridge change
+import { noAnswer } from "./no-answer.js"; // IndustryBridge change
 import { loadActionModule, registerRemoteActions } from "./action-transport.js";
 import { randomUuid } from "./web-crypto.js";
 
@@ -559,6 +560,9 @@ export class Engine {
         result.text = plainAnswer(result.text, 12000, this.answerHosts || []);
         result.presentation = quietParts(result.presentation);
       }
+      // IndustryBridge change: the only helper stayed outside and nothing was looked up, so there is nothing to report.
+      const nothing = noAnswer(userText, ctx.composition);
+      if (nothing) { result.text = nothing; result.presentation = undefined; }
       result.text = keepMarks(result.text, ctx.composition.madeUp); // IndustryBridge change: made-up entries stay marked
       this.rememberActionPresentation(result);
       // Persist this turn so the next turn has conversation context.

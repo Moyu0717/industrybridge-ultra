@@ -23,6 +23,7 @@ Page: https://moyu0717.github.io/industrybridge-ultra/agents/. Network URL for o
 | `runtime/agent-switch.js` | turning an agent off: stops its running calls and keeps it out until the visitor turns it on. Enforced in the runtime, not in the panel |
 | `test/panel.e2e.mjs` | compares every line in the café and the panel with the requests that really left the page |
 | `runtime/demo-marks.js`, `test/demo-marks.test.mjs` | made-up people and organisations keep their "(demo)" mark in every answer, whatever the AI model writes |
+| `runtime/no-answer.js`, `test/no-answer.test.mjs` | when the only helper for a question stayed outside, code writes the answer, so a model cannot fill the gap with names it remembers |
 | `test/spec.e2e.mjs` | the spec checks page, in a browser |
 | `test/keys.e2e.mjs` | where a visitor's own AI key goes: only to its provider, never to us |
 | `test/hostile.e2e.mjs` | a hostile partner website against the page: 21 checks |
