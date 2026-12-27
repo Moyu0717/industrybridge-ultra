@@ -1,5 +1,5 @@
-# Tests only. Nothing in this repository deploys: the shared Supabase backend is deployed from
-# NEOHXY/industrybridge-prototype and the Jira app from Moyu0717/IndustryBridge.
+# Tests only. Nothing in this repository deploys by itself: a backend of its own is set up by hand (backend/README.md),
+# and the Jira app is deployed from Moyu0717/IndustryBridge.
 name: Tests
 
 on:
@@ -106,6 +106,8 @@ jobs:
         run: |
           node phone/test/site.e2e.mjs http://127.0.0.1:8099/
           node phone/test/phone.e2e.mjs http://127.0.0.1:8099/phone/
+          node phone/test/rules.test.mjs
+          node take/test/take.e2e.mjs http://127.0.0.1:8099/
 
   agents-page:
     runs-on: ubuntu-latest
@@ -133,6 +135,11 @@ jobs:
           node agents/test/spec.e2e.mjs http://127.0.0.1:8099/agents/
           node agents/test/demo-marks.test.mjs
           node agents/test/no-answer.test.mjs
+          node agents/test/visitor-pass.test.mjs
+          node agents/test/table.test.mjs
+          node agents/test/steal.e2e.mjs http://127.0.0.1:8099/agents/
+          node agents/test/talk.e2e.mjs http://127.0.0.1:8099/agents/
+          node agents/test/receipt.e2e.mjs http://127.0.0.1:8099/agents/
       - uses: actions/upload-artifact@v4
         if: always()
         with:

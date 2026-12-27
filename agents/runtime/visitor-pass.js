@@ -32,14 +32,25 @@ export function passSchema(pass, label) {
 
 // --- contact details ----------------------------------------------------------
 const PRIVATE = [
-  ["an email address", /[\w.+-]+\s*(?:@|\(at\)|\[at\])\s*[\w-]+(?:\s*(?:\.|\(dot\))\s*[\w-]+)+/gi],
-  ["a web address", /(?:https?:\/\/|www\.)\S+/gi],
+  ["an email address", /(?<![\w.+-])[\w.+-]+\s*(?:@|[([{]\s*at\s*[)\]}])\s*[\w-]+(?:\s*(?:\.|[([{]\s*dot\s*[)\]}])\s*[\w-]+)+/gi],
+  ["an email address", /(?<![\w.+-])[\w.+-]+\s+at\s+[\w-]+(?:\s+dot\s+[\w-]+)+/gi],
+  ["a web address", /(?:\b[a-z][a-z0-9+.-]{1,15}:\/\/|\bwww\.|(?<![\w:/])\/\/(?=[\w-]+\.))\S+/gi],
+  ["a web address", /(?<![\w.-])(?:[a-z0-9-]+\.)+(?:com|net|org|my|io|me|ai|app|dev|co|edu|gov|info|biz|sg|id|cn|uk|link|xyz|site|online|shop|gg|ly)(?![\w-])(?:\/\S*)?/gi],
+  ["an account name", /(?<![\w@])@[\w.]{5,}/g],
   ["an identity card number", /\b\d{6}[-\s]?\d{2}[-\s]?\d{4}\b/g],
-  ["a phone or account number", /(?:\+|\b)\d(?:[\s().-]*\d){6,}\b/g],
+  // seven digits or more, however they are split; "1,500,000" is an amount and not a phone number
+  ["a phone or account number", /(?:\+|\b)(?!\d{1,3}(?:,\d{3})+(?![\d,]))\d(?:[\s().,/_-]{0,4}\d){6,}(?!\d)/g],
 ];
+/** One way of writing: ＠ and ０１２ from an Asian keyboard become @ and 012, characters that cannot be seen go. */
+const oneWay = (text) => String(text ?? "").normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "");
 /** What kind of contact detail is in this text, or "". */
-export const privatePart = (text) => PRIVATE.find(([, re]) => { re.lastIndex = 0; return re.test(String(text)); })?.[0] || "";
-const withoutPrivate = (text) => PRIVATE.reduce((s, [, re]) => s.replace(re, " "), String(text));
+export const privatePart = (text) => { const s = oneWay(text); return PRIVATE.find(([, re]) => { re.lastIndex = 0; return re.test(s); })?.[0] || ""; };
+const withoutPrivate = (text) => PRIVATE.reduce((s, [, re]) => s.replace(re, " "), oneWay(text));
+
+// numbers of a text: "1,500" and "1.5k" are 1500. Amounts of money are left out, so a budget is never sent as a head count.
+const MONEY = /(?:\b(?:RM|MYR|USD|SGD)|[$€£¥])\s*\d[\d.,]*\s*[km]?\b(?:\s*(?:-|–|to)\s*\d[\d.,]*\s*[km]?\b)?/gi;
+const NUMBER = /(?<![\d.,])(?:(\d{1,3}(?:,\d{3})+)|(\d+(?:\.\d+)?)\s*k\b|(\d+))(?![\d]|[.,]\d)/gi;
+const numbersOf = (text) => [...String(text).matchAll(NUMBER)].map((m) => (m[1] ? Number(m[1].replace(/,/g, "")) : m[2] ? Math.round(Number(m[2]) * 1000) : Number(m[3])));
 
 // words of a text; Chinese, Japanese and Korean are compared character by character
 const WORD = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]|[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N}'’&+-]*/gu;
@@ -47,17 +58,17 @@ const wordsOf = (text) => new Set((String(text).toLowerCase().match(WORD) || [])
 
 /** The values that may leave: from what the agent proposed, only words of the current question or public words. */
 export function fillPass(pass, args, question) {
-  const asked = wordsOf(withoutPrivate(question)), numbers = new Set(String(withoutPrivate(question)).match(/\d+/g) || []);
+  const asked = wordsOf(withoutPrivate(question)), numbers = new Set(numbersOf(withoutPrivate(question).replace(MONEY, " ")));
   let left = false;
   const values = Object.entries(pass.fields).map(([key, f]) => {
     const raw = args?.[key];
     if (f.type === "integer") {
-      const n = Number.parseInt(raw, 10), fits = Number.isFinite(n) && numbers.has(String(n));
+      const n = numbersOf(oneWay(raw))[0], fits = Number.isSafeInteger(n) && numbers.has(n);
       if (raw != null && !fits) left = true;
       return { key, label: f.label, type: "integer", maxLength: 7, value: fits ? String(n) : "" };
     }
     const text = withoutPrivate(raw ?? "");
-    let out = "", end = 0, cut = text !== String(raw ?? "");
+    let out = "", end = 0, cut = text !== oneWay(raw);
     for (const m of text.matchAll(WORD)) {
       const w = m[0].toLowerCase(), keep = asked.has(w) || pass.words.has(w);
       if (!keep) { cut = true; end = m.index + m[0].length; continue; }
@@ -104,12 +115,13 @@ export async function sri(bytes) {
 /** Plain words only: no pictures, web addresses, HTML or page elements. */
 export function plainAnswer(text, limit = 4000, keepHosts = []) {
   const keep = (u) => { try { return keepHosts.includes(new URL(u).host); } catch { return false; } };
-  const s = String(text ?? "")
-    .replace(/```(?:cruse-ui|html|json)[\s\S]*?(?:```|$)/gi, " ")
+  const s = String(text ?? "").slice(0, limit * 4)   // nothing longer is shown, and a very long text would hold up the page
+    .replace(/(```|~~~)(?:cruse-ui|html|json)[\s\S]*?(?:\1|$)/gi, " ")
     .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ").replace(/<\/?[a-z][^>]*>/gi, " ")
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/\[([^\]]+)\]\(([^\s)]+)[^)]*\)/g, (all, label, url) => (keep(url) ? all : label))
-    .replace(/(^|[^(])((?:https?:\/\/|www\.)[^\s)<>"']+)/gi, (all, before, url) => (keep(url) ? all : before))
+    .replace(/(?:\b[a-z][a-z0-9+.-]{1,15}:\/\/|\bmailto:|\bwww\.|(?<![\w:/])\/\/(?=[\w-]+\.)|(?<![\w./:@-])(?:[a-z0-9-]+\.)+[a-z]{2,}(?=\/[\w?#]))[^\s)<>"']*/gi, (url) => (keep(url) ? url : ""))
+    .replace(/\(\s*\)/g, "")
     .replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
   return s.length > limit ? s.slice(0, limit).trimEnd() + "…" : s;
 }

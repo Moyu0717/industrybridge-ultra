@@ -152,7 +152,7 @@ export async function buildToolTable(ctx, spec, chain, parentSpan) {
     if (ctx.pass && c.kind !== "agent") {
       const allowed = c.kind === "mcp" ? passSearch(ctx.pass, ref) : null;
       if (!allowed) {
-        ctx.trace.note("pass_refused", { parent: parentSpan, origin: ctx.displayOrigin, tool: typeof ref === "string" ? ref : ref.url, reason: "not on its visitor pass" });
+        ctx.trace.note("pass_refused", { parent: parentSpan, origin: ctx.displayOrigin, tool: typeof ref === "string" ? ref : ref.url, what: c.kind, reason: "not on its visitor pass" });
         continue;
       }
       const client = await ctx.resolveMcp(allowed, parentSpan);
@@ -428,6 +428,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
     const gate = pass ? { ...fillPass(pass, args, ctx.question), uses: passUses(pass), files: null } : null;
     if (pass) {
       const visits = ctx.composition.visits ||= new Map(), n = visits.get(entry.url) || 0;
+      if (n >= pass.per_question) ctx.trace.note("pass_refused", { parent: parentSpan, origin: ctx.displayOrigin, peerOrigin: host, what: "again", reason: "one question, one visit" });
       if (n >= pass.per_question) return `${entry.label || host} was already asked for this question. Use the answer you have; do not ask again.`;
       visits.set(entry.url, n + 1);
     }

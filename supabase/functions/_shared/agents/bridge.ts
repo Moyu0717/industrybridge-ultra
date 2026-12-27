@@ -76,8 +76,21 @@ const briefSchema: Schema = {
 };
 
 /** "RM40,000-80,000" -> [40000, 80000]; "RM 50k" -> [50000, 50000]. */
+const TIMES: Record<string, number> = { k: 1e3, thousand: 1e3, ribu: 1e3, m: 1e6, million: 1e6, juta: 1e6 };
 export function band(s: string | null | undefined): [number, number] | null {
-  const nums = [...String(s ?? "").matchAll(/(\d[\d,.]*)\s*(k)?/gi)].map((m) => parseFloat(m[1].replace(/,/g, "")) * (m[2] ? 1000 : 1)).filter((n) => n > 0);
+  const text = String(s ?? "");
+  const found = [...text.matchAll(/(rm|myr)?\s*(\d[\d,.]*)\s*(?:(k|thousand|ribu|m|million|juta)\b)?/gi)].map((m) => {
+    const n = m[2].replace(/[.,]+$/, "");
+    return { money: !!(m[1] || m[3]), n: parseFloat(/^\d{1,3}(\.\d{3})+$/.test(n) ? n.replace(/\./g, "") : n.replace(/,/g, "")), times: TIMES[(m[3] ?? "").toLowerCase()] ?? 1, from: m.index!, to: m.index! + m[0].length };
+  });
+  for (let i = 1; i < found.length; i++) {   // the two ends of a range belong together: "RM 10-30k" is 10,000 to 30,000
+    const a = found[i - 1], b = found[i];
+    if (!/^\s*(?:-|–|—|to|hingga)\s*$/i.test(text.slice(a.to, b.from))) continue;
+    if (a.times === 1 && a.n <= b.n && a.n < 1000) a.times = b.times;
+    a.money = b.money = a.money || b.money;
+  }
+  const money = found.some((x) => x.money) ? found.filter((x) => x.money) : found;   // not the year or the weeks beside it
+  const nums = money.map((x) => x.n * x.times).filter((n) => n > 0);
   if (!nums.length) return null;
   return [Math.min(...nums), Math.max(...nums)];
 }

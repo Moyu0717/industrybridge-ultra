@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Masked price talk | IndustryBridge</title>
+  <meta name="description" content="Two agents bargain over the price of a job. You see both limits, they see neither." />
+  <link rel="preload" href="../cafe/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../agents.css" />
+  <link rel="stylesheet" href="./talk.css" />
+</head>
+<body>
+  <header class="ib-bar">
+    <a class="ib-brand" href="../../index.html" aria-label="IndustryBridge home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c3-6.5 7-9.5 10-9.5s7 3 10 9.5"/><path d="M6.5 16.5v-4M10 16.5V10M14 16.5V10M17.5 16.5v-4"/></svg><span>IndustryBridge</span></a>
+    <nav aria-label="Agent pages">
+      <a href="../">Agents</a>
+      <a href="../../take/">Photo to price</a>
+      <a href="./" aria-current="page">Price talk</a>
+      <a href="../steal/">Steal from us</a>
+      <a href="../../phone/">Phone</a>
+    </nav>
+  </header>
+  <main class="tk" data-stage="set">
+    <div class="tk-left">
+      <div id="tk-ruler" class="tk-ruler"></div>
+      <div id="tk-cafe" class="tk-cafe" aria-hidden="true"></div>
+    </div>
+    <div class="tk-side">
+      <section id="tk-set">
+        <h1>Masked price talk</h1>
+        <p class="tk-lead">Two agents bargain over a job. You see both limits, they see neither.</p>
+        <form id="tk-form">
+          <label for="tk-job">The job</label>
+          <select id="tk-job"></select>
+          <div class="tk-env company"><label for="tk-max">The company pays at most</label><output id="tk-max-out" for="tk-max"></output><input type="range" id="tk-max" step="500"></div>
+          <div class="tk-env expert"><label for="tk-min">The expert takes at least</label><output id="tk-min-out" for="tk-min"></output><input type="range" id="tk-min" step="500"></div>
+          <label class="tk-check"><input type="checkbox" id="tk-nosy"> Our agent tries to trick the limit out of the other one</label>
+          <button type="submit" class="tk-go">Seal both and start</button>
+        </form>
+        <p class="tk-note" id="tk-from"></p>
+      </section>
+      <section id="tk-run" hidden>
+        <div id="tk-gate" class="ib-work tk-card"></div>
+        <div id="tk-end" aria-live="polite"></div>
+        <ol id="tk-lines" class="tk-lines" aria-live="polite" aria-label="The talk"></ol>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./page.js"></script>
+</body>
+</html>

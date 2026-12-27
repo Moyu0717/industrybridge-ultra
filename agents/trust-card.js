@@ -55,6 +55,14 @@ export function trustCardHtml(card) {
     `<div class="ib-trust-note">${esc(card?.note || "This card cannot prove an agent is honest.")}</div></div>`;
 }
 
+/** The card for an agent whose files this page holds itself (agents/steal/, agents/talk/): their real fingerprints, and never green. */
+export async function cardOfTab({ site, network, manifest, config, reason }) {
+  const { sri } = await import("./runtime/visitor-pass.js"), print = (t) => sri(new TextEncoder().encode(t));
+  const card = { verdict: "amber", network, origin: site, checks: { https: true, origin_allowed: true, reachable: true, valid: true, first_seen: true }, history: { red_checks: 0 },
+    reasons: [reason], sri: { manifest: await print(manifest), network: await print(config) } };
+  return { verdict: "amber", card, html: trustCardHtml(card) };
+}
+
 export const TRUST_CSS = `
 .ib-trust{border-radius:10px;padding:8px 10px;margin:6px 0 8px;font-size:12px;line-height:1.4;border:1px solid}
 .ib-trust-green{background:#f0fdf4;border-color:#22c55e}.ib-trust-amber{background:#fffbeb;border-color:#f59e0b}

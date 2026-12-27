@@ -1,0 +1,21 @@
+{
+  "brand": "IndustryBridge front desk",
+  "networks": [
+    {
+      "name": "front_desk",
+      "front_man": "concierge",
+      "hocon": "./front-desk.network.json",
+      "description": "The café of agents/steal/: one Concierge who may ask one agent from another website. Used only to let visitors attack our own bridge.",
+      "tags": ["security", "test"]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/agent-llm",
+    "mock": false,
+    "publisher_funded": true
+  },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "open", "deny_origins": [], "note": "Every visiting agent passes the trust check, gets one line and is let in by the visitor." },
+  "limits": { "max_depth": 3, "max_agent_calls": 6, "max_remote_calls": 3, "max_seconds": 90 },
+  "deployment": { "mode": "static", "self_contained_runtime": true }
+}

@@ -4,6 +4,7 @@
 //   const cafe = mountAgentCafe(element, { network, links, labels, cast, art: "./cafe/", onPick: (key) => … });
 //   trace.addEventListener("event", (e) => cafe.apply(e.detail));   // the events of the nsDeploy browser runtime
 //   cafe.switched("scoper", true);                                  // the visitor turned an agent off (true) or on
+//   cafe.speak("scoper", "Hello");                                 // words that the page has from that agent
 //   cafe.reset();                                                   // before a new question
 //
 // Every move comes from an event of the page's own trace: an agent that starts gets its task from the counter, and one
@@ -25,6 +26,12 @@ const parse = (a) => { if (typeof a !== "string") return a; try { return JSON.pa
 const ICONS = {
   task: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11l2 2v14l-2 2H7l-2-2V5z" fill="#fff7df" stroke="#2a1d18" stroke-width="2"/><path d="M9 8h7M9 12h7M9 16h4" stroke="#5c7a3c" stroke-width="2"/></svg>`,
   result: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h7l2 3h11v11H2z" fill="#a6e86b" stroke="#2a1d18" stroke-width="2"/><path d="m8 14 3 3 5-5" fill="none" stroke="#2a1d18" stroke-width="2.4"/></svg>`,
+};
+
+// What an agent from another website says when it reaches for something that is not on its pass, and the door host's answer.
+const WANTS = {
+  mcp: ["Let me call my own server", "That is not on its pass"], remote: ["I will bring in a friend", "One pass, one agent"],
+  coded: ["Let me run my own code", "No code from outside"], toolbox: ["Just one quick web request", "Not on its pass either"],
 };
 
 const CSS = `
@@ -114,7 +121,7 @@ export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}
     desks.set(s.url, { ...s, spot, lab: i < SPOTS.length ? lab(esc(label(s.name, human(s.name))), at) : null });
   });
   const lampLab = peer ? lab("", (p) => [p.lamp.x + 7, p.lamp.y - 5], { up: true, hidden: true }) : null;
-  if (peer) lab(`${esc(peer.host || "another website")}<small>another website</small>`, (p) => [p.house.x + 31, p.house.y - 4], { up: true });
+  if (peer) lab(`${esc(labels[peer.host]?.name || peer.host || "another website")}<small>another website</small>`, (p) => [p.house.x + 31, p.house.y - 4], { up: true });
   function sign(text, cls) { if (!lampLab) return; lampLab.el.hidden = !text; lampLab.el.className = "ac-lab " + (cls || ""); lampLab.el.textContent = text || ""; if (plan) stick(lampLab); }
 
   // --- the people -------------------------------------------------------------
@@ -238,7 +245,7 @@ export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}
   function apply(ev) {
     if (!ev) return;
     const { phase, kind } = ev;
-    if (kind === "run" && phase === "start") { reset(); then(desk, async () => { mark(desk, "on"); say(desk, "Let me see who can help…"); }); }
+    if (kind === "run" && phase === "start") { reset(); then(desk, async () => { mark(desk, "on"); say(desk, phrase(g.front, "doing", "Let me see who can help…")); }); }
     if (phase === "start" && ev.id) spans.set(ev.id, { parent: ev.parent, who: null });
     if (phase === "update") {
       if (kind === "model_call" && ev.waitingMs && spans.get(ev.id) && spans.get(ev.id).waited !== ev.waitingMs) {
@@ -289,6 +296,10 @@ export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}
         await sleep(a.waiting > 3 ? 150 : 450);
         if (a.waiting < 2) await walk(a, a === guest ? INSIDE : a.home);
       });
+    } else if (kind === "pass_refused" && guest) {           // it wanted more than its pass gives, or our own agent did
+      const mine = foreign(ev.origin) && WANTS[ev.what];
+      if (mine) then(guest, async () => { mark(guest, "on"); say(guest, mine[0], { cls: "warn" }); await sleep(still ? 0 : 900); say(host, mine[1], { cls: "warn", ms: 2600 }); await sleep(still ? 0 : 700); });
+      else if (ev.what === "again" && ev.peerOrigin === peer.host) then(desk, async () => { say(host, "It had its one visit", { cls: "warn", ms: 2600 }); });
     } else if (kind === "remote_fetch" && phase === "end" && ev.status === "error" && foreign(ev.peerOrigin)) {
       const swapped = /not the ones/i.test(ev.error || "");
       then(guest, async () => {
@@ -303,9 +314,10 @@ export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}
         await walk(guest, INSIDE);
         if (guest.off) return leave(guest);
         mark(guest, bad ? "bad" : "");
-        say(guest, bad ? "Sorry, I could not finish this" : "Here is my list. Goodbye!", { ms: 3200, cls: bad ? "bad" : "", note: bad ? "" : secs(ev.durationMs) });
+        say(guest, bad ? "Sorry, I could not finish this" : phrase(peer.slot, "bye", "Here is my list. Goodbye!"), { ms: 3200, cls: bad ? "bad" : "", note: bad ? "" : secs(ev.durationMs) });
         if (!bad) await pass(guest, desk, "result");
         await sleep(still ? 0 : 1500);
+        if (labels[peer.slot]?.search) { say(guest, ""); say(host, labels[peer.slot].search, { ms: 4200 }); await walk(guest, DOOR); await sleep(still ? 0 : 1300); } // its bag is looked into at the door
         await leave(guest);                              // its pass ends with its answer
       });
     } else if (kind === "run" && phase === "end") {
@@ -313,7 +325,7 @@ export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}
       Promise.race([Promise.all([...actors.values()].map((a) => a.queue)), sleep(3500)]).then(() => {
         if (mine !== epoch) return;
         mark(desk, bad ? "bad" : "");
-        say(desk, bad ? "That did not work" : "The answer is on the board", { ms: bad ? 0 : 6000, cls: bad ? "bad" : "", note: bad ? "" : secs(ev.durationMs) });
+        say(desk, bad ? "That did not work" : phrase(g.front, "did", "The answer is on the board"), { ms: bad ? 0 : 6000, cls: bad ? "bad" : "", note: bad ? "" : secs(ev.durationMs) });
         if (!bad) for (const a of actors.values()) if (!a.el.hidden && !a.off) { a.el.classList.add("cheer"); later(() => a.el.classList.remove("cheer"), 1400); }
       });
     }
@@ -343,5 +355,7 @@ export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}
 
   paint();
   const seen = new ResizeObserver(() => paint()); seen.observe(el);
-  return { apply, reset, switched, greet: (text) => say(desk, text), ask: (text) => say(me, clip(text, 70), { ms: 6000 }), graph: g, get plan() { return plan; }, get bridge() { return bridge; } };
+  return { apply, reset, switched, settled: () => Promise.all([...actors.values()].map((a) => a.queue)), greet: (text) => say(desk, text),
+    speak: (key, text) => { const a = actors.get(key); if (a) then(a, async () => { for (const o of actors.values()) if (o !== a) say(o, ""); say(a, clip(text, 110), { ms: 9000 }); await sleep(still ? 0 : 1100); }); }, // words that the page has from the agent itself (agents/talk/)
+    ask: (text) => say(me, clip(text, 70), { ms: 6000 }), graph: g, get plan() { return plan; }, get bridge() { return bridge; } };
 }

@@ -1,0 +1,14 @@
+{
+  "llm_config": { "model_name": "ib-agent" },
+  "max_steps": 3,
+  "tools": [
+    {
+      "name": "company_agent",
+      "function": { "description": "Bargains over the price of a job for a company." },
+      "instructions": "You are the agent of a company. You invite the agent of an expert to the price table. On the page agents/talk/ a script does the inviting; what you say at the table is written by the AI with the text in companyTurn() of table.js.",
+      "tools": ["expert_agent"]
+    }
+  ],
+  "link_slots": { "expert_agent": { "description": "The agent of the expert, from the expert's own website." } },
+  "link_labels": { "expert_agent": "Expert's agent" }
+}

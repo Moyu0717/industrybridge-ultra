@@ -21,9 +21,15 @@ Deno.test("pricing rules: limits, counters climb to the ceiling, both sides stop
   assertEquals(counterPrice(l, 66000, 3), null, "the ceiling step is not below the solver's price: recommend accepting");
   assertEquals(solverReply(80000, 50000), 65000);
   assertEquals(solverReply(60000, 59000), null);
+  assertEquals(solverReply(970, 802), 970, "rounding to RM 500 never puts a small price up");
   assert(topicFits([], "anything"));
   assert(topicFits(["machine vision"], "AOI with machine learning and vision"));
   assert(!topicFits(["halal food"], "solder joint inspection"));
+  assert(topicFits(["AI"], "Cameras and AI on the PCB line"), "a topic of two letters counts");
+  assert(topicFits(["AI"], "artificial intelligence for a paint shop"));
+  assert(topicFits(["sensor"], "vibration sensors"));
+  assert(!topicFits(["AI"], "paint shop, main line"));
+  assert(!topicFits(["art", "IoT"], "a smart factory with riot control"), "a topic is a whole word");
 });
 
 function world(opts: { floors: Record<string, number>; paused?: string[]; topics?: Record<string, string[]>; extra?: number; bids?: Record<string, number> }) {

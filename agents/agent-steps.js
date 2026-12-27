@@ -14,6 +14,13 @@ const VERBS = { search: ["Search", "Searching", "Searched"], get: ["Read", "Read
 /** search_experts -> "Search experts", "Searching experts" or "Searched experts". `labels` may name what is searched. */
 const toolText = (tool, tense = 0, labels = {}) => { tool = String(tool || "").replace(/^mcp_/, ""); const [, verb, what] = tool.match(/^(search|get|list|find)_(.+)$/) || []; return verb ? `${VERBS[verb][tense]} ${labels[tool]?.what || what.replace(/_/g, " ")}` : `${["Use", "Using", "Used"][tense]} ${human(tool).toLowerCase() || "a tool"}`; };
 
+// what an agent from another website reached for, and did not get
+const REFUSED = {
+  mcp: "Wanted to call a server that is not on its pass", remote: "Wanted to bring in another website. Not on its pass",
+  coded: "Wanted to run its own code. Not on its pass", toolbox: "Wanted to send a web request. Not on its pass",
+  again: "Was called a second time. One question, one visit",
+};
+
 /** The rows of the panel, read from the published network file and the passes. */
 export function panelAgents({ network, links = {}, labels = {}, cast = {}, passes = null }) {
   const g = readNetwork(network, links), name = (k, other) => labels[k]?.name || other;
@@ -91,6 +98,9 @@ export function stepsFromTrace(panel, { network, links = {}, labels = {}, passes
         else if (bad) panel.step(who, { id: at, state: stopped ? "off" : "failed", text: "Could not connect to the search" });
         else if (ev.method === "tools/list") panel.step(who, { id: at, state: "done", text: `Connected to ${service(ev.url) || "the search"}` });
       }
+    } else if (kind === "pass_refused") {
+      const key = ev.what === "again" ? keyAt(ev.peerOrigin) : who;
+      if (key) panel.step(key, { id: `refused ${ev.what} ${ev.tool || ""}`, state: "failed", text: REFUSED[ev.what] || "Wanted something that is not on its pass", at: ev.wall ?? 0 });
     } else if (kind === "gate") gate(ev, who);
     else if (kind === "remote_fetch" && keyAt(ev.peerOrigin)) {
       line(keyAt(ev.peerOrigin), "Loading its files", "Loaded its files, the same ones that were checked", clip(`It had to leave: ${ev.error || "its files did not load"}`, 120));

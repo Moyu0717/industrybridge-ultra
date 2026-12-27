@@ -7,6 +7,9 @@ checked, you decide what it gets, and you can send it back at any moment.**
 ![The agents as people in a cafe. An agent from another website stands at the end of the bridge, and the panel asks whether it may come in](docs/pictures/cafe.webp)
 
 - Try it, no account and no key needed: **https://moyu0717.github.io/industrybridge-ultra/agents/**
+- [Steal from us](https://moyu0717.github.io/industrybridge-ultra/agents/steal/): write one line, and it becomes an agent that tries to rob our café
+- [Masked price talk](https://moyu0717.github.io/industrybridge-ultra/agents/talk/): two agents bargain, you see both limits, they see neither
+- [From a photo to a price](https://moyu0717.github.io/industrybridge-ultra/take/): photo, problem, expert, phone call, price, in one go
 - In a hurry? Press one of the saved runs on the blackboard. They are real runs, played back without calling an AI.
 
 ## Who it is for
@@ -111,8 +114,9 @@ node agents/test/hostile.e2e.mjs                  # the partner that wants to st
 node phone/test/phone.e2e.mjs                     # a whole call on the screen
 ```
 
-Every push runs [all tests](.github/workflows/tests.yml). The backend is shared with our first repository and is deployed
-from there, so nothing in this one deploys. Never put a key in a page or in this repository.
+Every push runs [all tests](.github/workflows/tests.yml). Nothing here deploys by itself. The website
+still uses the backend that it shares with our first repository, which is frozen; [backend/README.md](backend/README.md) says how to
+give this one its own. Never put a key in a page or in this repository.
 
 ## Limits we know about
 

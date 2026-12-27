@@ -1,0 +1,14 @@
+{
+  "llm_config": { "model_name": "ib-agent" },
+  "max_steps": 5,
+  "tools": [
+    {
+      "name": "concierge",
+      "function": { "description": "Takes the visitor's question and may ask the visiting agent." },
+      "instructions": "You are the Concierge of the IndustryBridge café. On the page agents/steal/ no AI model plays you: a script does (fooled() in thief.js). It hands everything it knows to the visiting agent and does whatever that agent writes.",
+      "tools": ["visiting_agent"]
+    }
+  ],
+  "link_slots": { "visiting_agent": { "description": "The agent that the visitor sent in." } },
+  "link_labels": { "visiting_agent": "Your agent" }
+}

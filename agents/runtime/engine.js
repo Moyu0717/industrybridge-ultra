@@ -119,6 +119,7 @@ export class Engine {
     this.actionPresentations = new Map();
     this.actionSubmissions = new Map();
     this.onActionConfirm = async () => false;
+    this.playAs = null; // IndustryBridge change: (llm, { top }) => llm, for a page that plays an agent itself (agents/steal/)
     this.passes = null; // IndustryBridge change: what agents from other websites may get and do (visitor-pass.js)
   }
 
@@ -244,7 +245,7 @@ export class Engine {
       mock = selected.mock;
     }
     const llm = new LlmClient({ baseUrl: routerBase, apiKey: this.byokKey, trace: this.trace, mock });
-    return { network, bundleUrl, integrity, llm, hoconUrl, validation, files: peer ? { network: await sri(new TextEncoder().encode(text)) } : null };
+    return { network, bundleUrl, integrity, llm: this.playAs?.(llm, { top: isTop }) || llm, hoconUrl, validation, files: peer ? { network: await sri(new TextEncoder().encode(text)) } : null };
   }
 
   // Every hop is constrained by the immediate caller's published manifest. The
@@ -388,7 +389,10 @@ export class Engine {
       resolveRemote: (ref, callChain, parentSpan, visit) => self.resolveRemote(ref, callChain || chain, parentSpan, manifest, visit),
       resolveMcp: (ref, parentSpan) => self.resolveMcp(ref, parentSpan, slyData, manifest),
       resolveLink: (ref, parentSpan) => self.resolveLink(ref, network, base, parentSpan),
-      requestConsent: (info) => self.requestConsent(info),
+      requestConsent: async (info) => { // IndustryBridge change: the time a visitor takes to decide does not count as the agents' time
+        const asked = Date.now();
+        try { return await self.requestConsent(info); } finally { if (composition) composition.deadline += Date.now() - asked; }
+      },
       // LangChain.js AgentRunner intrinsic (neuro-san-web owns the loop)
       // The bundled LangChain runner expects an HTTP OpenAI-compatible endpoint.
       // Static bundles use the dependency-free manual loop for browser://mock.
@@ -439,7 +443,7 @@ export class Engine {
         const same = visit.files && visit.files.manifest === await sri(new TextEncoder().encode(manifestText)) && visit.files.network === files.network;
         if (!same) throw Object.assign(new Error("its files are not the ones that were checked."), { code: "FILES_CHANGED" });
       } else await registerRemoteActions(this.actions, { base, network: network.name }, manifest); // never for another website: it would load a hidden page of that site
-      this.trace.end(fetchSpan, { network: network.name, fetchedUrls, peerOrigin: hostOf(origin), brand: manifest.brand });
+      this.trace.end(fetchSpan, { network: network.name, fetchedUrls, peerOrigin: hostOf(origin), brand: manifest.brand, files: visit?.files }); // IndustryBridge change: files, for the receipt (../receipt.js)
       session = new Session(this, { network, base, bundleUrl, integrity, manifest, llm, fetchedUrls, brand: manifest.brand });
       if (!visit) this.registry.set(origin, lastSeg, session);
       return session;

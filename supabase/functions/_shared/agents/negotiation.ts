@@ -52,7 +52,7 @@ export function counterPrice(l: Limits, lastSolver: number, n: number): number |
 
 /** The solver agent's answer to a live counter; null = within reach, recommend that the owner accepts it. */
 export function solverReply(lastSolver: number, counter: number): number | null {
-  const p = round500(lastSolver - (lastSolver - counter) * SOLVER_CONCESSION);
+  const p = Math.min(lastSolver, round500(lastSolver - (lastSolver - counter) * SOLVER_CONCESSION));   // rounding never puts a price up
   if (p <= counter * 1.03) return null;
   return p;
 }
@@ -74,11 +74,16 @@ export function planForBid(bid: number, market: { low: number; high: number }, l
   return { move: "keep", why: bid < market.low ? "already below the market price" : "already in the lower half of the market price" };
 }
 
-const STOP = new Set(["the", "and", "for", "with", "our", "from", "that", "this", "into", "need", "help", "per", "are", "can"]);
+const STOP = new Set(["the", "and", "for", "with", "our", "from", "that", "this", "into", "need", "help", "per", "are", "can", "of", "in", "on", "to", "or", "we", "is", "an", "at", "by"]);
+const SHORT = [["ai", "artificial intelligence"], ["ml", "machine learning"], ["iot", "internet of things"]];
 export function topicFits(topics: string[], text: string): boolean {
   if (!topics.length) return true;
-  const t = text.toLowerCase();
-  return topics.some((topic) => topic.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w)).some((w) => t.includes(w)));
+  let t = text.toLowerCase();
+  for (const [short, long] of SHORT) if (t.includes(long)) t += " " + short;
+  const words = t.split(/[^\p{L}\p{N}]+/u);
+  // whole words, so that "art" is not found in "smart"; a longer word also finds its other endings (sensor, sensors)
+  const has = (w: string) => /[\u3040-\u9fff]/.test(w) ? t.includes(w) : words.some((x) => x === w || w.length > 3 && x.startsWith(w));
+  return topics.some((topic) => topic.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1 && !STOP.has(w)).some(has));
 }
 
 type Thread = { id: string; side: "solver" | "client"; price_rm: number; status: string; round: number }[];

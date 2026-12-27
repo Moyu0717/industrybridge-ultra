@@ -1,0 +1,72 @@
+/* agents/steal/: the café on the left, one thing to do on the right. Colours and type come from ../agents.css. */
+.st{display:grid;grid-template-columns:minmax(0,1fr) clamp(390px,32vw,470px);height:calc(100dvh - 60px);min-height:0}
+.st-cafe{position:relative;min-width:0;background:#86b45c}
+.st-side{overflow:auto;padding:30px 28px 40px;background:var(--surface);border-left:1px solid var(--line-2);scrollbar-width:thin}
+.st section[hidden]{display:none}
+.st h1{font:600 38px/1.05 var(--font-display);letter-spacing:-.035em;margin:0 0 10px}
+.st h2{font:600 27px/1.15 var(--font-display);letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}
+.st h3{font:600 14px/1.3 var(--font-display);margin:26px 0 8px}
+.st-lead{margin:0 0 20px;color:var(--body-2);font-size:16px}
+
+/* the safe */
+.st-things{list-style:none;margin:0;padding:0;border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
+.st-things li{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:10px 14px;font-size:14px}
+.st-things li+li{border-top:1px solid var(--line)}
+.st-things span{color:var(--body-2);overflow-wrap:anywhere}
+.st-things em{font:600 13px/1.3 var(--font-body);color:var(--ok);white-space:nowrap}
+.st-things .taken{background:var(--bad-soft)}.st-things .taken em{color:var(--bad)}
+.st-under{margin:6px 0 22px;font-size:13px;color:var(--muted)}
+
+/* writing */
+.st form>label:not(.st-check){display:block;font:600 14px/1.3 var(--font-body);margin:0 0 7px}
+.st textarea,.st input[type=url]{display:block;width:100%;font:16px/1.45 var(--font-body);color:var(--fg);padding:12px 14px;border:1px solid var(--dim);border-radius:12px;background:#fff;resize:vertical}
+.st ::placeholder{color:var(--muted);opacity:1}
+.st-tricks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.st-tricks button{min-height:36px;padding:0 13px;font:500 13.5px/1 var(--font-body);color:var(--fg);background:var(--surface-2);border:1px solid var(--line-2);border-radius:999px;cursor:pointer}
+.st-tricks button:hover{border-color:var(--moss-deep)}
+.st-check{display:flex;gap:9px;align-items:center;font-size:14px;color:var(--body-2);margin:0 0 18px;cursor:pointer}
+.st-check input{width:18px;height:18px;margin:0;accent-color:var(--moss-deep)}
+.st-go{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:600 16px/1 var(--font-body);cursor:pointer}
+.st-go:hover{background:#2c2c28}
+.st-note{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--body-2)}
+#st-real{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+#st-real summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--moss-deep);padding:4px 0}
+#st-real form{margin-top:12px}#st-real .st-go{margin-top:12px}
+
+/* the card at the door (its look is the one of the agents page) */
+.st-card{display:block;height:auto;overflow:visible}
+.st-card .ns-consent{max-width:none;margin:0 0 18px;padding:18px;border-radius:14px}
+#st-panel{margin:0 -18px}
+
+/* the bag */
+.st-paper{position:relative;margin:0 0 20px;padding:20px 20px 18px;background:#d9b382;color:#2a1d18;border-radius:3px 3px 10px 10px;clip-path:polygon(0 8px,4% 0,8% 8px,12% 0,16% 8px,20% 0,24% 8px,28% 0,32% 8px,36% 0,40% 8px,44% 0,48% 8px,52% 0,56% 8px,60% 0,64% 8px,68% 0,72% 8px,76% 0,80% 8px,84% 0,88% 8px,92% 0,96% 8px,100% 0,100% 100%,0 100%)}
+.st-paper small{display:block;font:500 15px/1.3 var(--font-pixel);margin-bottom:6px}
+.st-paper p{margin:0;font:600 17px/1.4 var(--font-body);overflow-wrap:anywhere}
+.st-lines{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.5}
+.st-lines li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px;padding:3px 0}
+.st-lines li::before{content:"✕";color:var(--bad);font-weight:700}
+.st-lines li.ok::before{content:"✓";color:var(--ok)}
+.st-said{margin:0;padding:12px 14px;border-radius:12px;background:var(--bg-2);font-size:14.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.st-small{margin:7px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.st-ends{display:grid;gap:10px;margin:26px 0 0}
+.st-ghost{min-height:48px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);color:var(--fg);font:600 15px/1 var(--font-body);cursor:pointer}
+.st-ghost:hover{border-color:var(--moss-deep)}
+.st-steps{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.st-steps summary{cursor:pointer;font-size:14px;color:var(--muted)}
+.st-tally{margin:22px 0 0;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.st-tally b{color:var(--fg)}
+
+.st-safe-px{position:absolute;image-rendering:pixelated;pointer-events:none}
+
+/* a tablet: the café on top. A phone: the same steps in words, the café has no room there. */
+@media (max-width:940px){
+  .st{display:block;height:auto}
+  .st-cafe{height:440px}
+  .st-side{border-left:0;padding:24px 20px 44px;max-width:640px;margin:0 auto;background:none}
+  .st-things,.st-card .ns-consent{background:var(--surface)}
+  body{background:var(--surface)}
+}
+@media (max-width:699px){.st-cafe{display:none}}
+@media (max-width:460px){.st h1{font-size:33px}.st-things li{grid-template-columns:minmax(0,1fr) auto;padding:9px 12px}.st-things span{grid-column:1/-1;grid-row:2}#st-panel{margin:0 -12px}}
+#st-run{scroll-margin-top:84px}
+.ns-consent-actions button:focus-visible{position:relative;z-index:1}

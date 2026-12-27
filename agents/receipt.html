@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Check a bridge receipt | IndustryBridge</title>
+  <meta name="description" content="Check the receipt of an agent that crossed our bridge: was it changed, and does the agent's website still have the same files?" />
+  <link rel="stylesheet" href="./agents.css" />
+  <style>
+    main{max-width:880px;margin:0 auto;padding:34px 20px 60px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px 44px;align-items:start}
+    main:not(.has){grid-template-columns:minmax(0,560px);justify-content:center}
+    main:not(.has) #paper{display:none}
+    h1{font:600 32px/1.1 var(--font-display);letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+    #checks{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:12px}
+    #checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.45}
+    #checks li::before{content:"·";font-weight:700;text-align:center;color:var(--muted)}
+    #checks .good::before{content:"✓";color:var(--ok)}#checks .bad::before{content:"✕";color:var(--bad)}#checks .bad b{color:var(--bad)}
+    #checks small{display:block;font-size:14px;color:var(--muted)}
+    button{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:600 15px/1 var(--font-body);cursor:pointer}
+    button:disabled{opacity:.6;cursor:default}
+    form{margin-top:30px;padding-top:20px;border-top:1px solid var(--line-2)}
+    .has form button{background:var(--surface);color:var(--fg);border:1px solid var(--line-2)}
+    label{display:block;font-weight:600;font-size:14px;margin-bottom:7px}
+    textarea{display:block;width:100%;font:14px/1.45 var(--font-mono);padding:11px 13px;border:1px solid var(--dim);border-radius:12px;background:#fff;color:var(--fg);margin-bottom:12px;resize:vertical;overflow-wrap:anywhere}
+    .note{font-size:14px;color:var(--muted);margin:0 0 6px}
+    @media (max-width:780px){main.has{grid-template-columns:minmax(0,1fr)}#paper{order:2}h1{font-size:28px}}
+  </style>
+</head>
+<body>
+  <header class="ib-bar">
+    <a class="ib-brand" href="../index.html" aria-label="IndustryBridge home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c3-6.5 7-9.5 10-9.5s7 3 10 9.5"/><path d="M6.5 16.5v-4M10 16.5V10M14 16.5V10M17.5 16.5v-4"/></svg><span>IndustryBridge</span></a>
+    <nav aria-label="Agent pages">
+      <a href="./">Agents</a>
+      <a href="../take/">Photo to price</a>
+      <a href="./talk/">Price talk</a>
+      <a href="./steal/">Steal from us</a>
+      <a href="./trust.html">Trust card</a>
+      <a href="./receipt.html" aria-current="page">Receipt</a>
+    </nav>
+  </header>
+  <main>
+    <div id="paper"></div>
+    <div>
+      <h1 id="title">Check a bridge receipt</h1>
+      <div aria-live="polite">
+        <ul id="checks"></ul>
+        <button type="button" id="now" hidden>Compare with its website now</button>
+      </div>
+      <form id="f">
+        <label for="link">Paste the link of a receipt</label>
+        <textarea id="link" rows="3" spellcheck="false" autocomplete="off" required></textarea>
+        <button>Check it</button>
+      </form>
+    </div>
+  </main>
+  <script type="module">
+    import { compareNow, paint, read } from "./receipt.js";
+    const $ = (id) => document.getElementById(id), main = document.querySelector("main");
+    const line = (cls, title, more = "", id = "") => { const li = document.createElement("li"), b = document.createElement("b"); li.className = cls; if (id) { li.id = id; $(id)?.remove(); } b.textContent = title; const box = document.createElement("div"); box.append(b); if (more) { const s = document.createElement("small"); s.textContent = more; box.append(s); } li.append(box); $("checks").append(li); };
+    let shown = "";
+    async function check(link) {
+      shown = link; $("checks").replaceChildren(); $("now").hidden = true; main.classList.remove("has");
+      let found; try { found = await read(link); } catch (e) { $("title").textContent = "This is not a receipt"; line("bad", e.message, "Copy the whole link and try again."); return; }
+      const { receipt, changed, mine } = found;
+      main.classList.add("has"); paint($("paper"), receipt);
+      $("title").textContent = changed ? "This receipt was changed" : "This receipt is as it was printed";
+      if (changed) return line("bad", "The signature does not fit", "Somebody changed a line after it was printed. Do not rely on it.");
+      line("good", "Nothing on it was changed", "The signature fits every line.");
+      line(mine ? "good" : "", mine ? "Printed in this browser" : `Printed in another browser, key ${receipt.signer}`, mine ? "Only this browser has the key." : "Receipts from the same person show the same key. A signature cannot tell who that person is.");
+      $("now").hidden = false; $("now").disabled = false; $("now").textContent = "Compare with its website now";
+    }
+    $("now").onclick = async () => {
+      $("now").disabled = true; $("now").textContent = "Comparing…"; const { receipt } = await read(shown), r = await compareNow(receipt);
+      const say = { same: ["good", "Its website still has the same files", "What was checked at the bridge is what is there now."], changed: ["bad", "Its files are different now", "The agent was changed after this visit."], gone: ["", "No comparison", r.why], none: ["", "No website to compare with", r.why] }[r.state];
+      line(...say, "files"); $("now").hidden = r.state !== "gone"; $("now").disabled = false; $("now").textContent = "Compare again";
+    };
+    $("f").onsubmit = (e) => { e.preventDefault(); const v = $("link").value.trim(); if (v.includes("#") && v.split("#")[1]) history.replaceState(null, "", "#" + v.split("#")[1]); check(v); };
+    addEventListener("hashchange", () => location.hash.length > 1 && check(location.hash));
+    if (location.hash.length > 1) check(location.hash);
+  </script>
+</body>
+</html>

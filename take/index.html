@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>From a photo to a price | IndustryBridge</title>
+  <meta name="description" content="Take a photo of what goes wrong. AI agents write down the problem, find an expert, phone them and come back with a price, in one go." />
+  <link rel="preload" href="../agents/cafe/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../agents/agents.css" />
+  <link rel="stylesheet" href="../phone/handset.css" />
+  <link rel="stylesheet" href="./take.css" />
+</head>
+<body>
+  <header class="ib-bar">
+    <a class="ib-brand" href="../index.html" aria-label="IndustryBridge home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c3-6.5 7-9.5 10-9.5s7 3 10 9.5"/><path d="M6.5 16.5v-4M10 16.5V10M14 16.5V10M17.5 16.5v-4"/></svg><span>IndustryBridge</span></a>
+    <nav aria-label="Agent pages">
+      <a href="../agents/">Agents</a>
+      <a href="./" aria-current="page">Photo to price</a>
+      <a href="../agents/talk/">Price talk</a>
+      <a href="../agents/steal/">Steal from us</a>
+      <a href="../phone/">Phone</a>
+    </nav>
+  </header>
+  <main class="ot" data-now="start">
+    <div class="ot-left">
+      <section id="ot-start">
+        <h1>From a photo to a price</h1>
+        <p class="ot-lead">Show what goes wrong at work. AI agents write down the problem, find an expert and phone them for a price.</p>
+        <form id="ot-form">
+          <label for="ot-hint">What goes wrong? <span>One sentence, optional</span></label>
+          <input id="ot-hint" maxlength="300" autocomplete="off" placeholder="We only find out at the final test">
+          <div class="ot-go">
+            <button type="button" class="main" id="ot-sample">Use our sample photo</button>
+            <input type="file" id="ot-file" accept="image/*,video/*" capture="environment"><label for="ot-file" class="ot-file">Take a photo</label>
+          </div>
+        </form>
+        <p class="ot-note">Leave out faces and names. AI models read your photo and what you say on the phone, and we keep neither. The phone is the one on this page, no real one rings.</p>
+      </section>
+      <section id="ot-film" hidden aria-live="polite">
+        <div class="ot-top"><ol id="ot-steps" class="ot-steps"></ol><div id="ot-clock" class="ot-clock" role="timer">0:00</div></div>
+        <div id="ot-end"></div>
+        <div class="ot-cards">
+          <article class="ot-card" id="ot-problem"><div class="ot-pic"><img alt="The photo"><i></i></div><div class="ot-words"></div></article>
+          <article class="ot-card" id="ot-experts" hidden></article>
+        </div>
+      </section>
+    </div>
+    <section id="ot-phone" class="ot-phone" aria-label="The phone"></section>
+  </main>
+  <script type="module" src="./page.js"></script>
+</body>
+</html>

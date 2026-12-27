@@ -2,7 +2,8 @@
  * screen (line.js) with the same agents and rules as a call through Twilio. When a real number is set, its caller can
  * also watch here with the code that the line says. */
 import { resultLines } from './agents.js';
-import { createLine, memoryRpc, nextWords } from './line.js';
+import { createLine, memoryRpc, nextWords, publicLlm } from './line.js';
+import { withRules } from './rules.js';
 import { callPanel, follow } from './watch.js';
 import { mountHandset } from './handset.js';
 import { mountRoom } from './room.js';
@@ -89,7 +90,7 @@ async function start(what) {
   stopWatching();
   newPanel(what === 'ask' ? 'phone_out' : 'phone_in');
   world = memoryRpc({ facts: ASK, floor, onEvents, off });
-  const mine = line = createLine({ net: NET, rpc: world.rpc, onEvents, isOff: () => [...off], ui: {
+  const mine = line = createLine({ net: NET, rpc: world.rpc, llm: withRules(publicLlm(NET), () => phone.note('The free AI is busy, so simple rules listen to you now.')), onEvents, isOff: () => [...off], ui: {
     ring: () => { now('ring'); drawBoard(); phone.ring({ from: 'IndustryBridge', note: 'An AI is calling for a company' }); },
     words, quiet: phone.quiet,
     over: async () => { phone.over(); now('over'); drawBoard(); for (let i = 0; i < 80 && kind === 'phone_out' && line === mine && !ended(); i++) await new Promise(r => setTimeout(r, 250)); if (line === mine && main.dataset.now === 'over') drawBoard(); },

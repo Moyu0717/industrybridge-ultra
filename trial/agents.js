@@ -465,8 +465,21 @@ var briefSchema = {
     market_note: str
   }
 };
+var TIMES = { k: 1e3, thousand: 1e3, ribu: 1e3, m: 1e6, million: 1e6, juta: 1e6 };
 function band(s) {
-  const nums = [...String(s ?? "").matchAll(/(\d[\d,.]*)\s*(k)?/gi)].map((m) => parseFloat(m[1].replace(/,/g, "")) * (m[2] ? 1e3 : 1)).filter((n) => n > 0);
+  const text = String(s ?? "");
+  const found = [...text.matchAll(/(rm|myr)?\s*(\d[\d,.]*)\s*(?:(k|thousand|ribu|m|million|juta)\b)?/gi)].map((m) => {
+    const n = m[2].replace(/[.,]+$/, "");
+    return { money: !!(m[1] || m[3]), n: parseFloat(/^\d{1,3}(\.\d{3})+$/.test(n) ? n.replace(/\./g, "") : n.replace(/,/g, "")), times: TIMES[(m[3] ?? "").toLowerCase()] ?? 1, from: m.index, to: m.index + m[0].length };
+  });
+  for (let i = 1; i < found.length; i++) {
+    const a = found[i - 1], b = found[i];
+    if (!/^\s*(?:-|–|—|to|hingga)\s*$/i.test(text.slice(a.to, b.from))) continue;
+    if (a.times === 1 && a.n <= b.n && a.n < 1e3) a.times = b.times;
+    a.money = b.money = a.money || b.money;
+  }
+  const money = found.some((x) => x.money) ? found.filter((x) => x.money) : found;
+  const nums = money.map((x) => x.n * x.times).filter((n) => n > 0);
   if (!nums.length) return null;
   return [Math.min(...nums), Math.max(...nums)];
 }
@@ -2783,7 +2796,7 @@ function counterPrice(l, lastSolver, n) {
   return c;
 }
 function solverReply(lastSolver, counter) {
-  const p = round500(lastSolver - (lastSolver - counter) * SOLVER_CONCESSION);
+  const p = Math.min(lastSolver, round500(lastSolver - (lastSolver - counter) * SOLVER_CONCESSION));
   if (p <= counter * 1.03) return null;
   return p;
 }
@@ -2797,11 +2810,15 @@ function planForBid(bid, market, l) {
   if (bid > mid) return { move: "down", room: { ...l, target: bid * (1 - 2 * FAIR_STEP), max: bid }, why: "In the upper half of the market price" };
   return { move: "keep", why: bid < market.low ? "already below the market price" : "already in the lower half of the market price" };
 }
-var STOP = /* @__PURE__ */ new Set(["the", "and", "for", "with", "our", "from", "that", "this", "into", "need", "help", "per", "are", "can"]);
+var STOP = /* @__PURE__ */ new Set(["the", "and", "for", "with", "our", "from", "that", "this", "into", "need", "help", "per", "are", "can", "of", "in", "on", "to", "or", "we", "is", "an", "at", "by"]);
+var SHORT = [["ai", "artificial intelligence"], ["ml", "machine learning"], ["iot", "internet of things"]];
 function topicFits(topics, text) {
   if (!topics.length) return true;
-  const t = text.toLowerCase();
-  return topics.some((topic) => topic.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w)).some((w) => t.includes(w)));
+  let t = text.toLowerCase();
+  for (const [short, long] of SHORT) if (t.includes(long)) t += " " + short;
+  const words2 = t.split(/[^\p{L}\p{N}]+/u);
+  const has = (w) => /[\u3040-\u9fff]/.test(w) ? t.includes(w) : words2.some((x) => x === w || w.length > 3 && x.startsWith(w));
+  return topics.some((topic) => topic.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1 && !STOP.has(w)).some(has));
 }
 async function log2(ctx, ch, agent, note) {
   try {

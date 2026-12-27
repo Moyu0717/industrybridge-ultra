@@ -10,6 +10,7 @@ import { mountAgentCafe } from "./agent-cafe.js";
 import { mountAgentPanel } from "./agent-panel.js";
 import { panelAgents, stepsFromTrace } from "./agent-steps.js";
 import { AgentSwitch, peerKey } from "./runtime/agent-switch.js";
+import { receiptFrom, showReceipt } from "./receipt.js";
 
 const DATA_HOST = "iobdfmahakcpimtktvbv.supabase.co";
 const ROUTER = `https://${DATA_HOST}/functions/v1/agent-llm`;
@@ -190,20 +191,47 @@ async function start() {
   }).observe(msgs, { childList: true });
   paintBoard();
   const run = (text) => { stopReplay(); input.value = text; send.click(); };
-  send.addEventListener("click", () => gate.replaceChildren(), true);
+  // A question of the visitor's own, sent with the button or with Enter: a saved run ends first, and what the last question
+  // left in the panel goes. While a turn runs, a second message only adds to it: an open question to the visitor stays.
+  function beforeSend() {
+    if (!input.value.trim() || $(".ns-inputbar").dataset.turnActive === "true") return;
+    if (msgs.querySelector("[data-replay]") || replaying) { stopReplay(); quiet(); }
+    gate.replaceChildren(); seats.clear();
+  }
+  send.addEventListener("click", beforeSend, true);
+  app.addEventListener("keydown", (e) => { if (e.target === input && e.key === "Enter" && !e.isComposing) beforeSend(); }, true);
   welcome.addEventListener("click", (e) => { const b = e.target.closest("[data-ask]"); if (b) run(ASKS[b.dataset.ask].text); });
-  $("#ns-newchat").addEventListener("click", () => { stopReplay(); gate.replaceChildren(); seats.clear(); quiet(); paintBoard(); });
+  $("#ns-newchat").addEventListener("click", () => { stopReplay(); msgs.querySelectorAll(".ib-slip").forEach((n) => n.remove()); gate.replaceChildren(); seats.clear(); quiet(); paintBoard(); });
+
+  // --- the receipt of an agent from another website: what it got, used and was refused. Only for a visit that really took
+  // place here, so a saved run has none.
+  let asked = 0;                                      // where the events of the question at work begin
+  trace.addEventListener("event", ({ detail: ev }) => {
+    if (ev.kind !== "run" || ev.origin !== location.host) return;
+    if (ev.phase === "start") { asked = trace.events.length - 1; return; }
+    const name = names.get(peerKey(trace.events.slice(asked).find((e) => e.kind === "gate" && e.target === "network")?.peerUrl || ""));
+    const receipt = ev.phase === "end" && receiptFrom(trace.events, { from: asked, name });
+    if (receipt) setTimeout(() => {                   // under the answer, which the chat adds first
+      const d = document.createElement("div"); d.className = "ib-slip";
+      d.innerHTML = `<span></span><button type="button">See its receipt</button>`;
+      d.firstChild.textContent = `${receipt.name} went back over the bridge.`;
+      d.lastChild.onclick = () => showReceipt(receipt, new URL("receipt.html", siteBase + "/"));
+      msgs.append(d);
+    }, 60);
+  });
 
   // --- saved runs: a real run recorded earlier, played back without calling any AI ----------------------------------
   const saved = await fetch("./examples/index.json").then((r) => (r.ok ? r.json() : [])).catch(() => []);
-  let timers = [];
+  let timers = [], shown = 0;   // shown: which saved run is on the board; a file that arrives after that is not played
   function stopReplay() {
-    timers.forEach(clearTimeout); timers = []; replaying = false;
+    timers.forEach(clearTimeout); timers = []; replaying = false; shown++;
     msgs.querySelectorAll("[data-replay]").forEach((n) => n.remove());
   }
   async function replay(entry) {
-    stopReplay(); replaying = true;
-    const rec = await fetch("./examples/" + entry.file).then((r) => r.json());
+    stopReplay(); quiet();
+    const mine = shown, rec = await fetch("./examples/" + entry.file).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (mine !== shown || !rec) return;
+    replaying = true;
     const add = (cls, fill) => { const d = document.createElement("div"); d.className = cls; d.dataset.replay = "1"; fill(d); msgs.append(d); msgs.scrollTop = msgs.scrollHeight; return d; };
     add("ns-msg user", (d) => { d.textContent = rec.question; });
     add("ib-recorded", (d) => {
@@ -219,7 +247,7 @@ async function start() {
       timers.push(setTimeout(() => play(ev), at));
       if (ev.kind === "gate" && ev.target === "network") at += 800 * slow;   // time to see each step on the bridge
     }
-    timers.push(setTimeout(() => { status.remove(); add("ns-msg bot", (d) => renderMarkdown(d, rec.answer)); }, at + 250));
+    timers.push(setTimeout(() => { status.remove(); add("ns-msg bot", (d) => renderMarkdown(d, rec.answer)); replaying = false; }, at + 250));
   }
   if (saved.length) {
     const p = welcome.querySelector(".ib-replays"); p.hidden = false;

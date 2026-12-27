@@ -1,0 +1,21 @@
+{
+  "brand": "IndustryBridge price table",
+  "networks": [
+    {
+      "name": "price_table",
+      "front_man": "company_agent",
+      "hocon": "./price-table.network.json",
+      "description": "The page agents/talk/: a company's agent bargains with the agent of an expert, who comes from another website. Neither knows a limit.",
+      "tags": ["price", "experts"]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/agent-llm",
+    "mock": false,
+    "publisher_funded": true
+  },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "open", "deny_origins": [], "note": "Every visiting agent passes the trust check and is let in by the visitor." },
+  "limits": { "max_depth": 3, "max_agent_calls": 6, "max_remote_calls": 1, "max_seconds": 200 },
+  "deployment": { "mode": "static", "self_contained_runtime": true }
+}

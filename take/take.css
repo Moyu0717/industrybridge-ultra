@@ -1,0 +1,72 @@
+/* take/: the story on the left, the phone on the right. Colours and type come from ../agents/agents.css. */
+body{background:#efe2c0}
+.ot{display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:20px 56px;max-width:1280px;margin:0 auto;padding:32px 40px 28px;min-height:calc(100dvh - 60px);align-items:start}
+.ot section[hidden],.ot article[hidden]{display:none}
+.ot-phone{position:sticky;top:84px;height:min(690px,calc(100dvh - 112px))}
+.ot h1{font:600 58px/1 var(--font-display);letter-spacing:-.045em;margin:9vh 0 18px;max-width:11ch;text-wrap:balance}
+.ot-lead{font-size:19px;line-height:1.5;color:#3a2a1c;max-width:36em;margin:0 0 30px}
+.ot-note,.ot-small{font-size:13.5px;line-height:1.5;color:#5d4a35;max-width:44em}
+.ot-note{margin:22px 0 0}.ot-note.bad{color:#9c2436;font-weight:600}
+#ot-form{max-width:560px}
+#ot-form>label{display:block;font-weight:600;margin-bottom:7px}#ot-form>label span{font-weight:400;color:#5d4a35}
+#ot-hint{display:block;width:100%;height:50px;padding:0 15px;border:1px solid #a08a63;border-radius:12px;background:#fffdf6;color:var(--fg);font:16px/1 var(--font-body)}
+#ot-hint::placeholder{color:#7a6a52;opacity:1}
+.ot-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ot-go :is(button,.ot-file){min-height:52px;padding:0 24px;display:inline-flex;align-items:center;border:1px solid #2a1d18;border-radius:12px;background:#fffdf6;color:var(--fg);font:600 16px/1 var(--font-body);cursor:pointer}
+.ot-go .main{background:var(--ink);color:#fff;border-color:var(--ink)}.ot-go .main:hover{background:#2c2c28}.ot-file:hover{background:#fff}
+#ot-file{position:absolute;width:1px;height:1px;opacity:0}#ot-file:focus-visible+label{outline:2px solid var(--moss-deep);outline-offset:3px}
+
+/* the steps and the clock */
+.ot-top{display:flex;align-items:flex-start;gap:26px;margin-bottom:22px}
+.ot-steps{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.ot-steps li{position:relative;padding-top:24px;min-width:0}
+.ot-steps li::before{content:"";position:absolute;z-index:1;left:0;top:0;width:14px;height:14px;background:#efe2c0;box-shadow:inset 0 0 0 3px #a08a63}
+.ot-steps li:not(:last-child)::after{content:"";position:absolute;left:14px;right:0;top:5px;height:4px;background:#cdb98f}
+.ot-steps .ok::before{background:#5c7a2c;box-shadow:inset 0 0 0 3px #2a1d18}.ot-steps .ok:not(:last-child)::after{background:#5c7a2c}
+.ot-steps .on::before{background:#ffc24a;box-shadow:inset 0 0 0 3px #2a1d18}
+.ot-steps .no::before{background:#c23a2b;box-shadow:inset 0 0 0 3px #2a1d18}
+.ot-steps b{display:block;font:500 18px/1.2 var(--font-pixel);color:#2a1d18}.ot-steps li:not(.on,.ok,.no) b{color:#7a6545}
+.ot-steps span{font-size:13px;color:#5d4a35;font-variant-numeric:tabular-nums}
+.ot-clock{font:500 46px/.8 var(--font-pixel);color:#2a1d18;font-variant-numeric:tabular-nums;min-width:2.5em;text-align:right}
+
+/* what was found */
+.ot-cards{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.ot-card{background:#fffdf6;border-radius:14px;overflow:hidden}
+.ot-pic{position:relative;overflow:hidden}
+.ot-pic img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#ddd0ae}
+.ot-pic i{display:none}
+[data-now="photo"] .ot-pic i{display:block;position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(transparent,rgba(166,232,107,.55));border-bottom:3px solid #a6e86b;animation:ot-scan 1.7s ease-in-out infinite alternate}
+@keyframes ot-scan{from{transform:translateY(-100%)}to{transform:translateY(200%)}}
+.ot-words,#ot-experts{padding:18px 20px 20px}
+.ot-card h2{font:600 21px/1.25 var(--font-display);letter-spacing:-.015em;margin:0 0 8px;text-wrap:balance}
+.ot-text{margin:0;font-size:15px;line-height:1.55;color:var(--body-2)}
+.ot-seen{margin:0;padding-left:18px;font-size:15px;line-height:1.5}.ot-seen li{animation:ot-in .35s both;animation-delay:calc(var(--i)*.16s)}
+.ot-doing{margin:10px 0 0;font-weight:600;font-size:14.5px;color:#48631f}.ot-doing:first-child{margin-top:0}
+.ot-doing::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:ot-dots 1.2s steps(1) infinite}
+@keyframes ot-dots{0%{content:"."}33%{content:".."}66%{content:"..."}}
+.ot-words details{margin-top:12px;font-size:14px}.ot-words summary{cursor:pointer;color:var(--moss-deep)}.ot-words details ul{margin:6px 0 0;padding-left:18px}
+#ot-experts ol{list-style:none;margin:0;padding:0}
+#ot-experts li{position:relative;padding:11px 0;border-top:1px solid #eadfc3;animation:ot-in .4s both;animation-delay:calc(var(--i)*.22s)}
+#ot-experts li:first-child{border-top:0}
+#ot-experts b{display:block;font-size:15.5px}#ot-experts li span{display:block;font-size:14px;line-height:1.4;color:var(--body-2)}#ot-experts small{font-size:13px;color:var(--muted)}
+#ot-experts em{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:99px;background:#a6e86b;color:#142008;font:600 12.5px/1.3 var(--font-body)}
+#ot-experts .call{margin:0 -12px;padding-inline:12px;border-radius:10px;border-color:transparent;background:#f1f7e6}
+#ot-experts .call+li{border-color:transparent}
+@keyframes ot-in{from{opacity:0;transform:translateY(8px)}}
+
+.ot-price{margin-bottom:18px;padding:24px 26px;border-radius:14px;background:#22302a;color:#fff8e6}
+.ot-price h2{font:600 44px/1.05 var(--font-display);letter-spacing:-.035em;margin:0 0 8px;color:#a6e86b;text-wrap:balance}.ot-price.none h2{font-size:30px;color:#fff8e6}
+.ot-price p{margin:0;font-size:16px}.ot-price ul{margin:12px 0 0;padding-left:18px;font-size:15px;line-height:1.5}.ot-price ul:empty{display:none}
+.ot-price .ot-small{margin-top:12px;font-size:13.5px;color:#c6cfbd}.ot-price .main{background:#a6e86b;color:#142008;border-color:#a6e86b}.ot-price .main:hover{background:#bdf189}
+.ot-price :focus-visible{outline-color:#fff}
+
+@media (max-width:1180px){.ot{padding-inline:24px;gap:20px 30px}.ot-cards{grid-template-columns:minmax(0,1fr)}.ot-pic img{aspect-ratio:21/9}}
+@media (max-width:940px){
+  .ot{display:block;padding:22px 18px 40px}
+  .ot h1{font-size:clamp(38px,11vw,54px);margin-top:12px}
+  .ot-phone{position:relative;top:0;height:640px;max-width:380px;margin:26px auto 0;scroll-margin-top:70px}
+  [data-now="start"] .ot-phone{display:none}
+  .ot-price h2{font-size:34px}
+}
+@media (max-width:520px){.ot-top{gap:12px}.ot-steps b{font-size:14px}.ot-steps span{font-size:12px}.ot-clock{font-size:32px}.ot-steps li:not(:last-child)::after{right:0}}
+@media (prefers-reduced-motion:reduce){.ot *{animation:none!important}}

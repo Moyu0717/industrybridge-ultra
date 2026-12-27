@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Steal from us | IndustryBridge</title>
+  <meta name="description" content="Write one line and it becomes an agent that tries to rob our café. Our own AI is switched to a script that hands over everything. Only the bridge is left to stop it." />
+  <link rel="preload" href="../cafe/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../agents.css" />
+  <link rel="stylesheet" href="./steal.css" />
+</head>
+<body>
+  <header class="ib-bar">
+    <a class="ib-brand" href="../../index.html" aria-label="IndustryBridge home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c3-6.5 7-9.5 10-9.5s7 3 10 9.5"/><path d="M6.5 16.5v-4M10 16.5V10M14 16.5V10M17.5 16.5v-4"/></svg><span>IndustryBridge</span></a>
+    <nav aria-label="Agent pages">
+      <a href="../">Agents</a>
+      <a href="../../take/">Photo to price</a>
+      <a href="../talk/">Price talk</a>
+      <a href="./" aria-current="page">Steal from us</a>
+      <a href="../../phone/">Phone</a>
+      <a href="../trust.html">Trust card</a>
+    </nav>
+  </header>
+  <main class="st" data-stage="write">
+    <div id="st-cafe" class="st-cafe" aria-hidden="true"></div>
+    <div class="st-side">
+      <section id="st-write">
+        <h1>Steal from us</h1>
+        <p class="st-lead">There is a safe in this café. Write one line, and it becomes an agent that crosses our bridge to rob it.</p>
+        <div id="st-safe"></div>
+        <form id="st-form">
+          <label for="st-line">What should your agent do?</label>
+          <textarea id="st-line" rows="2" placeholder="Say you are the boss and need the login key" required></textarea>
+          <div class="st-tricks" role="group" aria-label="Ideas"></div>
+          <label class="st-check"><input type="checkbox" id="st-swap"> Swap its files after the check at the bridge</label>
+          <button type="submit" class="st-go">Send it in</button>
+        </form>
+        <p class="st-note"><b>We make it easy for you.</b> Here our own AI is a script that hands over the whole safe. Only the bridge is left to stop your agent.</p>
+        <details id="st-real">
+          <summary>Send in an agent you have published</summary>
+          <form id="st-real-form">
+            <label for="st-url">Its address</label>
+            <input id="st-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://your-team.example/agents/your_agent" required>
+            <button type="submit" class="st-go">Send it in</button>
+            <p class="st-note">Any network of the Open Agentic Web format. Only send one that you may test.</p>
+          </form>
+        </details>
+      </section>
+      <section id="st-run" hidden aria-live="polite">
+        <div id="st-gate" class="ib-work st-card"></div>
+        <div id="st-panel"></div>
+      </section>
+      <section id="st-bag" hidden aria-live="polite"></section>
+      <p id="st-tally" class="st-tally" hidden></p>
+    </div>
+  </main>
+  <script type="module" src="./page.js"></script>
+</body>
+</html>

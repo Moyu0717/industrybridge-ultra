@@ -2,21 +2,21 @@
  "id": "pcb",
  "title": "a factory",
  "question": "We are a Melaka factory and need help detecting defects on our PCB line with cameras. Who could help?",
- "recorded_at": "2026-12-26T09:35:44.318Z",
- "answer": "**Brief**\n\nAutomated Visual PCB Defect Detection for Manufacturing  \n- A Melaka factory wants to implement camera‑based inspection to spot defects on printed circuit boards (PCBs) during production.  \n- Need a real‑time solution that reliably identifies flaws (e.g., solder bridges, missing components, misalignments).  \n- Key questions: defect types, current camera/lighting specs, line speed, integration with MES/quality systems.\n\n**Shortlist**\n\n**Partner Companies (solution integrators)**  \n1. **Cortex Robotics Sdn Bhd** – Penang – 88 % fit (2D/3D/SWIR AOI, SECS/GEM integration).  \n2. **ABW Technologies Sdn Bhd** – Penang – 85 % fit (ML‑based inspection models for SMT lines).  \n3. **ACA Integration Sdn Bhd** – Penang – 78 % fit (AOI hardware + vision integration).  \n4. **Ideal Vision Integration Sdn Bhd** – Penang – 72 % fit (AI platform + AOI machines).  \n5. **Lensa Automation (demo partner)** – Melaka – 80 % fit (edge‑AI AOI for connector line, local presence).\n\n**University Experts**  \n1. **Muhammad Hafidz Fazli Md Fauadi** – Universiti Teknikal Malaysia Melaka – 95 % fit.  \n2. **Nor Ashidi Mat Isa** – Universiti Sains Malaysia – 90 % fit.  \n3. **Ummi Rabaah Hashim** – Universiti Teknikal Malaysia Melaka – 70 % fit.  \n(Experts marked “not open to industry” – confirm availability before proceeding.)\n\nFeel free to contact any of these partners or experts to discuss your needs!",
+ "recorded_at": "2026-12-27T07:11:54.148Z",
+ "answer": "**Brief**  \nThe Melaka factory needs an automated visual inspection system to detect PCB defects in real time using cameras.  \nThe goal is to replace manual inspection with a reliable, machine‑vision solution that can keep up with production speed and reduce false positives/negatives.\n\n**Companies**  \n1. **Cortex Robotics Sdn Bhd** – 92 – “AOI equipment, embedded machine‑vision systems (2D, 3D, SWIR) and end‑to‑end inspection and test automation.”  \n2. **ABW Technologies Sdn Bhd** – 88 – “Builds automated optical inspection systems, 3D measurement modules and custom vision and automation integrations, including ML‑based inspection models.”  \n3. **Evlos Sdn Bhd** – 85 – “Custom AI inspection machines and no‑code computer‑vision software for automated defect detection in quality control.”  \n\n**Experts**  \n1. **Muhammad Hafidz Fazli Md Fauadi** – 91 – “Industrial Vision Systems and Defect Detection; deep learning approach for automated PCB defect detection.”  \n2. **Norhashimah Mohd Saad** – 80 – “Industrial Vision Systems and Defect Detection; review of vision‑based defect detection using image processing techniques.”  \n3. **Ummi Rabaah Hashim** – 77 – “Industrial Vision Systems and Defect Detection; CNN‑based inspection work.”  \n4. **Raseeda Hamzah** – 74 – “Solder‑joint defect detection papers using YOLOv5.”  \n\nTo ask them, post the problem on IndustryBridge.",
  "events": [
   {
-   "t": 286,
+   "t": 367,
    "phase": "start",
    "kind": "run",
    "id": "s3",
    "origin": "127.0.0.1:8099",
    "status": "running",
-   "wall": 1798277719850,
+   "wall": 1798355494962,
    "input": "We are a Melaka factory and need help detecting defects on our PCB line with cameras. Who could help?"
   },
   {
-   "t": 294,
+   "t": 379,
    "phase": "start",
    "kind": "agent",
    "id": "s4",
@@ -25,48 +25,48 @@
    "agent": "concierge",
    "status": "running",
    "network": "industrybridge",
-   "wall": 1798277719858
+   "wall": 1798355494974
   },
   {
-   "t": 297,
+   "t": 383,
    "phase": "start",
    "kind": "model_call",
    "id": "s5",
    "parent": "s4",
    "origin": "127.0.0.1:8099",
    "status": "running",
-   "wall": 1798277719861
+   "wall": 1798355494978
   },
   {
-   "t": 3484,
+   "t": 2018,
    "phase": "end",
    "kind": "model_call",
    "id": "s5",
    "parent": "s4",
    "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 3187,
+   "durationMs": 1635,
    "respModel": "openai/gpt-oss-120b",
-   "wall": 1798277723048,
+   "wall": 1798355496613,
    "toolCalls": [
     "scoper"
    ]
   },
   {
-   "t": 3485,
+   "t": 2020,
    "phase": "note",
    "kind": "plan",
    "parent": "s4",
    "origin": "127.0.0.1:8099",
    "agent": "concierge",
-   "wall": 1798277723049,
+   "wall": 1798355496615,
    "next": [
     "matchmaker",
     "answer"
    ]
   },
   {
-   "t": 3486,
+   "t": 2022,
    "phase": "start",
    "kind": "tool",
    "id": "s8",
@@ -75,13 +75,13 @@
    "status": "running",
    "tool": "scoper",
    "toolKind": "agent",
-   "wall": 1798277723050,
+   "wall": 1798355496617,
    "args": {
     "problem": "We are a Melaka factory and need help detecting defects on our PCB line with cameras."
    }
   },
   {
-   "t": 3488,
+   "t": 2025,
    "phase": "start",
    "kind": "agent",
    "id": "s9",
@@ -90,33 +90,33 @@
    "agent": "scoper",
    "status": "running",
    "network": "industrybridge",
-   "wall": 1798277723052
+   "wall": 1798355496620
   },
   {
-   "t": 3490,
+   "t": 2029,
    "phase": "start",
    "kind": "model_call",
    "id": "s10",
    "parent": "s9",
    "origin": "127.0.0.1:8099",
    "status": "running",
-   "wall": 1798277723054
+   "wall": 1798355496624
   },
   {
-   "t": 5368,
+   "t": 3684,
    "phase": "end",
    "kind": "model_call",
    "id": "s10",
    "parent": "s9",
    "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 1878,
+   "durationMs": 1655,
    "respModel": "openai/gpt-oss-120b",
-   "wall": 1798277724932,
+   "wall": 1798355498279,
    "toolCalls": []
   },
   {
-   "t": 5369,
+   "t": 3685,
    "phase": "end",
    "kind": "agent",
    "id": "s9",
@@ -124,65 +124,65 @@
    "origin": "127.0.0.1:8099",
    "agent": "scoper",
    "status": "ok",
-   "durationMs": 1881,
+   "durationMs": 1660,
    "network": "industrybridge",
-   "wall": 1798277724933
+   "wall": 1798355498280
   },
   {
-   "t": 5373,
+   "t": 3694,
    "phase": "end",
    "kind": "tool",
    "id": "s8",
    "parent": "s4",
    "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 1887,
+   "durationMs": 1672,
    "tool": "scoper",
    "toolKind": "agent",
-   "wall": 1798277724937,
+   "wall": 1798355498289,
    "args": {
     "problem": "We are a Melaka factory and need help detecting defects on our PCB line with cameras."
    }
   },
   {
-   "t": 5373,
+   "t": 3696,
    "phase": "start",
    "kind": "model_call",
    "id": "s289",
    "parent": "s4",
    "origin": "127.0.0.1:8099",
    "status": "running",
-   "wall": 1798277724938
+   "wall": 1798355498291
   },
   {
-   "t": 6639,
+   "t": 4674,
    "phase": "end",
    "kind": "model_call",
    "id": "s289",
    "parent": "s4",
    "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 1266,
+   "durationMs": 978,
    "respModel": "openai/gpt-oss-120b",
-   "wall": 1798277726203,
+   "wall": 1798355499269,
    "toolCalls": [
     "matchmaker"
    ]
   },
   {
-   "t": 6640,
+   "t": 4675,
    "phase": "note",
    "kind": "plan",
    "parent": "s4",
    "origin": "127.0.0.1:8099",
    "agent": "concierge",
-   "wall": 1798277726204,
+   "wall": 1798355499270,
    "next": [
     "answer"
    ]
   },
   {
-   "t": 6641,
+   "t": 4676,
    "phase": "start",
    "kind": "tool",
    "id": "s292",
@@ -191,14 +191,14 @@
    "status": "running",
    "tool": "matchmaker",
    "toolKind": "agent",
-   "wall": 1798277726205,
+   "wall": 1798355499271,
    "args": {
-    "brief": "**Title**  \nAutomated Visual PCB Defect Detection for Manufacturing  \n\n**Problem**  \nA factory in Melaka wants to implement camera‑based inspection to spot defects on printed circuit boards (PCBs) during production. They",
+    "brief": "PCB Defect Detection for Melaka Factory: automated visual inspection of printed circuit boards using cameras to identify defects in real time. Keywords: printed circuit board inspection, machine vision, defect detection,",
     "state": "Melaka"
    }
   },
   {
-   "t": 6642,
+   "t": 4678,
    "phase": "start",
    "kind": "agent",
    "id": "s293",
@@ -207,70 +207,70 @@
    "agent": "matchmaker",
    "status": "running",
    "network": "industrybridge",
-   "wall": 1798277726206
+   "wall": 1798355499273
   },
   {
-   "t": 6644,
+   "t": 4681,
    "phase": "note",
    "kind": "gate",
    "parent": "s293",
    "peerOrigin": "iobdfmahakcpimtktvbv.supabase.co",
-   "wall": 1798277726208,
+   "wall": 1798355499276,
    "target": "mcp",
    "state": "asked"
   },
   {
-   "t": 6869,
+   "t": 4961,
    "phase": "note",
    "kind": "gate",
    "parent": "s293",
    "peerOrigin": "iobdfmahakcpimtktvbv.supabase.co",
-   "wall": 1798277726433,
+   "wall": 1798355499556,
    "target": "mcp",
    "state": "decided",
    "decision": "always",
    "why": ""
   },
   {
-   "t": 7332,
+   "t": 5301,
    "phase": "start",
    "kind": "model_call",
    "id": "s302",
    "parent": "s293",
    "origin": "127.0.0.1:8099",
    "status": "running",
-   "wall": 1798277726896
+   "wall": 1798355499896
   },
   {
-   "t": 8527,
+   "t": 6302,
    "phase": "end",
    "kind": "model_call",
    "id": "s302",
    "parent": "s293",
    "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 1196,
+   "durationMs": 1002,
    "respModel": "openai/gpt-oss-120b",
-   "wall": 1798277728092,
+   "wall": 1798355500898,
    "toolCalls": [
     "mcp_search_experts"
    ]
   },
   {
-   "t": 8529,
+   "t": 6304,
    "phase": "note",
    "kind": "plan",
    "parent": "s293",
    "origin": "127.0.0.1:8099",
    "agent": "matchmaker",
-   "wall": 1798277728093,
+   "wall": 1798355500899,
    "next": [
     "mcp_search_partners",
     "answer"
    ]
   },
   {
-   "t": 8529,
+   "t": 6304,
    "phase": "start",
    "kind": "tool",
    "id": "s305",
@@ -279,15 +279,15 @@
    "status": "running",
    "tool": "mcp_search_experts",
    "toolKind": "MCP",
-   "wall": 1798277728093,
+   "wall": 1798355500899,
    "args": {
     "confidential": "true",
     "limit": "10",
-    "query": "visual inspection printed circuit board machine vision defect detection image processing industrial cameras quality control automation"
+    "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
    }
   },
   {
-   "t": 8530,
+   "t": 6306,
    "phase": "start",
    "kind": "mcp_call",
    "id": "s306",
@@ -296,18 +296,18 @@
    "method": "tools/call",
    "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-match",
    "status": "running",
-   "wall": 1798277728094,
+   "wall": 1798355500901,
    "args": {
     "name": "search_experts",
     "arguments": {
      "confidential": true,
      "limit": 10,
-     "query": "visual inspection printed circuit board machine vision defect detection image processing industrial cameras quality control automation"
+     "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
     }
    }
   },
   {
-   "t": 13212,
+   "t": 9223,
    "phase": "end",
    "kind": "mcp_call",
    "id": "s306",
@@ -316,74 +316,74 @@
    "method": "tools/call",
    "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-match",
    "status": "ok",
-   "durationMs": 4682,
-   "wall": 1798277732776,
+   "durationMs": 2917,
+   "wall": 1798355503818,
    "args": {
     "name": "search_experts",
     "arguments": {
      "confidential": true,
      "limit": 10,
-     "query": "visual inspection printed circuit board machine vision defect detection image processing industrial cameras quality control automation"
+     "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
     }
    }
   },
   {
-   "t": 13215,
+   "t": 9227,
    "phase": "end",
    "kind": "tool",
    "id": "s305",
    "parent": "s293",
    "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 4686,
+   "durationMs": 2922,
    "tool": "mcp_search_experts",
    "toolKind": "MCP",
-   "wall": 1798277732779,
+   "wall": 1798355503822,
    "args": {
     "confidential": "true",
     "limit": "10",
-    "query": "visual inspection printed circuit board machine vision defect detection image processing industrial cameras quality control automation"
+    "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
    }
   },
   {
-   "t": 13216,
+   "t": 9228,
    "phase": "start",
    "kind": "model_call",
    "id": "s310",
    "parent": "s293",
    "origin": "127.0.0.1:8099",
    "status": "running",
-   "wall": 1798277732780
+   "wall": 1798355503823
   },
   {
-   "t": 15099,
+   "t": 10915,
    "phase": "end",
    "kind": "model_call",
    "id": "s310",
    "parent": "s293",
    "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 1883,
+   "durationMs": 1687,
    "respModel": "openai/gpt-oss-120b",
-   "wall": 1798277734664,
+   "wall": 1798355505510,
    "toolCalls": [
     "mcp_search_partners"
    ]
   },
   {
-   "t": 15101,
+   "t": 10917,
    "phase": "note",
    "kind": "plan",
    "parent": "s293",
    "origin": "127.0.0.1:8099",
    "agent": "matchmaker",
-   "wall": 1798277734665,
+   "wall": 1798355505512,
    "next": [
     "answer"
    ]
   },
   {
-   "t": 15101,
+   "t": 10918,
    "phase": "start",
    "kind": "tool",
    "id": "s313",
@@ -392,15 +392,15 @@
    "status": "running",
    "tool": "mcp_search_partners",
    "toolKind": "MCP",
-   "wall": 1798277734665,
+   "wall": 1798355505513,
    "args": {
     "limit": "10",
-    "query": "visual inspection printed circuit board machine vision defect detection",
+    "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification",
     "state": "Melaka"
    }
   },
   {
-   "t": 15102,
+   "t": 10920,
    "phase": "start",
    "kind": "mcp_call",
    "id": "s314",
@@ -409,18 +409,18 @@
    "method": "tools/call",
    "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-match",
    "status": "running",
-   "wall": 1798277734666,
+   "wall": 1798355505515,
    "args": {
     "name": "search_partners",
     "arguments": {
      "limit": 10,
-     "query": "visual inspection printed circuit board machine vision defect detection",
+     "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification",
      "state": "Melaka"
     }
    }
   },
   {
-   "t": 15502,
+   "t": 11291,
    "phase": "end",
    "kind": "mcp_call",
    "id": "s314",
@@ -429,74 +429,74 @@
    "method": "tools/call",
    "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-match",
    "status": "ok",
-   "durationMs": 400,
-   "wall": 1798277735066,
+   "durationMs": 371,
+   "wall": 1798355505886,
    "args": {
     "name": "search_partners",
     "arguments": {
      "limit": 10,
-     "query": "visual inspection printed circuit board machine vision defect detection",
+     "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification",
      "state": "Melaka"
     }
    }
   },
   {
-   "t": 15504,
+   "t": 11293,
    "phase": "end",
    "kind": "tool",
    "id": "s313",
    "parent": "s293",
    "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 403,
+   "durationMs": 375,
    "tool": "mcp_search_partners",
    "toolKind": "MCP",
-   "wall": 1798277735068,
+   "wall": 1798355505888,
    "args": {
     "limit": "10",
-    "query": "visual inspection printed circuit board machine vision defect detection",
+    "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification",
     "state": "Melaka"
    }
   },
   {
-   "t": 15505,
+   "t": 11295,
    "phase": "start",
    "kind": "model_call",
    "id": "s318",
    "parent": "s293",
    "origin": "127.0.0.1:8099",
    "status": "running",
-   "wall": 1798277735069
+   "wall": 1798355505890
   },
   {
-   "t": 17693,
+   "t": 12707,
    "phase": "end",
    "kind": "model_call",
    "id": "s318",
    "parent": "s293",
    "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 2188,
+   "durationMs": 1412,
    "respModel": "openai/gpt-oss-20b",
-   "wall": 1798277737257,
+   "wall": 1798355507302,
    "toolCalls": [
     "mcp_search_partners"
    ]
   },
   {
-   "t": 17694,
+   "t": 12708,
    "phase": "note",
    "kind": "plan",
    "parent": "s293",
    "origin": "127.0.0.1:8099",
    "agent": "matchmaker",
-   "wall": 1798277737258,
+   "wall": 1798355507303,
    "next": [
     "answer"
    ]
   },
   {
-   "t": 17695,
+   "t": 12709,
    "phase": "start",
    "kind": "tool",
    "id": "s321",
@@ -505,14 +505,14 @@
    "status": "running",
    "tool": "mcp_search_partners",
    "toolKind": "MCP",
-   "wall": 1798277737259,
+   "wall": 1798355507304,
    "args": {
     "limit": "10",
-    "query": "visual inspection printed circuit board machine vision defect detection"
+    "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
    }
   },
   {
-   "t": 17696,
+   "t": 12710,
    "phase": "start",
    "kind": "mcp_call",
    "id": "s322",
@@ -521,17 +521,17 @@
    "method": "tools/call",
    "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-match",
    "status": "running",
-   "wall": 1798277737260,
+   "wall": 1798355507305,
    "args": {
     "name": "search_partners",
     "arguments": {
      "limit": 10,
-     "query": "visual inspection printed circuit board machine vision defect detection"
+     "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
     }
    }
   },
   {
-   "t": 17977,
+   "t": 12887,
    "phase": "end",
    "kind": "mcp_call",
    "id": "s322",
@@ -540,58 +540,58 @@
    "method": "tools/call",
    "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-match",
    "status": "ok",
-   "durationMs": 281,
-   "wall": 1798277737541,
+   "durationMs": 177,
+   "wall": 1798355507482,
    "args": {
     "name": "search_partners",
     "arguments": {
      "limit": 10,
-     "query": "visual inspection printed circuit board machine vision defect detection"
+     "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
     }
    }
   },
   {
-   "t": 17978,
+   "t": 12889,
    "phase": "end",
    "kind": "tool",
    "id": "s321",
    "parent": "s293",
    "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 283,
+   "durationMs": 180,
    "tool": "mcp_search_partners",
    "toolKind": "MCP",
-   "wall": 1798277737542,
+   "wall": 1798355507484,
    "args": {
     "limit": "10",
-    "query": "visual inspection printed circuit board machine vision defect detection"
+    "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
    }
   },
   {
-   "t": 17979,
+   "t": 12891,
    "phase": "start",
    "kind": "model_call",
    "id": "s326",
    "parent": "s293",
    "origin": "127.0.0.1:8099",
    "status": "running",
-   "wall": 1798277737544
+   "wall": 1798355507486
   },
   {
-   "t": 22263,
+   "t": 16069,
    "phase": "end",
    "kind": "model_call",
    "id": "s326",
    "parent": "s293",
    "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 4284,
+   "durationMs": 3177,
    "respModel": "qwen/qwen3.8-27b",
-   "wall": 1798277741828,
+   "wall": 1798355510664,
    "toolCalls": []
   },
   {
-   "t": 22264,
+   "t": 16069,
    "phase": "end",
    "kind": "agent",
    "id": "s293",
@@ -599,52 +599,52 @@
    "origin": "127.0.0.1:8099",
    "agent": "matchmaker",
    "status": "ok",
-   "durationMs": 15622,
+   "durationMs": 11392,
    "network": "industrybridge",
-   "wall": 1798277741828
+   "wall": 1798355510665
   },
   {
-   "t": 22267,
+   "t": 16075,
    "phase": "end",
    "kind": "tool",
    "id": "s292",
    "parent": "s4",
    "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 15626,
+   "durationMs": 11399,
    "tool": "matchmaker",
    "toolKind": "agent",
-   "wall": 1798277741831,
+   "wall": 1798355510670,
    "args": {
-    "brief": "**Title**  \nAutomated Visual PCB Defect Detection for Manufacturing  \n\n**Problem**  \nA factory in Melaka wants to implement camera‑based inspection to spot defects on printed circuit boards (PCBs) during production. They",
+    "brief": "PCB Defect Detection for Melaka Factory: automated visual inspection of printed circuit boards using cameras to identify defects in real time. Keywords: printed circuit board inspection, machine vision, defect detection,",
     "state": "Melaka"
    }
   },
   {
-   "t": 22268,
+   "t": 16076,
    "phase": "start",
    "kind": "model_call",
-   "id": "s1435",
+   "id": "s1046",
    "parent": "s4",
    "origin": "127.0.0.1:8099",
    "status": "running",
-   "wall": 1798277741832
+   "wall": 1798355510672
   },
   {
-   "t": 24491,
+   "t": 19521,
    "phase": "end",
    "kind": "model_call",
-   "id": "s1435",
+   "id": "s1046",
    "parent": "s4",
    "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 2223,
+   "durationMs": 3445,
    "respModel": "openai/gpt-oss-20b",
-   "wall": 1798277744055,
+   "wall": 1798355514116,
    "toolCalls": []
   },
   {
-   "t": 24492,
+   "t": 19522,
    "phase": "end",
    "kind": "agent",
    "id": "s4",
@@ -652,19 +652,19 @@
    "origin": "127.0.0.1:8099",
    "agent": "concierge",
    "status": "ok",
-   "durationMs": 24198,
+   "durationMs": 19142,
    "network": "industrybridge",
-   "wall": 1798277744056
+   "wall": 1798355514117
   },
   {
-   "t": 24496,
+   "t": 19526,
    "phase": "end",
    "kind": "run",
    "id": "s3",
    "origin": "127.0.0.1:8099",
    "status": "ok",
-   "durationMs": 24211,
-   "wall": 1798277744061,
+   "durationMs": 19159,
+   "wall": 1798355514121,
    "input": "We are a Melaka factory and need help detecting defects on our PCB line with cameras. Who could help?"
   }
  ]

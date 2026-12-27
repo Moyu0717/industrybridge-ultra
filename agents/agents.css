@@ -23,7 +23,7 @@ a{color:var(--moss-deep)}
 .ib-bar nav a,.ib-bar nav button{color:#c9c9c2;text-decoration:none;font:inherit;font-size:14px;padding:7px 11px;border:0;border-radius:999px;background:none;white-space:nowrap;cursor:pointer}
 .ib-bar nav :is(a,button):hover{color:#fff}
 .ib-bar nav button[aria-expanded="true"]{background:#2a2a27;color:#fff}
-.ib-bar nav a[aria-current]{background:#2a2a27;color:#fff}
+.ib-bar nav a[aria-current]{background:#2a2a27;color:#fff;scroll-initial-target:nearest} /* on a phone the list starts where the visitor is */
 .ib-bar :focus-visible{outline-color:#c3d697}
 
 /* the chat or the café, and the agents panel beside it */
@@ -100,6 +100,13 @@ a{color:var(--moss-deep)}
 .ib-recorded{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--body-2);background:var(--warn-soft);border-radius:10px;padding:8px 12px}
 .ib-recorded button{font:600 13px/1 var(--font-body);background:var(--ink);color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
 
+.ib-slip{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;color:var(--body-2)}
+.ib-slip button{min-height:36px;font:600 13px/1 var(--font-body);background:var(--surface);color:var(--fg);border:1px solid var(--line-2);border-radius:999px;padding:0 14px;cursor:pointer}
+.ib-slip button:hover{border-color:var(--moss-deep)}
+.ib-work[data-view="cafe"] .ib-slip{color:#cfd8c4;margin-top:4px}
+.ib-work[data-view="cafe"] .ib-slip button{background:none;color:#a6e86b;border-color:#5b6c60}
+.ib-work[data-view="cafe"]:is([data-stage="work"],[data-fold="yes"]) .ib-slip{display:none}
+
 /* consent prompt and trust card */
 .ib-work .ns-consent{background:var(--surface);border:1.5px solid var(--warn)!important;max-width:600px;white-space:normal}
 .ib-work .ns-consent-title{font:600 16px/1.3 var(--font-display);margin-bottom:4px}
@@ -118,6 +125,9 @@ a{color:var(--moss-deep)}
 .ns-pass-rows dd{display:grid;gap:6px}
 .ns-pass-rows label{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;color:var(--muted)}
 .ns-pass-rows input{min-width:0;font:600 14px/1.3 var(--font-body);color:var(--fg);padding:6px 9px;border:1px solid var(--line-2);border-radius:8px;background:#fff}
+.ns-pass-rows label.long{grid-template-columns:minmax(0,1fr);gap:5px}
+.ns-pass-rows textarea{width:100%;font:600 14px/1.4 var(--font-body);color:var(--fg);padding:7px 9px;border:1px solid var(--line-2);border-radius:8px;background:#fff;resize:vertical}
+.ns-pass-rows textarea:disabled{background:none;border-color:transparent;padding-left:0;resize:none}
 .ns-pass-rows input:disabled{background:none;border-color:transparent;padding-left:0}
 .ns-pass-rows small{font-size:12px;color:var(--muted)}
 .ns-pass-rows .ns-pass-why{color:var(--bad);font-weight:600}.ns-pass-rows .ns-pass-why:empty{display:none}

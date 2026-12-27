@@ -1,0 +1,21 @@
+{
+  "brand": "Price Agent",
+  "networks": [
+    {
+      "name": "price_agent",
+      "front_man": "price_agent",
+      "hocon": "./price_agent.network.json",
+      "description": "Bargains over the price of a job for an expert. It sits down at the price table of the site it visits and never knows its owner's lowest price.",
+      "tags": ["price", "experts", "malaysia", "peer"],
+      "sample_queries": ["Find bad solder joints on circuit boards with a camera, Penang, RM 20,000 to RM 40,000"]
+    }
+  ],
+  "llm_router": {
+    "base_url": "",
+    "mock": false,
+    "note": "This network has no router of its own. A site that loads it runs it in the visitor's browser with that site's router; no key is ever sent here."
+  },
+  "allowed_peers": ["https://moyu0717.github.io"],
+  "peer_policy": { "mode": "allowlist", "note": "It only uses the price table of the page that invites it. It takes no private fields (sly_data) and no keys." },
+  "deployment": { "mode": "static", "self_contained_runtime": false }
+}

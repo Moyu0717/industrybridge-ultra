@@ -18,6 +18,11 @@ const [E1, E2, E3, P1] = ["e1", "e2", "e3", "p1"].map((x) => `${x}000000-0000-00
 Deno.test("router rules: budget band, sane market range or band ±30%, close runner-up named", () => {
   assertEquals(band("RM40,000-80,000"), [40000, 80000]);
   assertEquals(band("RM 50k"), [50000, 50000]);
+  assertEquals(band("RM 10-30k"), [10000, 30000]);
+  assertEquals(band("RM 10.000 - 30.000"), [10000, 30000]);
+  assertEquals(band("RM 1.5M"), [1500000, 1500000]);
+  assertEquals(band("6 weeks in 2027, RM 5k to 10k"), [5000, 10000]);
+  assertEquals(band("to be discussed"), null);
   assertEquals(marketRange(45000, 70000, "RM40,000-80,000"), { low: 45000, high: 70000, fromModel: true });
   assertEquals(marketRange(1, 9e9, "RM40,000-80,000"), { low: 28000, high: 104000, fromModel: false });   // silly -> band ±30%
   assertEquals(marketRange(null, null, null), null);
