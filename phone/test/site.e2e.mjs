@@ -50,7 +50,7 @@ for (const [name, size] of [["desktop", [1440, 900]], ["phone", [390, 780]]]) { 
   await say(page, "Yes, send it", "the company has it now"); await say(page, "goodbye", "Goodbye");
   await lim.locator("text=/They have done this before/").waitFor();
   const t = await lim.innerText();
-  ok(/On the phone[\s\S]*Price: RM 48,000 for the whole project, about 12 weeks/.test(t) && /RM 48,000[\s\S]*agent · phone/.test(t) && await lim.locator("[data-accept]").count() === 1, `${name}: the price is in the price talks, and only the company can accept it`, t);
+  ok(/On the phone[\s\S]*Price: RM 48,000 for the whole project, about 12 weeks/.test(t) && /RM 48,000 · 12 weeks by phone/.test(t) && await lim.locator("[data-accept]").count() === 1, `${name}: the price is in the price talks, and only the company can accept it`, t);
   ok(!/thirty/.test(t), `${name}: a price that was not sent is not in the note`, t);
   const org = await page.evaluate(async () => { const w = await IB.trial.ready, c = w.store.get("challenges").find((x) => x.code === "CH001"); return w.store.get("organisations").find((o) => o.id === c.org_id)?.name || ""; });
   ok(!!org && !seen.ai.some(([, m]) => m.includes(org)), `${name}: no agent was given the company's name`, org);
