@@ -14,6 +14,9 @@ const BASE = process.argv[2] || "http://127.0.0.1:8099/agents/";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const FN = "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/";
 const PEER = "https://neohxy.github.io/industrybridge-prototype/";
+// the Sponsor Scout lives on another website and brings the address of its own search, which need not be our backend
+const SCOUT_FN = JSON.parse(fs.readFileSync(path.join(ROOT, "peers/sponsor-scout/agent-manifest.json"), "utf8")).allowed_peers[0] + "/functions/v1/";
+const ASK = "Who could sponsor an AI hackathon in Johor Bahru for 150 students?";
 const SHOTS = process.env.SHOTS || "";
 const fails = [];
 const ok = (c, what) => { console.log(`${c ? "PASS" : "FAIL"} ${what}`); if (!c) fails.push(what); };
@@ -28,10 +31,10 @@ async function open(viewport, url = BASE, busyOnce = false) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: SHOTS ? 2 : 1 });
   const seen = { ai: 0, peer: [], errors: [] };
   page.on("pageerror", (e) => seen.errors.push(String(e)));
-  await page.route(FN + "**", async (route) => {
+  await page.route((u) => u.href.startsWith(FN) || u.href.startsWith(SCOUT_FN), async (route) => {
     const req = route.request();
     if (req.method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
-    const body = JSON.parse(req.postData() || "{}"), server = req.url().slice(FN.length).split("/")[0];
+    const body = JSON.parse(req.postData() || "{}"), server = new URL(req.url()).pathname.split("/")[3];
     await new Promise((r) => setTimeout(r, 250));
     if (server === "agent-llm") {
       seen.ai++;
@@ -116,6 +119,32 @@ if (fs.existsSync(path.join(ROOT, "agents/examples/index.json"))) { // saved run
     await shot(page, "4-saved-" + s.id);
     await page.close();
   }
+}
+{ // a saved run and the visitor's own hands: a quick second click, New chat while it loads, a question right after it, Enter in a Chinese keyboard
+  const { page, seen } = await open({ width: 1366, height: 860 });
+  const board = () => page.locator(".ns-msg.user").count(), first = page.locator(".ib-replays button").first();
+  await page.evaluate(() => { const b = document.querySelector(".ib-replays button"); b.click(); b.click(); });
+  await page.waitForSelector("[data-replay]"); await page.waitForTimeout(400);
+  ok(await board() === 1, "two quick clicks play a saved run once", await board());
+  await page.locator("#ns-newchat").click(); await page.waitForTimeout(1200);
+  ok(await board() === 0, "New chat ends it for good");
+  await page.route("**/examples/*.json", async (r) => { await new Promise((go) => setTimeout(go, 500)); r.continue(); });
+  await first.click(); await page.waitForTimeout(100); await page.evaluate(() => document.querySelector("#ns-newchat").click()); await page.waitForTimeout(1200);
+  ok(await board() === 0, "New chat while a saved run loads: it does not start any more");
+  await first.click(); await page.waitForSelector("[data-replay]"); await page.waitForTimeout(900);
+  await page.fill("#ns-input", ASK);
+  await page.evaluate(() => document.querySelector("#ns-input").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", isComposing: true, bubbles: true })));
+  await page.waitForTimeout(200);
+  ok(seen.ai === 0 && await page.inputValue("#ns-input") === ASK, "Enter that picks a word in a Chinese keyboard sends nothing");
+  await page.press("#ns-input", "Enter");
+  const card = page.locator("#ib-gate .ns-consent-actions button[data-d='allow']");
+  await card.waitFor({ timeout: 20000 });
+  ok(await page.locator("[data-replay]").count() === 0 && await board() === 1, "an own question takes the place of the saved run");
+  ok(/waiting for you/.test(await page.locator("#ib-side-open").innerText()), "and the café and the panel show the new run", await page.locator("#ib-side-open").innerText());
+  await page.fill("#ns-input", "It is in March"); await page.click("#ns-send"); await page.waitForTimeout(300);
+  ok(await card.count() === 1, "a second message leaves the open question to the visitor where it is");
+  ok(seen.errors.length === 0, `no page errors ${seen.errors.join(" | ")}`);
+  await page.close();
 }
 { // phone
   const { page, seen } = await open({ width: 390, height: 844 });

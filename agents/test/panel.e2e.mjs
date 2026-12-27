@@ -15,6 +15,8 @@ const BASE = process.argv[2] || "http://127.0.0.1:8099/agents/";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const FN = "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/", PEER = "https://neohxy.github.io/industrybridge-prototype/";
 const PARTNER = `peer:${PEER}peers/sponsor-scout/sponsor_scout`, SHOTS = process.env.SHOTS || "";
+// the Sponsor Scout lives on another website and brings the address of its own search, which need not be our backend
+const SCOUT_FN = JSON.parse(fs.readFileSync(path.join(ROOT, "peers/sponsor-scout/agent-manifest.json"), "utf8")).allowed_peers[0] + "/functions/v1/";
 const ASK = "Who could sponsor an AI hackathon in Johor Bahru for 150 students?";
 const fails = [];
 const ok = (c, what, more = "") => { console.log(`${c ? "PASS" : "FAIL"} ${what}${c || !more ? "" : `  [${String(more).slice(0, 400)}]`}`); if (!c) fails.push(what); };
@@ -31,10 +33,10 @@ async function open({ size = [1366, 768], url = BASE, verdict = "green", trustMs
   const seen = { ai: [], search: [], peer: [], errors: [], offered: [], got: "" };
   page.on("pageerror", (e) => seen.errors.push(String(e)));
   await page.addInitScript((s) => { for (const [k, v] of Object.entries(s)) if (localStorage.getItem(k) === null) localStorage.setItem(k, v); }, storage);
-  await page.route(FN + "**", async (route) => {
+  await page.route((u) => u.href.startsWith(FN) || u.href.startsWith(SCOUT_FN), async (route) => {
     const req = route.request();
     if (req.method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
-    const body = JSON.parse(req.postData() || "{}"), server = req.url().slice(FN.length).split("/")[0];
+    const body = JSON.parse(req.postData() || "{}"), server = new URL(req.url()).pathname.split("/")[3];
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     if (server === "agent-llm") {
       const sys = body.messages.filter((m) => m.role === "system").map((m) => String(m.content)).join("\n"), last = body.messages.map((m) => m.role).lastIndexOf("user");
@@ -117,6 +119,10 @@ const SWITCH = (name) => `.ap-row[aria-label="${name}"] .ap-sw`;
   ok(await until(async () => (await page.locator(`.ac-who[data-agent="${PARTNER}"]`).isHidden()) && (await lamp()).lamp === "idle"), "when it is done it goes back over the bridge");
   await page.locator("#ib-fold").click(); await page.waitForTimeout(200); await shot("cafe-6-folded");
   ok(!/The answer/.test(await page.locator("#ns-msgs").innerText()), "the answer folds away to show the café"); await page.locator("#ib-fold").click();
+  await page.locator(".ib-slip button").click(); await page.waitForSelector("dialog .rc-qr svg");
+  const paper = (await page.locator("dialog .rc").innerText()).replace(/\s+/g, " ");
+  ok(seen.got.split("\n").every((l) => paper.includes(l.replace(": ", " "))) && paper.includes(`${seen.search.length} × search library`) && /Same files as before/i.test(paper), "its receipt has what was really sent, and every search that it really made", paper);
+  await shot("cafe-6-receipt"); await page.locator("dialog .rc-close").click();
   ok(/The answer from the helpers/.test(await page.locator("#ns-msgs").innerText()), "and comes back");
   ok(!seen.errors.length, "no page errors", seen.errors.join(" | "));
   await page.close();
