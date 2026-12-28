@@ -19,6 +19,7 @@ import { ActionRegistry, actionBindings, cloneData } from "./actions.js";
 import { plainAnswer, quietParts, sri } from "./visitor-pass.js"; // IndustryBridge change
 import { keepMarks } from "./demo-marks.js"; // IndustryBridge change
 import { noAnswer } from "./no-answer.js"; // IndustryBridge change
+import { withLeftOut } from "./left-out.js"; // IndustryBridge change
 import { loadActionModule, registerRemoteActions } from "./action-transport.js";
 import { randomUuid } from "./web-crypto.js";
 
@@ -557,9 +558,13 @@ export class Engine {
         })(),
       });
       const message = interactionMessage(userText, interaction);
+      const seenBefore = this.trace.events.length;
       const result = await runAgent(ctx, this.top.network.findFrontMan(), message, runSpan, ctx_chain(ctx, this.top));
       _turnControl?.close();
       result.turnId = runSpan;
+      // IndustryBridge change: names that the helpers found and the last model left out are put back.
+      const full = withLeftOut(result.text, this.trace.events.slice(seenBefore).filter((e) => e.kind === "agent_result"));
+      if (full !== result.text) { result.text = full; this.trace.note("agent_result", { parent: runSpan, agent: this.top.network.findFrontMan(), text: full, leftOut: true }); }
       // IndustryBridge change: when an agent from another website took part, the answer keeps its words but loses web
       // addresses, forms, HTML and action buttons, so that the partner's text cannot put them there.
       if (ctx.composition.visits?.size) {

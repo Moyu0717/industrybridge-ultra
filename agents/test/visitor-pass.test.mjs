@@ -44,6 +44,8 @@ ok(card(partner, { topic: "Canary Semicon AI hackathon" }, "AI hackathon").topic
   const ms = card(university, { problem: "small holes on rubber gloves" }, "Kilang kami di Perak ada masalah lubang kecil pada sarung tangan getah").problem;
   ok(/lubang kecil pada sarung tangan getah/.test(ms), "and also when only an \"on\" would be left of it", ms);
   ok(/Fill in Problem/.test(refusePass([{ key: "problem", label: "Problem", value: "", maxLength: 80 }, { key: "near", label: "Near", value: "Johor", maxLength: 30 }], "problem")), "without a problem the card cannot be sent");
+  const pcb = card(university, { problem: "defects on printed circuit boards" }, "We need help detecting defects on our PCB line with cameras").problem;
+  ok(pcb === "defects on printed circuit boards", "a short form that our AI wrote out does not leave a hole on the card", pcb);
   const zh = fillPass(university, { near: "Johor" }, "我们在柔佛的工厂").values.find((v) => v.key === "near");
   ok(zh.value === "Johor" && whatLeaves("我们在柔佛的工厂", [zh]).filter((p) => p.goes).map((p) => p.text).join() === "柔佛", "a state in Chinese is known, and marked as going out", JSON.stringify(zh));
   const q = "We are Lensa Sdn Bhd, 150 PCB defects a day", parts = whatLeaves(q, [{ key: "problem", type: "string", value: "PCB defects" }]);
