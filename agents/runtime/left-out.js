@@ -16,7 +16,8 @@ export function namesIn(text) {
   return [...new Set(names)];
 }
 /** "(EX001)" behind a name is our own code for it and means nothing to a visitor. */
-export const withoutCodes = (text) => String(text ?? "").replace(/\s*[([](?:EX|DP|PT)\d{2,4}[)\]]/g, "").replace(/\((?:EX|DP|PT)\d{2,4},\s*/g, "(");
+export const withoutCodes = (text) => String(text ?? "").replace(/\s*[([](?:EX|DP|PT)\d{2,4}[)\]]/g, "").replace(/\((?:EX|DP|PT)\d{2,4},\s*/g, "(")
+  .replace(/\s*\([^()\n]*(?:never (?:the |a )?codes?|from the matching tool)[^()\n]*\)/gi, ""); // a small model copies our instructions into its headings
 /** `results`: the trace's agent_result events of this question. Returns the answer, with the lists that it left out. */
 export function withLeftOut(answer, results) {
   const said = flat(answer), missing = [];

@@ -576,8 +576,8 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
     if (spec.instructions) sysParts.push(spec.instructions.trim());
     if (spec.command) sysParts.push(spec.command.trim());
     if (off.length) sysParts.push(`The visitor turned these agents off, so you cannot ask them: ${off.join(", ")}. If the question needed one of them, say in one short sentence whose help is missing.`);
-    const language = isTopFrontMan ? { zh: "Chinese (简体中文)", ms: "Malay (Bahasa Melayu)" }[languageOf(ctx.question)] : ""; // IndustryBridge change: a small model forgets it after long results in English
-    const inLanguage = language ? `Write the whole answer in ${language}, headings and evidence too. Names of people, universities, companies and papers stay exactly as they are.` : "";
+    const language = { zh: "Chinese (简体中文)", ms: "Malay (Bahasa Melayu)" }[languageOf(ctx.question)] || ""; // IndustryBridge change: a small model forgets it after long results in English
+    const inLanguage = language ? `Write the whole answer in ${language}, headings and evidence too. Names of people, universities, companies and papers stay exactly as they are, and words for a search stay English.` : "";
     if (inLanguage) sysParts.push(inLanguage);
     const messages = [{ role: "system", content: sysParts.join("\n\n") || "You are a helpful agent." }];
     if (isTopFrontMan && ctx.history?.length) messages.push(...ctx.history);

@@ -12,4 +12,5 @@ const half = withLeftOut("Vision Contoh Sdn Bhd, Aminah Contoh", [match, uni]);
 ok(/Tan Contoh/.test(half) && !/Fit score/.test(half), "only the list that is missing is added", half);
 ok(withLeftOut("Nobody fits.", [{ agent: "research_liaison", text: "Nobody with a fitting paper.\nFirst test\n- Take fifty boards." }]) === "Nobody fits.", "nothing found, nothing added");
 ok(withoutCodes("ABW Sdn Bhd (PT001) 95, Yi (EX034, UNIM), Lee [DP01], steel (EN10025)") === "ABW Sdn Bhd 95, Yi (UNIM), Lee, steel (EN10025)", "our codes go, a steel grade stays", withoutCodes("ABW Sdn Bhd (PT001) 95, Yi (EX034, UNIM), Lee [DP01], steel (EN10025)"));
+ok(withoutCodes("Companies (real, from the matching tool)\n| # | Name (never code) | Score (0–100) |") === "Companies\n| # | Name | Score (0–100) |", "our own instructions do not stand in a heading");
 console.log(failed ? `${failed} failed` : "all passed"); process.exit(failed ? 1 : 0);
