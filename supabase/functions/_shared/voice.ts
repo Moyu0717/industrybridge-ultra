@@ -154,6 +154,8 @@ export interface VoiceDeps {
   now?: () => number;
   /** Waits until a goodbye was spoken. */
   pause?: (ms: number) => Promise<void>;
+  /** After so much silence it asks if somebody is there, and after the same again it says goodbye. Not set: it waits for ever. */
+  silenceMs?: number;
 }
 
 export function openAiTools(tools: Tool[]) {
@@ -248,7 +250,24 @@ export class VoiceSession {
   constructor(private d: VoiceDeps) {}
 
   /** The socket closed. The next connection owns the conversation now, so this one must not write to it any more. */
-  close() { this.closed = true; this.cut(); }
+  close() { this.closed = true; clearTimeout(this.waiting); this.cut(); }
+
+  private waiting: ReturnType<typeof setTimeout> | undefined;
+  private silences = 0;
+  /** Starts to listen for silence, once the words were spoken. ConversationRelay does not say when that is, so it is about their length. */
+  private listen(spoken: number) {
+    clearTimeout(this.waiting);
+    if (!this.d.silenceMs || this.closed) return;
+    this.waiting = setTimeout(() => {
+      const s = this.state; if (!s || this.closed || this.stop) return;
+      if (++this.silences > 1) { this.cut(); void this.goodbye("I cannot hear you, so I will end the call here. Thank you, and goodbye.", "silence"); return; }
+      const words = "Are you still there?";
+      this.d.send({ type: "text", token: words, last: true });
+      s.history.push({ role: "assistant", content: words });
+      void this.d.store.save(s).catch((e) => console.warn("voice silence", e));
+      this.listen(words.length);
+    }, this.d.silenceMs + spoken * 65);
+  }
 
   /** Handle one message from ConversationRelay. Words that arrive while the call is still being looked up wait for it. */
   onMessage(raw: string): Promise<void> {
@@ -260,6 +279,8 @@ export class VoiceSession {
 
   private handle(m: any): Promise<void> {
     if (!this.state) return Promise.resolve();
+    if (["prompt", "interrupt", "dtmf"].includes(m.type)) { clearTimeout(this.waiting); this.silences = 0; }
+    if (m.type === "interrupt") this.listen(0);          // they cut in: their words come next
     if (m.type === "prompt" && m.last !== false && typeof m.voicePrompt === "string") return this.queue(m.voicePrompt);
     if (m.type === "interrupt") {
       const heard = typeof m.utteranceUntilInterrupt === "string" ? m.utteranceUntilInterrupt : "";
@@ -279,6 +300,7 @@ export class VoiceSession {
 
   /** Says the last words and hangs up after them: `end` may cut off what is still being spoken, so it waits about as long as they take. */
   private async goodbye(words: string, reason: string, length = words.length) {
+    clearTimeout(this.waiting);
     if (words) this.d.send({ type: "text", token: words, last: true });
     await (this.d.pause ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms))))(Math.min(9000, 700 + length * 65));
     this.d.send({ type: "end", handoffData: JSON.stringify({ reason }) });
@@ -321,6 +343,7 @@ export class VoiceSession {
     await this.role.begin?.(s).catch((e) => console.warn("voice begin", e));
     this.state = s;
     await this.d.store.save(s);
+    this.listen(this.role.greeting.length);
   }
 
   private async turn(said: string | null, gen: number) {
@@ -353,6 +376,7 @@ export class VoiceSession {
       if (open && !this.closed) await this.d.store.save(s);
     }
     if (end === "end" && gen === this.gen) await this.goodbye("", "done", voice.said.length);
+    else if (gen === this.gen) this.listen(voice.said.length);
   }
 }
 

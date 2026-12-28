@@ -126,14 +126,20 @@ async function start(image, hint, clip = false) {
 function paintEnd({ error, facts, total }) {
   const el = $('#ot-end'), r = facts?.result || {}, priced = r.outcome === 'offer' && r.price_rm;
   const lines = facts ? resultLines(r, facts.status).slice(priced ? 1 : 0) : [];
-  main.dataset.now = 'end'; $('#ot-steps li[aria-current]')?.classList.replace('on', priced ? 'ok' : 'no'); doing('');
+  main.dataset.now = 'end'; $('#ot-steps li[aria-current]')?.classList.replace('on', priced || r.outcome === 'referral' ? 'ok' : 'no'); doing('');
   el.innerHTML = `<div class="ot-price${priced ? '' : ' none'}"><h2></h2><p></p><ul></ul><div class="ot-go"><button type="button" class="main">Another photo</button></div></div>`;
   $('h2', el).textContent = priced ? `RM ${Number(r.price_rm).toLocaleString('en-US')}${r.weeks ? ` in about ${r.weeks} weeks` : ''}` : error ? 'It stopped here' : lines.shift() || 'No price this time';
   $('p', el).textContent = error || (priced ? `${clockText(total)} after the photo. Nothing is binding until a person accepts it.` : `${clockText(total)} after the photo.`);
   $('ul', el).innerHTML = lines.map(l => `<li>${esc(l)}</li>`).join('');
   const how = [run.saved && 'The answers about the sample photo are saved ones. The search and the call were live.', run.rules && 'The free AI was busy during the call, so simple rules understood your answers.'].filter(Boolean).join(' ');
   if (how) $('ul', el).insertAdjacentHTML('afterend', `<p class="ot-small">${how}</p>`);
-  $('button', el).onclick = () => { $('#ot-film').hidden = true; $('#ot-start').hidden = false; main.dataset.now = 'start'; rest(); };
+  // the last step is a person's: nothing goes on without this press
+  if (priced || r.outcome === 'referral') {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'yes'; b.textContent = priced ? 'Accept this price' : 'Ask for the introduction';
+    b.onclick = () => { const p = document.createElement('p'); p.className = 'ot-agreed'; p.setAttribute('role', 'status'); p.textContent = priced ? 'You accepted. On the platform the expert hears it now, and the project starts.' : 'You said yes. On the platform the expert is asked to introduce you now.'; b.replaceWith(p); };
+    $('.ot-go', el).prepend(b);
+  }
+  $('button.main', el).onclick = () => { $('#ot-film').hidden = true; $('#ot-start').hidden = false; main.dataset.now = 'start'; rest(); };
   el.firstChild.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
 }
 

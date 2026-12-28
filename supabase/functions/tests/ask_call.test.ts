@@ -277,3 +277,47 @@ Deno.test("the hotline can be watched with a code, ends on the website, and conf
   assert(sent.at(-1).type === "end" && calls.get("CA1")!.data!.watch.run === "r9");
   assert(new Concierge(d).limitCalls && !new AskRole({ facts: { solver: "X" } } as any).limitCalls);
 });
+
+// ---- the expert cannot do it, but knows somebody
+async function inTalk(answers: any[] = [], over = {}, checks: any[] = []) {
+  const x = world(over); x.w.answers = { "phone.brief": [{ spoken: "A food company wants a camera above a belt that finds bad nuts by itself." }], "phone.caller": answers, "phone.checker": checks };
+  await startAsk(x.d, ASK); await answered(x.d, ASK, "CA1", { wsUrl: "wss://x", after: "https://x" });
+  const say = await x.pickUp(); await say("Yes, speaking"); await say("Yes, go on");
+  return { ...x, say };
+}
+const AWAY = "Actually, I'm overseas next week. But my colleague specialises in PCB inspection.";
+Deno.test("away next week, but a colleague can: the introduction, the rough cost, and no offer", async () => {
+  const { w, d, say } = await inTalk([turn("referral", { available: "overseas next week", referral_field: "PCB inspection" }), turn("price", { price_rm: 800 })], {}, [{ said_price: true, agreed: true }]);
+  assert(/comfortable introducing your colleague/.test(await say(AWAY)));
+  assertEquals(w.facts.result.referral, undefined);                          // not before the yes
+  assert(/roughly what a first consultation/.test(await say("Sure, no problem")));
+  assert(/800 ringgit per hour.*not an offer/.test(await say("Maybe eight hundred ringgit an hour")));
+  assertEquals(w.facts.result.estimate_rm, undefined);
+  assert(/noted it as an estimate/.test(await say("Yes, please")));
+  await say("No, that is all, bye");
+  await callNews(d, ASK, "completed");
+  const r = w.facts.result;
+  assertEquals([r.outcome, r.referral, r.estimate_rm, r.estimate_per, r.price_rm, r.available], ["referral", { field: "PCB inspection" }, 800, "hour", undefined, "overseas next week"]);
+  assertEquals(w.offers.length, 0);
+  assert(/will introduce a colleague who works on PCB inspection/.test(w.mails[0].text) && /about RM 800 per hour\. An estimate, not an offer/.test(w.mails[0].text), w.mails[0].text);
+});
+Deno.test("the same call when no AI model answers at all: simple rules carry it", async () => {
+  const { w, say } = await inTalk();
+  assert(/comfortable introducing/.test(await say(AWAY)));
+  await say("Yes, of course"); assert(/800 ringgit/.test(await say("About RM 800 for a session"))); assert(/noted it/.test(await say("Yes")));
+  assertEquals([w.facts.result.outcome, w.facts.result.referral.field, w.facts.result.estimate_rm, w.offers.length], ["referral", "PCB inspection", 800, 0]);
+});
+Deno.test("a colleague: no, not sure, everything in one sentence, and a change of mind", async () => {
+  const ref = () => turn("referral", { referral_field: "cameras" });
+  const no = await inTalk([ref()]); await no.say("I cannot, but my colleague could"); assert(/will not mention it/.test(await no.say("No, I would rather not"))); assertEquals([no.w.facts.result.referral, no.w.facts.result.outcome], [undefined, "nothing"]);
+  const unsure = await inTalk([ref(), turn("other")]); await unsure.say("I cannot, but my colleague could"); await unsure.say("Yes"); assert(/company can ask them/.test(await unsure.say("I am not sure, it depends"))); assertEquals(unsure.w.facts.result.estimate_rm, undefined);
+  const once = await inTalk([ref(), turn("price", { price_rm: 1500 })]); await once.say("I cannot, but my colleague could"); assert(/1,500 ringgit/.test(await once.say("Yes, they take about 1,500 ringgit"))); assertEquals(once.w.facts.result.outcome, "referral");
+  const self = await inTalk([ref(), turn("price", { price_rm: 38000, time: 10 })]); await self.say("I cannot, but my colleague could"); await self.say("Yes");
+  assert(/38,000 ringgit for the whole project, in about 10 weeks/.test(await self.say("Actually I can do it myself for 38,000 in ten weeks")));
+  const invented = await inTalk([turn("referral", { say: "Thank you." })]); assert(!/introducing/.test(await invented.say("I like nuts"))); // nobody was mentioned
+});
+Deno.test("the checker also reads a rough cost, and the company's name stays out of the field", async () => {
+  const x = await inTalk([turn("referral", { referral_field: "nuts at Kilang Kacang Maju" }), turn("price", { price_rm: 800 })], {}, [{ said_price: true, agreed: false }]);
+  await x.say("I cannot, but my colleague could"); await x.say("Yes"); await x.say("800"); assert(/say yes or no/.test(await x.say("Yes")));
+  assertEquals(x.w.facts.result.estimate_rm, undefined); assert(!/Kilang/.test(JSON.stringify(x.w.facts.result)));
+});

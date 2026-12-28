@@ -70,3 +70,5 @@ body{background:#efe2c0}
 }
 @media (max-width:520px){.ot-top{gap:12px}.ot-steps b{font-size:14px}.ot-steps span{font-size:12px}.ot-clock{font-size:32px}.ot-steps li:not(:last-child)::after{right:0}}
 @media (prefers-reduced-motion:reduce){.ot *{animation:none!important}}
+.ot-price .yes{background:#a6e86b;color:#142008;border-color:#a6e86b}.ot-price .yes:hover{background:#bdf189}.ot-price .yes~.main,.ot-price .ot-agreed~.main{background:transparent;color:inherit;border-color:currentColor}
+.ot-agreed{flex-basis:100%;margin:0;font-weight:600}

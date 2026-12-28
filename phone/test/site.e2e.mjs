@@ -44,7 +44,7 @@ for (const [name, size] of [["desktop", [1440, 900]], ["phone", [390, 780]]]) { 
   await lim.locator("[data-nocall]").click(); ok(await page.locator(".ph-drawer").count() === 0 && !seen.ai.length, `${name}: "Not now" calls nobody`);
   await lim.locator("[data-ask]").click(); await lim.locator("[data-call]").click();
   await page.click(".hs-yes"); await shot(name + "-ring");
-  await say(page, "Yes, speaking", "good time"); await say(page, "Yes, go on", "What do you think?");
+  await say(page, "Yes, speaking", "good time"); await say(page, "Yes, go on", "anything about it");
   await say(page, "RM 48,000 in twelve weeks", "Shall I send this"); await shot(name + "-call");
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: the drawer fits the screen`);
   await say(page, "Yes, send it", "the company has it now"); await say(page, "goodbye", "Goodbye");

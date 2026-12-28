@@ -40,7 +40,7 @@ async function open({ size = [1366, 768], db = {} } = {}) {
   const at = (s) => page.waitForFunction((x) => document.querySelector(".ph").dataset.now === x, s, { timeout: 15000 });
   const log = () => page.locator(".hs-log").innerText();
   const say = async (words, expect) => { await page.fill(".hs-say input", words); await page.keyboard.press("Enter"); await page.waitForFunction((x) => (document.querySelector(".hs-log p:last-child:not(.is-me)")?.textContent || "").includes(x), expect, { timeout: 12000 }).catch(async () => ok(false, `the AI answers "${words}" with "${expect}"`, await log())); };
-  const pickUp = async () => { await page.click("[data-do=ask]"); await page.click(".hs-yes"); await say("Yes, speaking", "good time"); await say("Yes, go on", "What do you think?"); };
+  const pickUp = async () => { await page.click("[data-do=ask]"); await page.click(".hs-yes"); await say("Yes, speaking", "good time"); await say("Yes, go on", "anything about it"); };
   return { page, seen, at, log, say, pickUp, panel: () => page.locator(".ph-side").innerText(), board: () => page.locator(".ph-board").innerText() };
 }
 

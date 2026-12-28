@@ -20,11 +20,11 @@ const tool: Tool = {
 };
 const writeTool: Tool = { name: "make_offer", description: "write", inputSchema: { type: "object", properties: {} }, call: async () => "WROTE" };
 
-function session(replies: any[], store = new MemStore()) {
+function session(replies: any[], store = new MemStore(), more: Record<string, unknown> = {}) {
   const sent: any[] = [];
   const bodies: any[] = [];
   const s = new VoiceSession({
-    secret: SECRET, store, tools: [tool, writeTool], toolCtx: () => ({ rpc: async () => null, fetch, env: () => undefined }),
+    ...more, secret: SECRET, store, tools: [tool, writeTool], toolCtx: () => ({ rpc: async () => null, fetch, env: () => undefined }),
     send: (m) => { if (line.down) return false; sent.push(m); return true; },
     chat: async (body) => { bodies.push(structuredClone(body)); const r = replies.shift(); return typeof r === "function" ? await r() : r ?? { ok: false, status: 503 }; },
   });
@@ -211,4 +211,15 @@ Deno.test("the end of a session: silence when all went well, one sentence when t
   assert(!afterTwiml("ended").includes("<Say>"));
   assert(afterTwiml("failed").includes("Please call again"));
   assert(twiml({ wsUrl: "wss://x/ws", token: "t", after: "https://x/voice/after" }).includes('<Connect action="https://x/voice/after">'));
+});
+
+Deno.test("nobody says anything: one question, then a goodbye; a word in between starts it again", async () => {
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms)), quick = { silenceMs: -8000, pause: async () => {} };   // the greeting's own length is taken off
+  const a = session([], undefined, { silenceMs: 60 - VOICE.greeting.length * 65, pause: async () => {} });
+  await a.s.onMessage(await setup()); await wait(100);
+  assert(/Are you still there/.test(a.said()), a.said()); assert(!/end the call/.test(a.said()) || a.sent.at(-1).type === "end");
+  const b = session([], undefined, quick); await b.s.onMessage(await setup()); b.s.close(); await wait(60);
+  assertEquals(b.sent.length, 0);                                  // a closed session does not talk
+  const c = session([]); await c.s.onMessage(await setup()); await wait(60); assertEquals(c.sent.length, 0);   // the phone on the screen waits
+  await wait(20); a.s.close(); assertEquals(a.sent.at(-1).type, "end"); assert(/cannot hear you/.test(a.said()));
 });

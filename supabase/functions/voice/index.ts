@@ -159,7 +159,7 @@ Deno.serve(async (req) => {
     // Without waitUntil the worker may be retired as soon as the upgrade is answered. The time limit of a worker still ends it
     // (150 s on the free plan); Twilio then connects again and the call goes on from voice_calls.
     const session = new VoiceSession({
-      secret: token, store: voiceStore, chat, tools: TOOLS, toolCtx,
+      silenceMs: 9000, secret: token, store: voiceStore, chat, tools: TOOLS, toolCtx,
       role: async (m) => { const ask = String(m.customParameters?.ask ?? ""); return ask ? await askRole(phone, ask, String(m.callSid)) ?? "nobody" : null; },
       watch: { begin: () => rpc("watch_start", { p_kind: "phone_in", p_with_code: true }), open: (run) => new Watch(sinkFor(phone, run), HOTLINE_AGENTS) },
       confirm: (from, code) => rpc<boolean>("phone_confirm", { p_phone: from, p_code: code }),

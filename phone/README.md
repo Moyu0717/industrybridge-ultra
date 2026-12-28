@@ -31,6 +31,17 @@ stands in for the telephone network, the database and the mail.
 Each one has a switch. Without the Checker no price is sent by phone. Turning the Caller off means "hang up now": it says
 one sentence and ends the call.
 
+## When the call goes another way
+
+"Actually, I am overseas next week. But my colleague specialises in PCB inspection." The Caller does not go back to its
+question about the price. It notes when the expert is away, asks if they would introduce the colleague, and only after a yes
+asks roughly what a first consultation costs. That number is read back and checked like a price, and it reaches the company
+as **an estimate, not an offer**. The colleague's name is not written down and nobody calls them: they have not agreed to
+anything yet.
+
+If nobody says a word, the Caller asks once if somebody is there, and then says goodbye. When no AI model has time during a
+real call, simple rules understand a price, a time, a question or a colleague.
+
 ## What the AI cannot do, because it is code and not a prompt
 
 - It only calls people who gave their number themselves, ticked the box, and proved the number by calling us and typing a

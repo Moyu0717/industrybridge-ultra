@@ -134,10 +134,11 @@ const escape = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&":
 /** What the call brought, in the words the website uses too (offers-room.js shows the same lines). */
 export function resultLines(r: Partial<AskResult>, end: string): string[] {
   const what = end === "no_answer" ? "Nobody picked up." : end === "failed" ? "The call did not go through." : end === "stopped" ? "The call was ended before there was an answer." : ({
-    offer: `Price: RM ${Number(r.price_rm).toLocaleString("en-US")} for the whole project${r.weeks ? `, about ${r.weeks} weeks` : ""}.`, interested: "Interested. No price yet.", declined: `Not interested${r.reason ? `: ${r.reason}` : "."}`,
+    offer: `Price: RM ${Number(r.price_rm).toLocaleString("en-US")} for the whole project${r.weeks ? `, about ${r.weeks} weeks` : ""}.`, interested: "Interested. No price yet.", referral: `Cannot do it, but will introduce a colleague${r.referral?.field ? ` who works on ${r.referral.field}` : ""}.`, declined: `Not interested${r.reason ? `: ${r.reason}` : "."}`,
     call_later: "It was not a good time. You can ask again another day.", wrong_person: "The AI did not reach the right person.", no_calls: "This person does not take calls any more.", nothing: "The call ended without an answer.",
   } as Record<string, string>)[r.outcome ?? "nothing"];
-  return [what, ...(r.available ? [`Time: ${r.available}`] : []), ...(r.questions ?? []).map((q) => `Question for you: ${q}`), ...(r.note ? [r.note] : [])];
+  return [what, ...(r.referral && r.outcome !== "referral" ? [`Will also introduce a colleague${r.referral.field ? ` who works on ${r.referral.field}` : ""}.`] : []),
+    ...(r.estimate_rm ? [`First consultation: about RM ${Number(r.estimate_rm).toLocaleString("en-US")}${r.estimate_per ? ` per ${r.estimate_per}` : ""}. An estimate, not an offer.`] : []), ...(r.available ? [`Time: ${r.available}`] : []), ...(r.questions ?? []).map((q) => `Question for you: ${q}`), ...(r.note ? [r.note] : [])];
 }
 export function resultMail(f: Facts, r: Partial<AskResult>, end: string, site: string) {
   const lines = resultLines(r, end), link = `${site}bidroom.html?ch=${encodeURIComponent(f.code ?? f.challenge_id)}`;

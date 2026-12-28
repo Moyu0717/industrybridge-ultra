@@ -49,7 +49,7 @@ const scenes = [async () => { // the sample, with the free AI used up
   ok(/^RM 38,000 in about 10 weeks \d:\d\d after the photo/.test(end) && /simple rules understood/.test(end) && /saved ones/.test(end), 'a price, the time it took, and what was saved or understood by rules', end);
   ok(await page.locator('.ot-steps .ok').count() === 5 && !page.other.length && !page.errors.length, 'all five steps are done, nobody else was contacted, no page errors', [...page.other, ...page.errors].join());
   if (SHOTS) await page.screenshot({ path: SHOTS + '/take-end.png' });
-  await page.click('.ot-price button'); ok(await page.isVisible('#ot-start') && /Nobody is calling/.test(await text(page, '#ot-phone')), 'another photo starts clean'); await page.close();
+  await page.click('.ot-price .yes'); ok(/You accepted/.test(await text(page, '#ot-end')), 'a person has the last word'); await page.click('.ot-price .main'); ok(await page.isVisible('#ot-start') && /Nobody is calling/.test(await text(page, '#ot-phone')), 'another photo starts clean'); await page.close();
 }, async () => { // a photo of the visitor's own, with a working AI, on a phone
   let callers = 0; const page = await open({ size: [375, 780], experts: [REAL], ai: kind => ({ look: { usable: true, why_not: '', seen: ['A pump', 'Water under it <img src=x onerror=window.bad=1>'], unsure: [], private_things: false }, write: { title: 'A pump leaks', sentences: ['Water stands under the pump.', 'It belongs to Bigfoot.'], questions: ['Since when?'] },
     check: { wrong: [{ n: 2, why: 'not in the photo' }] }, brief: { spoken: 'A pump in a factory leaks, and water stands on the floor under it all day.' }, checker: { said_price: true, agreed: true }, notes: { note: 'They can start soon.' },
@@ -62,6 +62,12 @@ const scenes = [async () => { // the sample, with the free AI used up
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'a phone: nothing is wider than the screen'); if (SHOTS) await page.screenshot({ path: SHOTS + '/take-phone.png' });
   await talk(page, 'Yes, speaking', 'Yes', 'RM 5,000 in two weeks', 'Yes'); const end = await text(page, '#ot-end');
   ok(/^RM 5,000 in about 2 weeks/.test(end) && !/rules|saved/.test(end), 'the AI understood the price, so nothing is said about rules', end); ok(!page.errors.length, 'no page errors', page.errors.join()); await page.close();
+}, async () => { // the expert is away and knows somebody, with no AI left
+  const page = await open(); await page.click('#ot-sample'); await page.waitForSelector('.hs-yes');
+  await talk(page, 'Yes, speaking', 'Yes, go on', "Actually, I'm overseas next week. But my colleague specialises in PCB inspection.", 'Sure', 'About RM 800 for a session', 'Yes, please');
+  const end = await text(page, '#ot-end');
+  ok(/will introduce a colleague who works on PCB inspection/.test(end) && /about RM 800 per session\. An estimate, not an offer/.test(end) && await page.locator('.ot-steps .ok').count() === 5, 'a colleague is introduced, with a rough cost that is no offer', end);
+  await page.click('.ot-price .yes'); ok(/You said yes/.test(await text(page, '#ot-end')), 'the company asks for the introduction itself', await text(page, '#ot-end')); await page.close();
 }, async () => {
   const page = await open({ experts: null }); await page.click('#ot-sample'); await page.waitForSelector('.hs-no');
   ok(/did not answer, so a made-up expert/.test(await text(page, '#ot-experts')), 'the search is down: it says so and goes on'); await page.click('.hs-no'); await page.waitForSelector('.ot-price', { timeout: 30000 });

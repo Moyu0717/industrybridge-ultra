@@ -3,6 +3,7 @@
 export { ASK_AGENTS, AskRole } from "../supabase/functions/_shared/ask_call.ts";
 export { answered, askRole, callNews, hangUp, resultLines, startAsk } from "../supabase/functions/_shared/phone_out.ts";
 export { callToken, HOTLINE_AGENTS, twiml, VOICE, VoiceSession } from "../supabase/functions/_shared/voice.ts";
+export { inFigures, understand } from "../supabase/functions/_shared/understand.js";
 export { Watch } from "../supabase/functions/_shared/watch.ts";
 export { createLlm } from "../supabase/functions/_shared/llm/router.ts";
 export { MemoryStore } from "../supabase/functions/_shared/llm/store.ts";

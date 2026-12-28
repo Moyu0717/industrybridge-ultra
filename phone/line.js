@@ -128,7 +128,8 @@ export function memoryRpc({ facts, floor = 0, onEvents = () => {}, off = new Set
 }
 
 /** What to press next on the screen phone, after the last words of the AI. */
-const NEXT = [[/speaking with|is that you/i, ['Yes, speaking', 'No, wrong number']], [/good time/i, ['Yes, go on', 'I am driving']], [/shall i send|may i send/i, ['Yes, send it', 'No, that is wrong']], [/how long would you need/i, ['Twelve weeks', 'Four months']],
+const NEXT = [[/introducing your colleague/i, ['Yes, I can introduce you', 'I would rather not']], [/first consultation|better number/i, ['About RM 800 for a session', 'I am not sure']], [/pass it on to the company\?|tell the company that it is roughly/i, ['Yes, please', 'No, leave it out']],
+  [/speaking with|is that you/i, ['Yes, speaking', 'No, wrong number']], [/good time/i, ['Yes, go on', 'I am driving']], [/shall i send|may i send/i, ['Yes, send it', 'No, that is wrong']], [/how long would you need/i, ['Twelve weeks', 'Four months']],
   [/from when/i, ['From February, two days a week', 'That is all, goodbye']], [/not interested\?/i, ['Yes, tell them', 'No, wait']], [/goodbye/i, []]];
-const OPEN = ['What data do you have?', 'Which company is it?', 'RM 38,000 in ten weeks', 'RM 48,000 in three months', 'It is not for me'];
+const OPEN = ['What data do you have?', 'I am overseas next week, but my colleague specialises in this', 'Which company is it?', 'RM 38,000 in ten weeks', 'RM 48,000 in three months', 'It is not for me'];
 export const nextWords = said => (NEXT.find(([re]) => re.test(said.slice(-160))) || [0, OPEN])[1];
