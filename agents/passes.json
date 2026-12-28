@@ -1,9 +1,9 @@
 {
   "note": "What an agent from another website may get and do. agents/runtime/visitor-pass.js enforces it. A partner that is not listed gets one line that the visitor confirms, and no searches.",
   "passes": {
-    "https://neohxy.github.io/university-agent/university_agent": {
+    "https://ib-university-demo.github.io/university-agent/university_agent": {
       "fields": {
-        "problem": { "label": "Problem", "maxLength": 80, "numbers": false, "description": "The technical problem in 2 to 8 of the visitor's own words, with the exact fault and the material or kind of product, for example: solder voids on boards, palm oil mill wastewater. Never the company's name, a customer, a product name or a number." },
+        "problem": { "label": "Problem", "maxLength": 80, "numbers": false, "description": "The technical problem in 2 to 8 of the visitor's own words, with the exact fault and the material or kind of product, for example: solder voids on boards, palm oil mill wastewater, swelling chilli sauce bottles. Never the company's name, a customer, a product name or a number." },
         "method": { "label": "Method", "maxLength": 60, "numbers": false, "description": "The equipment or method the visitor named, for example: X-ray. Else a likely one, for example: camera inspection" },
         "near": { "label": "Near", "maxLength": 30, "one_of": [["Johor", "柔佛"], ["Kedah", "吉打"], ["Kelantan", "吉兰丹"], ["Melaka", "Malacca", "马六甲"], ["Negeri Sembilan", "森美兰"], ["Pahang", "彭亨"], ["Penang", "Pulau Pinang", "槟城"], ["Perak", "霹雳"], ["Perlis", "玻璃市"], ["Sabah", "沙巴"], ["Sarawak", "砂拉越"], ["Selangor", "雪兰莪"], ["Terengganu", "登嘉楼"], ["Kuala Lumpur", "吉隆坡"], ["Putrajaya", "布城"], ["Labuan", "纳闽"]], "description": "Malaysian state, if the visitor named one" }
       },

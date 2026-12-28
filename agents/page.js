@@ -84,7 +84,7 @@ const opts = {
       : { peerLabel: info.peerOrigin, title: `Let the agents use ${info.peerOrigin}?`, why: "This is not an IndustryBridge service. The text below is sent to it." },
   // What an agent from another website may get and do. If this file cannot be read, partners get the guest pass.
   passes: await fetch("./passes.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-  answerHosts: [location.host, "neohxy.github.io", "moyu0717.github.io"],
+  answerHosts: [location.host, "neohxy.github.io", "ib-university-demo.github.io", "moyu0717.github.io"],
 };
 const names = new Map(); // agent key -> the name the visitor knows
 const ownKey = isUsableByokSetup(own);
@@ -207,7 +207,7 @@ async function start() {
   app.addEventListener("keydown", (e) => { if (e.target === input && e.key === "Enter" && !e.isComposing) beforeSend(); }, true);
   const guide = mountGuide({ art, send: run, ask: async (messages) => { // the free router, or the visitor's own provider and key
     const r = await fetch(`${ownKey ? own.router.replace(/\/$/, "") : ROUTER}/chat/completions`, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${ownKey ? own.key : SITE_TOKEN}` }, signal: AbortSignal.timeout(9000),
-      body: JSON.stringify({ model: ownKey ? own.model : "ib-agent", messages, temperature: 0.2, max_tokens: 900, stream: false }) });
+      body: JSON.stringify({ model: ownKey ? own.model : "ib-agent", messages, temperature: 0.2, max_tokens: 2500, stream: false }) });
     return r.ok ? (await r.json()).choices?.[0]?.message?.content || "" : "";
   } });
   welcome.querySelector(".ib-guide").addEventListener("click", () => guide.open());

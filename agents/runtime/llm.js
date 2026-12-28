@@ -133,7 +133,7 @@ export class LlmClient {
       }
       // IndustryBridge change: the shared free models have a per-minute limit, so a 503 from the router is worth a
       // short wait and another try (two at most) before the turn fails.
-      let resp;
+      const post = async () => { let resp;
       for (let attempt = 0; ; attempt++) {
         resp = await fetch(`${this.baseUrl}/chat/completions`, {
           method: "POST",
@@ -149,9 +149,21 @@ export class LlmClient {
         this.trace?.update(span, { waitingMs: wait });
         await pause(wait, signal);
       }
+      return resp; };
 
+      let resp = await post();
       const routeKind = resp.headers.get("X-Nsdeploy-LLM-Route") || "";
-      const result = await this._readSse(resp, onContentDelta, span, signal);
+      let result = await this._readSse(resp, onContentDelta, span, signal);
+      // IndustryBridge change: a small free model sometimes thinks and then says nothing at all. The visitor would see
+      // "the answer is on the board" and an empty board. It gets one reminder; a second silence is an error, not an answer.
+      const silent = (r) => !r.content.trim() && !r.toolCalls.length;
+      if (silent(result)) {
+        this.trace?.update(span, { emptyReply: true });
+        body.messages = [...messages, { role: "user", content: "(Your last reply was empty. Go on with the task: call the next tool, or write the answer now.)" }];
+        resp = await post();
+        result = await this._readSse(resp, onContentDelta, span, signal);
+        if (silent(result)) throw new Error("The AI gave an empty answer twice. Please ask again.");
+      }
       const respMock = isMockResponse(this.mock, routeKind, result.model);
       this.trace?.end(span, {
         finishReason: result.finishReason,
