@@ -105,7 +105,7 @@ export function fillPass(pass, args, question) {
     for (const m of text.matchAll(WORD)) {
       const w = m[0].toLowerCase(), keep = mayGo(w);
       if (!keep) { cut = true; end = m.index + m[0].length; continue; }
-      const gap = text.slice(end, m.index).replace(/[^\s,./&()-]/g, "").replace(/\s+/g, " ").slice(0, 3);
+      const gap = text.slice(end, m.index).replace(/[。；;：:、!?！？]\s*/g, ", ").replace(/[^\s,./&()-]/g, "").replace(/\s+/g, " ").slice(0, 3);
       if ((out + gap + m[0]).length > f.maxLength) { cut = true; break; }
       out += (out ? gap || (cut && !/\p{Script=Han}$/u.test(out) ? " " : "") : "") + m[0]; end = m.index + m[0].length;
     }

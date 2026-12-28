@@ -14,6 +14,7 @@ export function whatIsWrong(text) {
   for (const name of ["Companies", "Experts"]) {
     const s = lists.get(name) || [];
     if (s.length < 2) return `${name}: ${s.length} with a score`;
+    if (s.length > 2 && new Set(s).size === 1) return `${name}: every score is ${s[0]}`;
     if (s.some((n) => n > 100)) return `${name}: a score above 100: ${s.join(", ")}`;
     if (s.some((n, i) => i && n > s[i - 1])) return `${name} not in the order of the scores: ${s.join(", ")}`;
   }

@@ -2,669 +2,1037 @@
  "id": "pcb",
  "title": "a factory",
  "question": "We are a Melaka factory and need help detecting defects on our PCB line with cameras. Who could help?",
- "recorded_at": "2026-12-27T07:11:54.148Z",
- "answer": "**Brief**  \nThe Melaka factory needs an automated visual inspection system to detect PCB defects in real time using cameras.  \nThe goal is to replace manual inspection with a reliable, machine‑vision solution that can keep up with production speed and reduce false positives/negatives.\n\n**Companies**  \n1. **Cortex Robotics Sdn Bhd** – 92 – “AOI equipment, embedded machine‑vision systems (2D, 3D, SWIR) and end‑to‑end inspection and test automation.”  \n2. **ABW Technologies Sdn Bhd** – 88 – “Builds automated optical inspection systems, 3D measurement modules and custom vision and automation integrations, including ML‑based inspection models.”  \n3. **Evlos Sdn Bhd** – 85 – “Custom AI inspection machines and no‑code computer‑vision software for automated defect detection in quality control.”  \n\n**Experts**  \n1. **Muhammad Hafidz Fazli Md Fauadi** – 91 – “Industrial Vision Systems and Defect Detection; deep learning approach for automated PCB defect detection.”  \n2. **Norhashimah Mohd Saad** – 80 – “Industrial Vision Systems and Defect Detection; review of vision‑based defect detection using image processing techniques.”  \n3. **Ummi Rabaah Hashim** – 77 – “Industrial Vision Systems and Defect Detection; CNN‑based inspection work.”  \n4. **Raseeda Hamzah** – 74 – “Solder‑joint defect detection papers using YOLOv5.”  \n\nTo ask them, post the problem on IndustryBridge.",
+ "recorded_at": "2026-12-28T15:43:49.934Z",
+ "answer": "**PCB Line Camera Defect Detection**  \nDetecting defects on a PCB line using cameras.\n\n**Companies (from IndustryBridge’s partner network)**  \n\n1. Evlos Sdn Bhd (AI inspection service) – 100 – services: “Custom AI inspection machines and no-code computer-vision software for automated defect detection in quality control”  \n2. Cortex Robotics Sdn Bhd (AOI & embedded vision) – 95 – services: “AOI equipment, embedded machine-vision systems (2D, 3D, SWIR) and end-to-end assembly, inspection and test automation”  \n3. ACA Integration Sdn Bhd (AOI machines + vision integration) – 90 – services: “Makes AOI machines (wirebond, wafer, tray-to-tray, laser mark, post-mold) and does machine-vision integration with SECS/GEM and e‑mapping”\n\n**Experts (from the IndustryBridge shortlist)**  \n\n1. Nor Ashidi Mat Isa (Universiti Sains Malaysia) – 100 – publication: “Printed Circuit Board Defect Detection Methods Based on Image Processing, Machine Learning and Deep Learning: A Survey”  \n2. Muhammad Hafidz Fazli Md Fauadi (Universiti Teknikal Malaysia Melaka) – 95 – publication: “A deep learning approach for automated PCB defect detection: A comprehensive review”  \n3. Raseeda Hamzah (Universiti Teknologi MARA) – 90 – publication: “A chip X-ray image bubble defect detection model combined with Dual-Former attention mechanism”  \n4. Ummi Rabaah Hashim (Universiti Teknikal Malaysia Melaka) – 90 – fields include: “Industrial Vision Systems and Defect Detection”  \n5. Norhashimah Mohd Saad (Universiti Teknikal Malaysia Melaka) – 85 – publication: “A REVIEW OF VISION BASED DEFECT DETECTION USING IMAGE PROCESSING TECHNIQUES FOR BEVERAGE MANUFACTURING INDUSTRY”; also overlaps “Industrial Vision Systems and Defect Detection” in fields\n\n**From the University Agent (demo)**  \nResearchers:  \n- Qin Ling, Universiti Sains Malaysia, Penang – “Printed Circuit Board Defect Detection Methods Based on Image Processing, Machine Learning and Deep Learning: A Survey” (2023).  \n- Feifan Yi, Universiti Sains Malaysia, Penang – “YOLOv8-DEE: a high-precision model for printed circuit board defect detection” (2024).  \n- Sze Kit Ong, Monash University Malaysia, Selangor – “Enhancing Industrial PCB and PCBA Defect Detection: An Efficient and Accurate SEConv-YOLO Approach” (2025).  \n\nFirst test:  \nThis is a suggestion; the researcher decides. On the existing PCB camera line, the factory would keep a date-stamped photo of roughly 50 known-good boards and 50 boards with real, catalogued defects it already has saved (no new or induced faults, no change to the machine, lens, lighting or load). The chosen YOLO-style model would be run on those same photos offline, and one would measure how many true defects it flags and how many it wrongly flags, over a few weeks of routine output.\n\nto ask them, post the problem on IndustryBridge.",
  "events": [
   {
-   "t": 367,
+   "t": 3214,
    "phase": "start",
    "kind": "run",
    "id": "s3",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "status": "running",
-   "wall": 1798355494962,
+   "wall": 1798472570431,
    "input": "We are a Melaka factory and need help detecting defects on our PCB line with cameras. Who could help?"
   },
   {
-   "t": 379,
+   "t": 3222,
    "phase": "start",
    "kind": "agent",
    "id": "s4",
    "parent": "s3",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "agent": "concierge",
    "status": "running",
    "network": "industrybridge",
-   "wall": 1798355494974
+   "wall": 1798472570440
   },
   {
-   "t": 383,
+   "t": 3225,
    "phase": "start",
    "kind": "model_call",
    "id": "s5",
    "parent": "s4",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "status": "running",
-   "wall": 1798355494978
+   "wall": 1798472570443
   },
   {
-   "t": 2018,
+   "t": 6915,
    "phase": "end",
    "kind": "model_call",
    "id": "s5",
    "parent": "s4",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "status": "ok",
-   "durationMs": 1635,
-   "respModel": "openai/gpt-oss-120b",
-   "wall": 1798355496613,
+   "durationMs": 3690,
+   "respModel": "qwen/qwen3.8-27b",
+   "wall": 1798472574132,
    "toolCalls": [
     "scoper"
    ]
   },
   {
-   "t": 2020,
+   "t": 6916,
    "phase": "note",
    "kind": "plan",
    "parent": "s4",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "agent": "concierge",
-   "wall": 1798355496615,
+   "wall": 1798472574134,
    "next": [
     "matchmaker",
+    "university",
     "answer"
    ]
   },
   {
-   "t": 2022,
+   "t": 6917,
    "phase": "start",
    "kind": "tool",
    "id": "s8",
    "parent": "s4",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "status": "running",
    "tool": "scoper",
    "toolKind": "agent",
-   "wall": 1798355496617,
+   "wall": 1798472574135,
    "args": {
-    "problem": "We are a Melaka factory and need help detecting defects on our PCB line with cameras."
+    "problem": "Detecting defects on PCB line using cameras"
    }
   },
   {
-   "t": 2025,
+   "t": 6919,
    "phase": "start",
    "kind": "agent",
    "id": "s9",
    "parent": "s8",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "agent": "scoper",
    "status": "running",
    "network": "industrybridge",
-   "wall": 1798355496620
+   "wall": 1798472574136
   },
   {
-   "t": 2029,
+   "t": 6921,
    "phase": "start",
    "kind": "model_call",
    "id": "s10",
    "parent": "s9",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "status": "running",
-   "wall": 1798355496624
+   "wall": 1798472574138
   },
   {
-   "t": 3684,
+   "t": 12341,
    "phase": "end",
    "kind": "model_call",
    "id": "s10",
    "parent": "s9",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "status": "ok",
-   "durationMs": 1655,
-   "respModel": "openai/gpt-oss-120b",
-   "wall": 1798355498279,
+   "durationMs": 5421,
+   "respModel": "qwen/qwen3.8-27b",
+   "wall": 1798472579559,
    "toolCalls": []
   },
   {
-   "t": 3685,
+   "t": 12342,
    "phase": "end",
    "kind": "agent",
    "id": "s9",
    "parent": "s8",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "agent": "scoper",
    "status": "ok",
-   "durationMs": 1660,
+   "durationMs": 5423,
    "network": "industrybridge",
-   "wall": 1798355498280
+   "wall": 1798472579559
   },
   {
-   "t": 3694,
+   "t": 12346,
    "phase": "end",
    "kind": "tool",
    "id": "s8",
    "parent": "s4",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "status": "ok",
-   "durationMs": 1672,
+   "durationMs": 5429,
    "tool": "scoper",
    "toolKind": "agent",
-   "wall": 1798355498289,
+   "wall": 1798472579564,
    "args": {
-    "problem": "We are a Melaka factory and need help detecting defects on our PCB line with cameras."
+    "problem": "Detecting defects on PCB line using cameras"
    }
   },
   {
-   "t": 3696,
+   "t": 12347,
    "phase": "start",
    "kind": "model_call",
-   "id": "s289",
+   "id": "s233",
    "parent": "s4",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "status": "running",
-   "wall": 1798355498291
+   "wall": 1798472579565
   },
   {
-   "t": 4674,
+   "t": 18471,
    "phase": "end",
    "kind": "model_call",
-   "id": "s289",
+   "id": "s233",
    "parent": "s4",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "status": "ok",
-   "durationMs": 978,
-   "respModel": "openai/gpt-oss-120b",
-   "wall": 1798355499269,
+   "durationMs": 6124,
+   "respModel": "@cf/zai-org/glm-4.7-flash",
+   "wall": 1798472585688,
    "toolCalls": [
-    "matchmaker"
+    "matchmaker",
+    "university"
    ]
   },
   {
-   "t": 4675,
+   "t": 18472,
    "phase": "note",
    "kind": "plan",
    "parent": "s4",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "agent": "concierge",
-   "wall": 1798355499270,
+   "wall": 1798472585690,
    "next": [
+    "scoper",
+    "program_scout",
+    "sponsors",
     "answer"
    ]
   },
   {
-   "t": 4676,
+   "t": 18473,
    "phase": "start",
    "kind": "tool",
-   "id": "s292",
+   "id": "s236",
    "parent": "s4",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "status": "running",
    "tool": "matchmaker",
    "toolKind": "agent",
-   "wall": 1798355499271,
+   "wall": 1798472585691,
    "args": {
-    "brief": "PCB Defect Detection for Melaka Factory: automated visual inspection of printed circuit boards using cameras to identify defects in real time. Keywords: printed circuit board inspection, machine vision, defect detection,",
+    "brief": "PCB Line Camera Defect Detection Problem The company needs to detect defects on a PCB line using cameras. No specific defect types, current inspection methods, or performance metrics were provided.",
     "state": "Melaka"
    }
   },
   {
-   "t": 4678,
+   "t": 18474,
+   "phase": "start",
+   "kind": "tool",
+   "id": "s237",
+   "parent": "s4",
+   "origin": "moyu0717.github.io",
+   "status": "running",
+   "tool": "university",
+   "toolKind": "linked network",
+   "wall": 1798472585691,
+   "args": {
+    "method": "camera",
+    "near": "Melaka",
+    "problem": "PCB line camera defect detection"
+   }
+  },
+  {
+   "t": 18475,
    "phase": "start",
    "kind": "agent",
-   "id": "s293",
-   "parent": "s292",
-   "origin": "127.0.0.1:8099",
+   "id": "s238",
+   "parent": "s236",
+   "origin": "moyu0717.github.io",
    "agent": "matchmaker",
    "status": "running",
    "network": "industrybridge",
-   "wall": 1798355499273
+   "wall": 1798472585693
   },
   {
-   "t": 4681,
+   "t": 18478,
    "phase": "note",
    "kind": "gate",
-   "parent": "s293",
+   "parent": "s238",
    "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
-   "wall": 1798355499276,
+   "wall": 1798472585695,
    "target": "mcp",
    "state": "asked"
   },
   {
-   "t": 4961,
+   "t": 18726,
    "phase": "note",
    "kind": "gate",
-   "parent": "s293",
+   "parent": "s238",
    "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
-   "wall": 1798355499556,
+   "wall": 1798472585944,
    "target": "mcp",
    "state": "decided",
    "decision": "always",
    "why": ""
   },
   {
-   "t": 5301,
-   "phase": "start",
-   "kind": "model_call",
-   "id": "s302",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
-   "status": "running",
-   "wall": 1798355499896
-  },
-  {
-   "t": 6302,
-   "phase": "end",
-   "kind": "model_call",
-   "id": "s302",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
-   "status": "ok",
-   "durationMs": 1002,
-   "respModel": "openai/gpt-oss-120b",
-   "wall": 1798355500898,
-   "toolCalls": [
-    "mcp_search_experts"
-   ]
-  },
-  {
-   "t": 6304,
+   "t": 18728,
    "phase": "note",
-   "kind": "plan",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
-   "agent": "matchmaker",
-   "wall": 1798355500899,
-   "next": [
-    "mcp_search_partners",
-    "answer"
-   ]
+   "kind": "gate",
+   "parent": "s237",
+   "peerOrigin": "ib-university-demo.github.io",
+   "wall": 1798472585945,
+   "target": "network",
+   "state": "asked",
+   "peerUrl": "https://ib-university-demo.github.io/university-agent/university_agent"
   },
   {
-   "t": 6304,
-   "phase": "start",
-   "kind": "tool",
-   "id": "s305",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
-   "status": "running",
-   "tool": "mcp_search_experts",
-   "toolKind": "MCP",
-   "wall": 1798355500899,
-   "args": {
-    "confidential": "true",
-    "limit": "10",
-    "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
-   }
-  },
-  {
-   "t": 6306,
-   "phase": "start",
-   "kind": "mcp_call",
-   "id": "s306",
-   "parent": "s305",
-   "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
-   "method": "tools/call",
-   "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-match",
-   "status": "running",
-   "wall": 1798355500901,
-   "args": {
-    "name": "search_experts",
-    "arguments": {
-     "confidential": true,
-     "limit": 10,
-     "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
-    }
-   }
-  },
-  {
-   "t": 9223,
-   "phase": "end",
-   "kind": "mcp_call",
-   "id": "s306",
-   "parent": "s305",
-   "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
-   "method": "tools/call",
-   "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-match",
-   "status": "ok",
-   "durationMs": 2917,
-   "wall": 1798355503818,
-   "args": {
-    "name": "search_experts",
-    "arguments": {
-     "confidential": true,
-     "limit": 10,
-     "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
-    }
-   }
-  },
-  {
-   "t": 9227,
-   "phase": "end",
-   "kind": "tool",
-   "id": "s305",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
-   "status": "ok",
-   "durationMs": 2922,
-   "tool": "mcp_search_experts",
-   "toolKind": "MCP",
-   "wall": 1798355503822,
-   "args": {
-    "confidential": "true",
-    "limit": "10",
-    "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
-   }
-  },
-  {
-   "t": 9228,
+   "t": 19383,
    "phase": "start",
    "kind": "model_call",
-   "id": "s310",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
+   "id": "s249",
+   "parent": "s238",
+   "origin": "moyu0717.github.io",
    "status": "running",
-   "wall": 1798355503823
+   "wall": 1798472586600
   },
   {
-   "t": 10915,
-   "phase": "end",
-   "kind": "model_call",
-   "id": "s310",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
-   "status": "ok",
-   "durationMs": 1687,
-   "respModel": "openai/gpt-oss-120b",
-   "wall": 1798355505510,
-   "toolCalls": [
-    "mcp_search_partners"
-   ]
-  },
-  {
-   "t": 10917,
+   "t": 20750,
    "phase": "note",
-   "kind": "plan",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
-   "agent": "matchmaker",
-   "wall": 1798355505512,
-   "next": [
-    "answer"
-   ]
+   "kind": "gate",
+   "parent": "s237",
+   "peerOrigin": "ib-university-demo.github.io",
+   "wall": 1798472587968,
+   "target": "network",
+   "state": "checked",
+   "verdict": "green",
+   "files": true,
+   "firstVisit": false,
+   "reason": "Same files as when first seen (2026-12-28).",
+   "peerUrl": "https://ib-university-demo.github.io/university-agent/university_agent"
   },
   {
-   "t": 10918,
-   "phase": "start",
-   "kind": "tool",
-   "id": "s313",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
-   "status": "running",
-   "tool": "mcp_search_partners",
-   "toolKind": "MCP",
-   "wall": 1798355505513,
-   "args": {
-    "limit": "10",
-    "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification",
-    "state": "Melaka"
-   }
-  },
-  {
-   "t": 10920,
-   "phase": "start",
-   "kind": "mcp_call",
-   "id": "s314",
-   "parent": "s313",
-   "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
-   "method": "tools/call",
-   "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-match",
-   "status": "running",
-   "wall": 1798355505515,
-   "args": {
-    "name": "search_partners",
-    "arguments": {
-     "limit": 10,
-     "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification",
-     "state": "Melaka"
-    }
-   }
-  },
-  {
-   "t": 11291,
-   "phase": "end",
-   "kind": "mcp_call",
-   "id": "s314",
-   "parent": "s313",
-   "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
-   "method": "tools/call",
-   "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-match",
-   "status": "ok",
-   "durationMs": 371,
-   "wall": 1798355505886,
-   "args": {
-    "name": "search_partners",
-    "arguments": {
-     "limit": 10,
-     "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification",
-     "state": "Melaka"
-    }
-   }
-  },
-  {
-   "t": 11293,
-   "phase": "end",
-   "kind": "tool",
-   "id": "s313",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
-   "status": "ok",
-   "durationMs": 375,
-   "tool": "mcp_search_partners",
-   "toolKind": "MCP",
-   "wall": 1798355505888,
-   "args": {
-    "limit": "10",
-    "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification",
-    "state": "Melaka"
-   }
-  },
-  {
-   "t": 11295,
-   "phase": "start",
-   "kind": "model_call",
-   "id": "s318",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
-   "status": "running",
-   "wall": 1798355505890
-  },
-  {
-   "t": 12707,
-   "phase": "end",
-   "kind": "model_call",
-   "id": "s318",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
-   "status": "ok",
-   "durationMs": 1412,
-   "respModel": "openai/gpt-oss-20b",
-   "wall": 1798355507302,
-   "toolCalls": [
-    "mcp_search_partners"
-   ]
-  },
-  {
-   "t": 12708,
+   "t": 20824,
    "phase": "note",
-   "kind": "plan",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
-   "agent": "matchmaker",
-   "wall": 1798355507303,
-   "next": [
-    "answer"
-   ]
+   "kind": "gate",
+   "parent": "s237",
+   "peerOrigin": "ib-university-demo.github.io",
+   "wall": 1798472588042,
+   "target": "network",
+   "state": "decided",
+   "decision": "allow",
+   "why": "",
+   "peerUrl": "https://ib-university-demo.github.io/university-agent/university_agent"
   },
   {
-   "t": 12709,
+   "t": 20826,
    "phase": "start",
-   "kind": "tool",
-   "id": "s321",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
+   "kind": "remote_fetch",
+   "id": "s252",
+   "parent": "s237",
+   "origin": "moyu0717.github.io",
+   "peerOrigin": "ib-university-demo.github.io",
+   "url": "https://ib-university-demo.github.io/university-agent/university_agent",
    "status": "running",
-   "tool": "mcp_search_partners",
-   "toolKind": "MCP",
-   "wall": 1798355507304,
-   "args": {
-    "limit": "10",
-    "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
+   "wall": 1798472588043
+  },
+  {
+   "t": 21110,
+   "phase": "end",
+   "kind": "remote_fetch",
+   "id": "s252",
+   "parent": "s237",
+   "origin": "moyu0717.github.io",
+   "peerOrigin": "ib-university-demo.github.io",
+   "url": "https://ib-university-demo.github.io/university-agent/university_agent",
+   "status": "ok",
+   "durationMs": 284,
+   "brand": "University Agent (demo)",
+   "network": "university_agent",
+   "wall": 1798472588328,
+   "files": {
+    "manifest": "sha256-uInoE6RZn3LXsCPPcKIpnITolsefUNdw8XVfVHq+5qs=",
+    "network": "sha256-l1SRgsqraXl7FIUP/ltzZvn4O2KU/6mVbF3XvVdf+Do="
    }
   },
   {
-   "t": 12710,
+   "t": 21112,
    "phase": "start",
-   "kind": "mcp_call",
-   "id": "s322",
-   "parent": "s321",
-   "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
-   "method": "tools/call",
-   "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-match",
+   "kind": "remote_call",
+   "id": "s254",
+   "parent": "s237",
+   "origin": "moyu0717.github.io",
+   "peerOrigin": "ib-university-demo.github.io",
+   "method": "fetch-and-run-locally",
+   "url": "https://ib-university-demo.github.io/university-agent/university_agent",
    "status": "running",
-   "wall": 1798355507305,
-   "args": {
-    "name": "search_partners",
-    "arguments": {
-     "limit": 10,
-     "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
+   "brand": "University Agent (demo)",
+   "network": "university_agent",
+   "wall": 1798472588330,
+   "requestPayload": {
+    "user_message": {
+     "text": "Problem: PCB line camera defect detection\nMethod: camera\nNear: Melaka"
     }
    }
   },
   {
-   "t": 12887,
-   "phase": "end",
-   "kind": "mcp_call",
-   "id": "s322",
-   "parent": "s321",
-   "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
-   "method": "tools/call",
-   "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-match",
-   "status": "ok",
-   "durationMs": 177,
-   "wall": 1798355507482,
-   "args": {
-    "name": "search_partners",
-    "arguments": {
-     "limit": 10,
-     "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
-    }
-   }
+   "t": 21113,
+   "phase": "start",
+   "kind": "agent",
+   "id": "s255",
+   "parent": "s254",
+   "origin": "ib-university-demo.github.io",
+   "agent": "research_liaison",
+   "status": "running",
+   "network": "university_agent",
+   "wall": 1798472588330
   },
   {
-   "t": 12889,
-   "phase": "end",
-   "kind": "tool",
-   "id": "s321",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
-   "status": "ok",
-   "durationMs": 180,
-   "tool": "mcp_search_partners",
-   "toolKind": "MCP",
-   "wall": 1798355507484,
-   "args": {
-    "limit": "10",
-    "query": "printed circuit board inspection machine vision defect detection image processing automated optical inspection camera calibration real-time classification"
-   }
-  },
-  {
-   "t": 12891,
+   "t": 21613,
    "phase": "start",
    "kind": "model_call",
-   "id": "s326",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
+   "id": "s262",
+   "parent": "s255",
+   "origin": "ib-university-demo.github.io",
    "status": "running",
-   "wall": 1798355507486
+   "wall": 1798472588830
   },
   {
-   "t": 16069,
+   "t": 22286,
    "phase": "end",
    "kind": "model_call",
-   "id": "s326",
-   "parent": "s293",
-   "origin": "127.0.0.1:8099",
+   "id": "s249",
+   "parent": "s238",
+   "origin": "moyu0717.github.io",
    "status": "ok",
-   "durationMs": 3177,
+   "durationMs": 2903,
    "respModel": "qwen/qwen3.8-27b",
-   "wall": 1798355510664,
+   "wall": 1798472589504,
+   "toolCalls": [
+    "mcp_search_experts",
+    "mcp_search_partners"
+   ]
+  },
+  {
+   "t": 22287,
+   "phase": "note",
+   "kind": "plan",
+   "parent": "s238",
+   "origin": "moyu0717.github.io",
+   "agent": "matchmaker",
+   "wall": 1798472589504,
+   "next": [
+    "answer"
+   ]
+  },
+  {
+   "t": 22287,
+   "phase": "start",
+   "kind": "tool",
+   "id": "s265",
+   "parent": "s238",
+   "origin": "moyu0717.github.io",
+   "status": "running",
+   "tool": "mcp_search_experts",
+   "toolKind": "MCP",
+   "wall": 1798472589505,
+   "args": {
+    "confidential": "true",
+    "limit": "10",
+    "query": "PCB inspection camera machine vision defect detection"
+   }
+  },
+  {
+   "t": 22287,
+   "phase": "start",
+   "kind": "tool",
+   "id": "s266",
+   "parent": "s238",
+   "origin": "moyu0717.github.io",
+   "status": "running",
+   "tool": "mcp_search_partners",
+   "toolKind": "MCP",
+   "wall": 1798472589505,
+   "args": {
+    "limit": "10",
+    "query": "machine vision defect detection",
+    "state": "Melaka"
+   }
+  },
+  {
+   "t": 22289,
+   "phase": "start",
+   "kind": "mcp_call",
+   "id": "s267",
+   "parent": "s265",
+   "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
+   "method": "tools/call",
+   "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-match",
+   "status": "running",
+   "wall": 1798472589506,
+   "args": {
+    "name": "search_experts",
+    "arguments": {
+     "confidential": true,
+     "limit": 10,
+     "query": "PCB inspection camera machine vision defect detection"
+    }
+   }
+  },
+  {
+   "t": 22289,
+   "phase": "start",
+   "kind": "mcp_call",
+   "id": "s268",
+   "parent": "s266",
+   "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
+   "method": "tools/call",
+   "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-match",
+   "status": "running",
+   "wall": 1798472589507,
+   "args": {
+    "name": "search_partners",
+    "arguments": {
+     "limit": 10,
+     "query": "machine vision defect detection",
+     "state": "Melaka"
+    }
+   }
+  },
+  {
+   "t": 23437,
+   "phase": "end",
+   "kind": "mcp_call",
+   "id": "s268",
+   "parent": "s266",
+   "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
+   "method": "tools/call",
+   "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-match",
+   "status": "ok",
+   "durationMs": 1148,
+   "wall": 1798472590655,
+   "args": {
+    "name": "search_partners",
+    "arguments": {
+     "limit": 10,
+     "query": "machine vision defect detection",
+     "state": "Melaka"
+    }
+   }
+  },
+  {
+   "t": 23439,
+   "phase": "end",
+   "kind": "tool",
+   "id": "s266",
+   "parent": "s238",
+   "origin": "moyu0717.github.io",
+   "status": "ok",
+   "durationMs": 1152,
+   "tool": "mcp_search_partners",
+   "toolKind": "MCP",
+   "wall": 1798472590656,
+   "args": {
+    "limit": "10",
+    "query": "machine vision defect detection",
+    "state": "Melaka"
+   }
+  },
+  {
+   "t": 24644,
+   "phase": "end",
+   "kind": "model_call",
+   "id": "s262",
+   "parent": "s255",
+   "origin": "ib-university-demo.github.io",
+   "status": "ok",
+   "durationMs": 3032,
+   "respModel": "qwen/qwen3.8-27b",
+   "wall": 1798472591862,
+   "toolCalls": [
+    "mcp_find_researchers"
+   ]
+  },
+  {
+   "t": 24645,
+   "phase": "note",
+   "kind": "plan",
+   "parent": "s255",
+   "origin": "ib-university-demo.github.io",
+   "agent": "research_liaison",
+   "wall": 1798472591863,
+   "next": [
+    "answer"
+   ]
+  },
+  {
+   "t": 24646,
+   "phase": "start",
+   "kind": "tool",
+   "id": "s273",
+   "parent": "s255",
+   "origin": "ib-university-demo.github.io",
+   "status": "running",
+   "tool": "mcp_find_researchers",
+   "toolKind": "MCP",
+   "wall": 1798472591864,
+   "args": {
+    "limit": "5",
+    "query": "PCB camera defect detection",
+    "state": "Melaka"
+   }
+  },
+  {
+   "t": 24647,
+   "phase": "start",
+   "kind": "mcp_call",
+   "id": "s274",
+   "parent": "s273",
+   "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
+   "method": "tools/call",
+   "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-research",
+   "status": "running",
+   "wall": 1798472591865,
+   "args": {
+    "name": "find_researchers",
+    "arguments": {
+     "limit": 5,
+     "query": "PCB camera defect detection",
+     "state": "Melaka"
+    }
+   }
+  },
+  {
+   "t": 27888,
+   "phase": "end",
+   "kind": "mcp_call",
+   "id": "s267",
+   "parent": "s265",
+   "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
+   "method": "tools/call",
+   "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-match",
+   "status": "ok",
+   "durationMs": 5600,
+   "wall": 1798472595106,
+   "args": {
+    "name": "search_experts",
+    "arguments": {
+     "confidential": true,
+     "limit": 10,
+     "query": "PCB inspection camera machine vision defect detection"
+    }
+   }
+  },
+  {
+   "t": 27891,
+   "phase": "end",
+   "kind": "tool",
+   "id": "s265",
+   "parent": "s238",
+   "origin": "moyu0717.github.io",
+   "status": "ok",
+   "durationMs": 5604,
+   "tool": "mcp_search_experts",
+   "toolKind": "MCP",
+   "wall": 1798472595108,
+   "args": {
+    "confidential": "true",
+    "limit": "10",
+    "query": "PCB inspection camera machine vision defect detection"
+   }
+  },
+  {
+   "t": 27893,
+   "phase": "start",
+   "kind": "model_call",
+   "id": "s279",
+   "parent": "s238",
+   "origin": "moyu0717.github.io",
+   "status": "running",
+   "wall": 1798472595110
+  },
+  {
+   "t": 29876,
+   "phase": "end",
+   "kind": "mcp_call",
+   "id": "s274",
+   "parent": "s273",
+   "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
+   "method": "tools/call",
+   "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-research",
+   "status": "ok",
+   "durationMs": 5229,
+   "wall": 1798472597093,
+   "args": {
+    "name": "find_researchers",
+    "arguments": {
+     "limit": 5,
+     "query": "PCB camera defect detection",
+     "state": "Melaka"
+    }
+   }
+  },
+  {
+   "t": 29877,
+   "phase": "note",
+   "kind": "found",
+   "parent": "s273",
+   "origin": "ib-university-demo.github.io",
+   "tool": "find_researchers",
+   "wall": 1798472597095,
+   "items": [
+    {
+     "name": "Qin Ling",
+     "university": "Universiti Sains Malaysia",
+     "state": "Penang",
+     "count": 2,
+     "source": "Crossref",
+     "papers": [
+      {
+       "title": "Precise Detection for Dense PCB Components Based on Modified YOLOv8",
+       "year": 2023,
+       "venue": "IEEE Access",
+       "role": "first author",
+       "doi": "https://doi.org/10.1109/access.2023.3325885"
+      },
+      {
+       "title": "Printed Circuit Board Defect Detection Methods Based on Image Processing, Machine Learning and Deep Learning: A Survey",
+       "year": 2023,
+       "venue": "IEEE Access",
+       "role": "first author",
+       "doi": "https://doi.org/10.1109/access.2023.3245093"
+      }
+     ]
+    },
+    {
+     "name": "Murniwati Anwar",
+     "university": "University Kuala Lumpur Malaysia France Institute",
+     "state": "",
+     "count": 1,
+     "source": "Crossref",
+     "papers": [
+      {
+       "title": "Defect Detection of GFRP Composites through Long Pulse Thermography Using an Uncooled Microbolometer Infrared Camera",
+       "year": 2024,
+       "venue": "Sensors",
+       "role": "first author",
+       "doi": "https://doi.org/10.3390/s24165225"
+      }
+     ]
+    },
+    {
+     "name": "Feifan Yi",
+     "university": "Universiti Sains Malaysia",
+     "state": "Penang",
+     "count": 1,
+     "source": "Crossref",
+     "papers": [
+      {
+       "title": "YOLOv8-DEE: a high-precision model for printed circuit board defect detection",
+       "year": 2024,
+       "venue": "PeerJ Computer Science",
+       "role": "first author",
+       "doi": "https://doi.org/10.7717/peerj-cs.2548"
+      }
+     ]
+    },
+    {
+     "name": "Sze Kit Ong",
+     "university": "Monash University Malaysia",
+     "state": "Selangor",
+     "count": 1,
+     "source": "Crossref",
+     "papers": [
+      {
+       "title": "Enhancing Industrial PCB and PCBA Defect Detection: An Efficient and Accurate SEConv-YOLO Approach",
+       "year": 2025,
+       "venue": "IEEE Access",
+       "role": "first author",
+       "doi": "https://doi.org/10.1109/access.2025.3601151"
+      }
+     ]
+    },
+    {
+     "name": "Zhenxia Wang",
+     "university": "SEGi University",
+     "state": "Selangor",
+     "count": 1,
+     "source": "Crossref",
+     "papers": [
+      {
+       "title": "Label-Efficient PCB Defect Detection with an ECA–DCN-Lite–BiFPN–CARAFE-Enhanced YOLOv5 and Single-Stage Semi-Supervision",
+       "year": 2025,
+       "venue": "Sensors",
+       "role": "first author",
+       "doi": "https://doi.org/10.3390/s25237283"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": 29878,
+   "phase": "end",
+   "kind": "tool",
+   "id": "s273",
+   "parent": "s255",
+   "origin": "ib-university-demo.github.io",
+   "status": "ok",
+   "durationMs": 5232,
+   "tool": "mcp_find_researchers",
+   "toolKind": "MCP",
+   "wall": 1798472597096,
+   "args": {
+    "limit": "5",
+    "query": "PCB camera defect detection",
+    "state": "Melaka"
+   }
+  },
+  {
+   "t": 29879,
+   "phase": "start",
+   "kind": "model_call",
+   "id": "s284",
+   "parent": "s255",
+   "origin": "ib-university-demo.github.io",
+   "status": "running",
+   "wall": 1798472597097
+  },
+  {
+   "t": 34499,
+   "phase": "end",
+   "kind": "model_call",
+   "id": "s279",
+   "parent": "s238",
+   "origin": "moyu0717.github.io",
+   "status": "ok",
+   "durationMs": 6607,
+   "respModel": "@cf/zai-org/glm-4.7-flash",
+   "wall": 1798472601717,
+   "toolCalls": [
+    "mcp_search_partners"
+   ]
+  },
+  {
+   "t": 34500,
+   "phase": "note",
+   "kind": "plan",
+   "parent": "s238",
+   "origin": "moyu0717.github.io",
+   "agent": "matchmaker",
+   "wall": 1798472601718,
+   "next": [
+    "answer"
+   ]
+  },
+  {
+   "t": 34501,
+   "phase": "start",
+   "kind": "tool",
+   "id": "s537",
+   "parent": "s238",
+   "origin": "moyu0717.github.io",
+   "status": "running",
+   "tool": "mcp_search_partners",
+   "toolKind": "MCP",
+   "wall": 1798472601718,
+   "args": {
+    "limit": "10",
+    "query": "machine vision defect detection AI inspection"
+   }
+  },
+  {
+   "t": 34502,
+   "phase": "start",
+   "kind": "mcp_call",
+   "id": "s538",
+   "parent": "s537",
+   "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
+   "method": "tools/call",
+   "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-match",
+   "status": "running",
+   "wall": 1798472601719,
+   "args": {
+    "name": "search_partners",
+    "arguments": {
+     "limit": 10,
+     "query": "machine vision defect detection AI inspection"
+    }
+   }
+  },
+  {
+   "t": 35094,
+   "phase": "end",
+   "kind": "model_call",
+   "id": "s284",
+   "parent": "s255",
+   "origin": "ib-university-demo.github.io",
+   "status": "ok",
+   "durationMs": 5215,
+   "respModel": "qwen/qwen3.8-27b",
+   "wall": 1798472602312,
    "toolCalls": []
   },
   {
-   "t": 16069,
+   "t": 35095,
    "phase": "end",
    "kind": "agent",
-   "id": "s293",
-   "parent": "s292",
-   "origin": "127.0.0.1:8099",
-   "agent": "matchmaker",
+   "id": "s255",
+   "parent": "s254",
+   "origin": "ib-university-demo.github.io",
+   "agent": "research_liaison",
    "status": "ok",
-   "durationMs": 11392,
-   "network": "industrybridge",
-   "wall": 1798355510665
+   "durationMs": 13982,
+   "network": "university_agent",
+   "wall": 1798472602312
   },
   {
-   "t": 16075,
+   "t": 35097,
+   "phase": "end",
+   "kind": "remote_call",
+   "id": "s254",
+   "parent": "s237",
+   "origin": "moyu0717.github.io",
+   "peerOrigin": "ib-university-demo.github.io",
+   "method": "fetch-and-run-locally",
+   "url": "https://ib-university-demo.github.io/university-agent/university_agent",
+   "status": "ok",
+   "durationMs": 13985,
+   "brand": "University Agent (demo)",
+   "network": "university_agent",
+   "wall": 1798472602314
+  },
+  {
+   "t": 35099,
    "phase": "end",
    "kind": "tool",
-   "id": "s292",
+   "id": "s237",
    "parent": "s4",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "status": "ok",
-   "durationMs": 11399,
+   "durationMs": 16626,
+   "tool": "university",
+   "toolKind": "linked network",
+   "wall": 1798472602317,
+   "args": {
+    "method": "camera",
+    "near": "Melaka",
+    "problem": "PCB line camera defect detection"
+   }
+  },
+  {
+   "t": 35725,
+   "phase": "end",
+   "kind": "mcp_call",
+   "id": "s538",
+   "parent": "s537",
+   "peerOrigin": "oedcwgsglchkxabybxqu.supabase.co",
+   "method": "tools/call",
+   "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-match",
+   "status": "ok",
+   "durationMs": 1223,
+   "wall": 1798472602942,
+   "args": {
+    "name": "search_partners",
+    "arguments": {
+     "limit": 10,
+     "query": "machine vision defect detection AI inspection"
+    }
+   }
+  },
+  {
+   "t": 35727,
+   "phase": "end",
+   "kind": "tool",
+   "id": "s537",
+   "parent": "s238",
+   "origin": "moyu0717.github.io",
+   "status": "ok",
+   "durationMs": 1226,
+   "tool": "mcp_search_partners",
+   "toolKind": "MCP",
+   "wall": 1798472602944,
+   "args": {
+    "limit": "10",
+    "query": "machine vision defect detection AI inspection"
+   }
+  },
+  {
+   "t": 35728,
+   "phase": "start",
+   "kind": "model_call",
+   "id": "s622",
+   "parent": "s238",
+   "origin": "moyu0717.github.io",
+   "status": "running",
+   "wall": 1798472602946
+  },
+  {
+   "t": 52979,
+   "phase": "end",
+   "kind": "model_call",
+   "id": "s622",
+   "parent": "s238",
+   "origin": "moyu0717.github.io",
+   "status": "ok",
+   "durationMs": 17251,
+   "respModel": "@cf/zai-org/glm-4.7-flash",
+   "wall": 1798472620197,
+   "toolCalls": []
+  },
+  {
+   "t": 52980,
+   "phase": "end",
+   "kind": "agent",
+   "id": "s238",
+   "parent": "s236",
+   "origin": "moyu0717.github.io",
+   "agent": "matchmaker",
+   "status": "ok",
+   "durationMs": 34505,
+   "network": "industrybridge",
+   "wall": 1798472620197
+  },
+  {
+   "t": 52983,
+   "phase": "end",
+   "kind": "tool",
+   "id": "s236",
+   "parent": "s4",
+   "origin": "moyu0717.github.io",
+   "status": "ok",
+   "durationMs": 34510,
    "tool": "matchmaker",
    "toolKind": "agent",
-   "wall": 1798355510670,
+   "wall": 1798472620201,
    "args": {
-    "brief": "PCB Defect Detection for Melaka Factory: automated visual inspection of printed circuit boards using cameras to identify defects in real time. Keywords: printed circuit board inspection, machine vision, defect detection,",
+    "brief": "PCB Line Camera Defect Detection Problem The company needs to detect defects on a PCB line using cameras. No specific defect types, current inspection methods, or performance metrics were provided.",
     "state": "Melaka"
    }
   },
   {
-   "t": 16076,
+   "t": 52984,
    "phase": "start",
    "kind": "model_call",
-   "id": "s1046",
+   "id": "s1052",
    "parent": "s4",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "status": "running",
-   "wall": 1798355510672
+   "wall": 1798472620202
   },
   {
-   "t": 19521,
+   "t": 62616,
    "phase": "end",
    "kind": "model_call",
-   "id": "s1046",
+   "id": "s1052",
    "parent": "s4",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "status": "ok",
-   "durationMs": 3445,
-   "respModel": "openai/gpt-oss-20b",
-   "wall": 1798355514116,
+   "durationMs": 9632,
+   "respModel": "@cf/zai-org/glm-4.7-flash",
+   "wall": 1798472629834,
    "toolCalls": []
   },
   {
-   "t": 19522,
+   "t": 62617,
    "phase": "end",
    "kind": "agent",
    "id": "s4",
    "parent": "s3",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "agent": "concierge",
    "status": "ok",
-   "durationMs": 19142,
+   "durationMs": 59395,
    "network": "industrybridge",
-   "wall": 1798355514117
+   "wall": 1798472629835
   },
   {
-   "t": 19526,
+   "t": 62623,
    "phase": "end",
    "kind": "run",
    "id": "s3",
-   "origin": "127.0.0.1:8099",
+   "origin": "moyu0717.github.io",
    "status": "ok",
-   "durationMs": 19159,
-   "wall": 1798355514121,
+   "durationMs": 59409,
+   "wall": 1798472629841,
    "input": "We are a Melaka factory and need help detecting defects on our PCB line with cameras. Who could help?"
   }
  ]
