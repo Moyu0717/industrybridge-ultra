@@ -2,10 +2,10 @@
 // Seen on the live site: a small model wrote "Abduye Mohammadi Nafchi" for Abdorreza Mohammadi Nafchi, and "Chen Chung
 // (legend)" for nobody. A wrong name is worse than a short list. So code compares every name that leads a line under
 // Companies, Experts or the University Agent with the names of the searches: a slip gets the right spelling, and a line
-// with a name that no search returned goes.
+// with a name that no search returned goes. The lines of the University Agent also need a paper that the search returned:
+// under load a model wrote three papers that do not exist.
 import { namesIn } from "./left-out.js";
 
-const SEARCHES = /(?:^|_)(?:search_experts|search_partners|find_researchers)$/;
 const PEOPLE = /compan|partner|expert|researcher|university agent|公司|伙伴|专家|專家|研究人员|研究者|大学|syarikat|rakan|pakar|penyelidik|universiti/i;
 const OTHER = /first test|still open|next step|测试|試驗|试验|ujian|langkah/i;
 const plain = (s) => String(s ?? "").normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[‐‑–—-]/g, " ").replace(/[^\p{L}\p{N}. ]/gu, "").replace(/\s+/g, " ").trim();
@@ -13,13 +13,12 @@ const base = (s) => String(s ?? "").replace(/\s*\([^)]*\)/g, "").replace(/^(?:(?
 const tokens = (s) => plain(base(s)).split(" ").filter((w) => w && !/^(?:sdn|bhd|berhad|plt|ltd|bin|binti)\.?$/.test(w));
 
 /** Keeps the names of a search result (JSON text). */
-export function collectNames(names, tool, resultText) {
-  if (!SEARCHES.test(tool)) return names;
+export function collectNames(names, resultText) {
   let data; try { data = JSON.parse(resultText); } catch { return names; }
   const walk = (v, depth) => {
     if (depth > 6 || names.size > 300 || !v || typeof v !== "object") return;
     if (Array.isArray(v)) return v.forEach((x) => walk(x, depth + 1));
-    for (const [k, x] of Object.entries(v)) if (/^(?:name|company)$/.test(k) && typeof x === "string") names.add(base(x)); else walk(x, depth + 1);
+    for (const [k, x] of Object.entries(v)) if (/^(?:name|company|org|organiser|organizer|host_org|sponsor)$/.test(k) && typeof x === "string") names.add(base(x)); else walk(x, depth + 1);
   };
   walk(data, 0);
   return names;
@@ -44,16 +43,48 @@ export function trueName(name, names) {
   const [first, second] = [...names].map((n) => [likeness(name, n), n]).sort((a, b) => b[0] - a[0]);
   return first && first[0] >= 0.68 && (!second || first[0] - second[0] > 0.08) ? first[1] : "";
 }
-export function trueNames(text, names) {
-  if (!names?.size) return text;
-  const out = [], slips = new Map(); let inside = false, gone = 0, dropping = false;
-  for (const line of String(text ?? "").split("\n")) {
-    const lead = namesIn(line)[0];
+const OWN = /university agent|大学代理|大学智能体|大学\s*agent|ejen universiti/i;
+const WORDS = {
+  en: { none: "No researcher was found in the public records for this problem.", near: "The closest papers in the public records. Open them to see whether they fit:", paper: "Paper" },
+  ms: { none: "Tiada penyelidik ditemui dalam rekod awam untuk masalah ini.", near: "Kertas kerja yang paling hampir dalam rekod awam. Buka untuk melihat sama ada sesuai:", paper: "Kertas kerja" },
+  zh: { none: "公开记录里没有找到研究这个问题的人。", near: "公开记录里最接近的论文，合不合适请打开看：", paper: "论文" },
+};
+const letters = (s) => plain(s).replace(/[^\p{L}\p{N}]/gu, "");
+const isHead = (line) => /^\s*(?:#{1,6}\s|\*\*[^*]+\*\*:?\s*$)/.test(line);
+/** The name that leads a line without a number or a dash: "Li, Somebody; University of X; A paper". */
+function bareName(line) {
+  const m = /^\s*(?:\*\*)?(\p{Lu}[^;|–—：]{2,60}?)(?:\*\*)?\s*(?:[;|–—]|\s-\s)/u.exec(line), name = m?.[1].replace(/\*/g, "").trim();
+  return name && !PEOPLE.test(name) && !OTHER.test(name) && name.split(/\s+/).filter((w) => /^\p{Lu}/u.test(w)).length > 1 ? name : "";
+}
+/** The lines under "From the University Agent": the model's own line when its name and its paper are both real, else ours. */
+function researchers(lines, items, lang) {
+  const w = WORDS[lang] || WORDS.en, real = [], names = new Set(items.map((r) => r.name)), rows = lines.some((l) => /^\s*\|/.test(l));
+  for (const line of lines) {
+    const lead = namesIn(line)[0] || bareName(line), name = lead && trueName(lead, names), r = name && items.find((x) => base(x.name) === base(name) || trueName(lead, new Set([x.name])));
+    if (r && !real.some((x) => x.r === r)) real.push({ r, line: !rows && r.papers.some((p) => letters(line).includes(letters(p.title).slice(0, 60))) ? line.replace(lead, name) : "" });
+  }
+  if (!items.length) return [w.none];
+  const pick = real.length ? real : items.slice(0, 3).map((r) => ({ r }));
+  return [...(real.length ? [] : [w.near, ""]), ...pick.map(({ r, line }) => line || `- **${r.name}**, ${[r.university, r.state].filter(Boolean).join(", ")}. ${w.paper}: “${r.papers[0].title}”${r.papers[0].year ? ` (${r.papers[0].year})` : ""}.`)];
+}
+/** `items`: what find_researchers returned for this question, or null when it was not called. */
+export function trueNames(text, names, items = null, lang = "en") {
+  if (!names) return text;
+  const out = [], slips = new Map(), lines = String(text ?? "").split("\n"); let inside = false, gone = 0, dropping = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i], lead = namesIn(line)[0] || (inside && !isHead(line) ? bareName(line) : "");
     if (!lead) {
       if (dropping && /^\s{2,}\S/.test(line)) continue;                 // the rest of a line that went
       dropping = false;
+      const head = !/^\s*\|/.test(line) && line.trim().length < 90 && PEOPLE.test(line);
       if (OTHER.test(line)) inside = false;
-      else if (line.trim().length < 90 && PEOPLE.test(line) && !/^\s*\|/.test(line)) { inside = true; gone = 0; }
+      else if (head) {
+        inside = true; gone = 0;
+        if (items && OWN.test(line)) {                                   // to the next heading, or to the first test
+          let end = i + 1; while (end < lines.length && !isHead(lines[end]) && !OTHER.test(lines[end]) && !/IndustryBridge/.test(lines[end])) end++;
+          out.push(line, "", ...researchers(lines.slice(i + 1, end), items, lang), ""); inside = false; i = end - 1; continue;
+        }
+      }
       out.push(line); continue;
     }
     dropping = false;

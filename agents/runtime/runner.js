@@ -410,7 +410,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
     }
     const found = await whileOn(ctx.agentSwitch, ctx.switchKeys || [], (signal) => entry.client.callTool(entry.mcpName, args, parentSpan, signal)); // IndustryBridge change
     if (ctx.composition) collectMarks(ctx.composition.madeUp ||= new Map(), found); // names of made-up entries keep their mark in the answer
-    if (ctx.composition) collectNames(ctx.composition.names ||= new Set(), entry.mcpName, found); // only these names may stand in a shortlist (true-names.js)
+    if (ctx.composition) collectNames(ctx.composition.names ||= new Set(), found); // only these names may stand in a shortlist (true-names.js)
     if (ctx.pass) ctx.trace.note("found", { parent: parentSpan, origin: ctx.displayOrigin, tool: entry.mcpName, items: foundItems(entry.mcpName, found) }); // for the cards under the answer (../proof.js)
     return found;
   }

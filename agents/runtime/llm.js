@@ -62,6 +62,7 @@ function pause(ms, signal) {
 }
 
 export class LlmClient {
+  static STALL_MS = 45000; // IndustryBridge change: longer than the longest wait for a busy router (25 s) and a slow first word
   constructor({ baseUrl, apiKey, trace, mock }) {
     this.baseUrl = (baseUrl || "").replace(/\/$/, "");
     this.apiKey = apiKey || "";
@@ -133,8 +134,9 @@ export class LlmClient {
       }
       // IndustryBridge change: the shared free models have a per-minute limit, so a 503 from the router is worth a
       // short wait and another try (two at most) before the turn fails.
-      const post = async () => { let resp;
+      const post = async (signal, alive) => { let resp;
       for (let attempt = 0; ; attempt++) {
+        alive();
         resp = await fetch(`${this.baseUrl}/chat/completions`, {
           method: "POST",
           headers,
@@ -151,17 +153,32 @@ export class LlmClient {
       }
       return resp; };
 
-      let resp = await post();
+      // IndustryBridge change: a free model sometimes stops in the middle and the connection stays open. The visitor would
+      // wait for ever. When nothing has come for STALL_MS the call is made once more; a second time is an error.
+      const steps = async () => {
+        for (let again = 0; ; again++) {
+          const stop = new AbortController(), whole = signal ? AbortSignal.any([signal, stop.signal]) : stop.signal;
+          let timer; const alive = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(new DOMException("stalled", "TimeoutError")), LlmClient.STALL_MS); };
+          try {
+            const resp = await post(whole, alive);
+            alive();
+            return { resp, result: await this._readSse(resp, onContentDelta, span, whole, alive) };
+          } catch (err) {
+            if (!stop.signal.aborted || signal?.aborted) throw err;
+            this.trace?.update(span, { stalled: true });
+            if (again) throw new Error("The AI stopped in the middle twice. Please ask again.");
+          } finally { clearTimeout(timer); }
+        }
+      };
+      let { resp, result } = await steps();
       const routeKind = resp.headers.get("X-Nsdeploy-LLM-Route") || "";
-      let result = await this._readSse(resp, onContentDelta, span, signal);
       // IndustryBridge change: a small free model sometimes thinks and then says nothing at all. The visitor would see
       // "the answer is on the board" and an empty board. It gets one reminder; a second silence is an error, not an answer.
       const silent = (r) => !r.content.trim() && !r.toolCalls.length;
       if (silent(result)) {
         this.trace?.update(span, { emptyReply: true });
         body.messages = [...messages, { role: "user", content: "(Your last reply was empty. Go on with the task: call the next tool, or write the answer now.)" }];
-        resp = await post();
-        result = await this._readSse(resp, onContentDelta, span, signal);
+        ({ resp, result } = await steps());
         if (silent(result)) throw new Error("The AI gave an empty answer twice. Please ask again.");
       }
       const respMock = isMockResponse(this.mock, routeKind, result.model);
@@ -187,7 +204,7 @@ export class LlmClient {
     }
   }
 
-  async _readSse(resp, onContentDelta, span, signal) {
+  async _readSse(resp, onContentDelta, span, signal, alive) {
     const reader = resp.body.getReader();
     const cancel = () => reader.cancel(signal?.reason).catch(() => {});
     signal?.addEventListener("abort", cancel, { once: true });
@@ -239,6 +256,7 @@ export class LlmClient {
         const { value, done } = await reader.read();
         signal?.throwIfAborted();
         if (done) break;
+        alive?.(); // IndustryBridge change
         buf += dec.decode(value, { stream: true });
         let nl;
         while ((nl = buf.indexOf("\n")) >= 0) {
