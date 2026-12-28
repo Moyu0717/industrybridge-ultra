@@ -12,7 +12,7 @@
 // middle until its trust check has answered: the lamp shows that answer, and on red the bridge goes up. Then it waits at
 // the door until the visitor lets it in, and walks back when it is done. Nothing is scripted and nothing is sent
 // anywhere. agent-panel.js says the same in words.
-import { readNetwork } from "./agent-map.js";
+import { readNetwork, visitorOf } from "./agent-map.js";
 import { paintCafe } from "./cafe-scene.js";
 import { peerKey } from "./runtime/agent-switch.js";
 
@@ -76,18 +76,18 @@ button.ac-who:hover+.ac-tag .ac-name{filter:brightness(1.25)}
 export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}, art = "./cafe/", you = "You", onPick = null, onPlan = null } = {}) {
   const doc = el.ownerDocument;
   if (!doc.getElementById("agent-cafe-css")) { const s = doc.createElement("style"); s.id = "agent-cafe-css"; s.textContent = CSS; doc.head.append(s); }
-  const g = readNetwork(network, links);
+  const g = readNetwork(network, links), visitor = visitorOf(g.peers);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const label = (key, fallback) => labels[key]?.name || fallback;
   el.classList.add("ac");
 
   // --- the room: painted for the size of the window, and again when that changes --------------------------------------
-  const peer = g.peers[0] || null;
+  const outside = g.peers.length > 0;
   let scene = null, plan = null, bridge = { lamp: "idle", up: false };
   const paint = () => {
     const width = el.clientWidth, height = el.clientHeight;
     if (!width || !height || (plan?.width === width && plan.height === height)) return;
-    scene = paintCafe(el, { width, height, shelves: g.services.length, bridge: !!peer });
+    scene = paintCafe(el, { width, height, shelves: g.services.length, bridge: outside });
     plan = { ...scene.plan, width, height };
     scene.set(bridge);
     el.style.setProperty("--px", plan.px);
@@ -120,8 +120,9 @@ export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}
     const [spot, at] = SPOTS[i % SPOTS.length];
     desks.set(s.url, { ...s, spot, lab: i < SPOTS.length ? lab(esc(label(s.name, human(s.name))), at) : null });
   });
-  const lampLab = peer ? lab("", (p) => [p.lamp.x + 7, p.lamp.y - 5], { up: true, hidden: true }) : null;
-  if (peer) lab(`${esc(labels[peer.host]?.name || peer.host || "another website")}<small>another website</small>`, (p) => [p.house.x + 31, p.house.y - 4], { up: true });
+  const lampLab = outside ? lab("", (p) => [p.lamp.x + 7, p.lamp.y - 5], { up: true, hidden: true }) : null;
+  const homes = [...new Set(g.peers.map((p) => p.host).filter(Boolean))];
+  if (outside) lab(homes.length > 1 ? "Other websites" : `${esc(labels[homes[0]]?.name || homes[0] || "another website")}<small>another website</small>`, (p) => [p.house.x + 31, p.house.y - 4], { up: true });
   function sign(text, cls) { if (!lampLab) return; lampLab.el.hidden = !text; lampLab.el.className = "ac-lab " + (cls || ""); lampLab.el.textContent = text || ""; if (plan) stick(lampLab); }
 
   // --- the people -------------------------------------------------------------
@@ -141,9 +142,14 @@ export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}
   [front, ...g.agents.filter((a) => a !== front)].filter(Boolean).forEach((a, i) =>
     actor(a.name, label(a.name, human(a.name)), cast[a.name] || "you", (p) => p.homes[i % p.homes.length], { about: labels[a.name]?.about || a.about }));
   const me = actor("@you", you, cast["@you"] || "you", (p) => p.you, { kind: "me" });
-  const host = peer ? actor("@host", "Door host", cast["@host"] || "gate-guard", (p) => p.host, { kind: "host" }) : null;
+  const host = outside ? actor("@host", "Door host", cast["@host"] || "gate-guard", (p) => p.host, { kind: "host" }) : null;
   const desk = actors.get(g.front);
-  const guest = peer ? actor(peerKey(peer.url), label(peer.slot, peer.name), cast[peer.slot] || "you", (p) => p.far, { about: peer.about, hidden: true }) : null;
+  // Agents from other websites. One who comes while another is here stands a little aside, so that both can be seen.
+  const guests = new Map(g.peers.map((peer) => {
+    let i = 0;
+    const aside = (spot, dx, dy) => (p) => [p[spot][0] + dx * i, p[spot][1] + dy * i], at = { far: aside("far", -6, 5), mid: aside("mid", 12, 0), door: aside("door", 10, 6), inside: aside("inside", -34, 4) };
+    return [peer.id, Object.assign(actor(peerKey(peer.url), label(peer.slot, peer.name), cast[peer.slot] || "you", at.far, { about: peer.about, hidden: true }), { peer, at4: at, aside: (n) => { i = n; } })];
+  }));
 
   function put(a, spot) {
     a.spot = spot; a.at = spot(plan);
@@ -196,25 +202,28 @@ export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}
   }
 
   // --- the bridge ----------------------------------------------------------
-  const FAR = (p) => p.far, MID = (p) => p.mid, DOOR = (p) => p.door, INSIDE = (p) => p.inside;
   const leave = async (a) => {
     if (a.el.hidden) return;
-    if (a.spot === INSIDE) await walk(a, DOOR);
-    if (a.spot === DOOR) await walk(a, MID);
-    await walk(a, FAR);
-    say(a, ""); mark(a, ""); appear(a, false); light("idle", false); sign("");
+    if (a.spot === a.at4.inside) await walk(a, a.at4.door);
+    if (a.spot === a.at4.door) await walk(a, a.at4.mid);
+    await walk(a, a.at4.far);
+    say(a, ""); mark(a, ""); appear(a, false);
+    if (atLamp === a) { light("idle", false); sign(""); }   // the lamp belongs to the last one who was checked
   };
+  let atLamp = null;
   let refused = false;                                   // the bridge is up, or will be when the walk back has ended
-  function gate(ev) {
+  function gate(ev, guest) {
     const d = [...desks.values()].filter((x) => x.host === ev.peerOrigin && x.lab);
     if (ev.target !== "network") {                       // may the agents search? The shelf and the board are ours
       d.forEach((x) => x.lab.el.classList.toggle("wait", ev.state === "asked"));
       return;
     }
-    if (!guest || ev.peerOrigin !== peer.host) return;
+    if (!guest) return;
+    const { far: FAR, mid: MID, door: DOOR, inside: INSIDE } = guest.at4;
+    if (ev.state !== "decided") atLamp = guest;
     if (ev.state === "asked") {
       refused = false; light("amber", false); sign("Checking its files…", "amber");
-      then(guest, async () => { put(guest, FAR); appear(guest, true); guest.el.getBoundingClientRect(); mark(guest, "wait"); await walk(guest, MID); });
+      then(guest, async () => { guest.aside([...guests.values()].filter((o) => o !== guest && !o.el.hidden).length); put(guest, FAR); appear(guest, true); guest.el.getBoundingClientRect(); mark(guest, "wait"); await walk(guest, MID); });
     } else if (ev.state === "checked") {
       if (ev.verdict === "red") {                        // the bridge goes up, and nothing was sent
         refused = true;
@@ -238,13 +247,12 @@ export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}
   }
 
   // --- events --------------------------------------------------------------
-  const foreign = (h) => !!guest && h === peer.host;
   const above = (id) => { for (let i = 0; id && i < 40; i++) { const s = spans.get(id); if (!s) return null; if (s.who) return s.who; id = s.parent; } return null; };
   const phrase = (key, which, fallback) => labels[key]?.[which] || fallback;
 
   function apply(ev) {
     if (!ev) return;
-    const { phase, kind } = ev;
+    const { phase, kind } = ev, guest = guests.get(visitor(ev)?.id) || null, INSIDE = guest?.at4.inside, DOOR = guest?.at4.door;
     if (kind === "run" && phase === "start") { reset(); then(desk, async () => { mark(desk, "on"); say(desk, phrase(g.front, "doing", "Let me see who can help…")); }); }
     if (phase === "start" && ev.id) spans.set(ev.id, { parent: ev.parent, who: null });
     if (phase === "update") {
@@ -255,9 +263,9 @@ export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}
       }
       return;
     }
-    if (kind === "gate") gate(ev);
+    if (kind === "gate") gate(ev, guest);
     else if (kind === "agent") {
-      const from = foreign(ev.origin), a = from ? guest : actors.get(ev.agent);
+      const from = !!guest, a = guest || actors.get(ev.agent);
       if (!a) return;
       if (phase === "start") {
         spans.get(ev.id).who = a;
@@ -296,28 +304,28 @@ export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}
         await sleep(a.waiting > 3 ? 150 : 450);
         if (a.waiting < 2) await walk(a, a === guest ? INSIDE : a.home);
       });
-    } else if (kind === "pass_refused" && guest) {           // it wanted more than its pass gives, or our own agent did
-      const mine = foreign(ev.origin) && WANTS[ev.what];
+    } else if (kind === "pass_refused" && outside) {           // it wanted more than its pass gives, or our own agent did
+      const mine = ev.what !== "again" && guest && WANTS[ev.what];
       if (mine) then(guest, async () => { mark(guest, "on"); say(guest, mine[0], { cls: "warn" }); await sleep(still ? 0 : 900); say(host, mine[1], { cls: "warn", ms: 2600 }); await sleep(still ? 0 : 700); });
-      else if (ev.what === "again" && ev.peerOrigin === peer.host) then(desk, async () => { say(host, "It had its one visit", { cls: "warn", ms: 2600 }); });
-    } else if (kind === "remote_fetch" && phase === "end" && ev.status === "error" && foreign(ev.peerOrigin)) {
+      else if (ev.what === "again") then(desk, async () => { say(host, "It had its one visit", { cls: "warn", ms: 2600 }); });
+    } else if (kind === "remote_fetch" && phase === "end" && ev.status === "error" && guest) {
       const swapped = /not the ones/i.test(ev.error || "");
       then(guest, async () => {
         say(host, swapped ? "Its files changed after the check. Out it goes" : "Its files did not load", { cls: "bad" }); mark(guest, "bad");
         await leave(guest);
         if (swapped) { light("red", true); sign("Files changed", "red"); }
       });
-    } else if (kind === "remote_call" && foreign(ev.peerOrigin)) {
+    } else if (kind === "remote_call" && guest) {
       if (phase === "start") then(guest, async () => { appear(guest, true); if (guest.spot !== INSIDE) await walk(guest, INSIDE); say(desk, `Welcome, ${guest.name}. Here is the question`, { ms: 1800 }); await pass(desk, guest, "task"); mark(guest, "on"); });
       if (phase === "end") then(guest, async () => {
         const bad = ev.status === "error";
         await walk(guest, INSIDE);
         if (guest.off) return leave(guest);
         mark(guest, bad ? "bad" : "");
-        say(guest, bad ? "Sorry, I could not finish this" : phrase(peer.slot, "bye", "Here is my list. Goodbye!"), { ms: 3200, cls: bad ? "bad" : "", note: bad ? "" : secs(ev.durationMs) });
+        say(guest, bad ? "Sorry, I could not finish this" : phrase(guest.peer.slot, "bye", "Here is my list. Goodbye!"), { ms: 3200, cls: bad ? "bad" : "", note: bad ? "" : secs(ev.durationMs) });
         if (!bad) await pass(guest, desk, "result");
         await sleep(still ? 0 : 1500);
-        if (labels[peer.slot]?.search) { say(guest, ""); say(host, labels[peer.slot].search, { ms: 4200 }); await walk(guest, DOOR); await sleep(still ? 0 : 1300); } // its bag is looked into at the door
+        if (labels[guest.peer.slot]?.search) { say(guest, ""); say(host, labels[guest.peer.slot].search, { ms: 4200 }); await walk(guest, DOOR); await sleep(still ? 0 : 1300); } // its bag is looked into at the door
         await leave(guest);                              // its pass ends with its answer
       });
     } else if (kind === "run" && phase === "end") {
@@ -337,7 +345,7 @@ export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}
     a.off = off; for (const n of [a.el, a.tag]) n.classList.toggle("off", off);
     if (!off) return;
     mark(a, ""); say(a, "");
-    then(a, () => (a === guest ? leave(a) : walk(a, a.home)));
+    then(a, () => (a.peer ? leave(a) : walk(a, a.home)));
   }
 
   function reset() {
@@ -348,9 +356,9 @@ export function mountAgentCafe(el, { network, links = {}, labels = {}, cast = {}
     for (const a of actors.values()) {
       a.queue = Promise.resolve(); a.waiting = 0;
       clearTimeout(a.quiet); say(a, ""); mark(a, ""); a.el.classList.remove("cheer", "walk", "left");
-      if (a === guest) { appear(a, false); if (plan) put(a, a.home); } else walk(a, a.home);
+      if (a.peer) { appear(a, false); if (plan) put(a, a.home); } else walk(a, a.home);
     }
-    light("idle", false); sign("");
+    atLamp = null; light("idle", false); sign("");
   }
 
   paint();

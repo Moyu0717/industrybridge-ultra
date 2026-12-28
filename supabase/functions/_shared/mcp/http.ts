@@ -48,6 +48,11 @@ function contextFor(req: Request): ToolCtx {
       const r = await llm.embed({ texts: [text], confidential, query: true, ctx: { agent: 'mcp.search_experts' } });
       return { column: r.column, vector: r.vectors[0] };
     },
+    async optedOut() {
+      const res = await fetch(`${url}/rest/v1/experts?select=name,openalex_id&hidden=is.true`, { headers: { apikey: service, authorization: `Bearer ${service}` } });
+      if (!res.ok) throw new Error(`experts: ${res.status}`);
+      return await res.json();
+    },
     web: visitorWeb(req, env, store, url, service),
   };
 }

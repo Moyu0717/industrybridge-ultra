@@ -79,7 +79,7 @@ const nodeClass = (page, name) => page.locator(".am-node", { hasText: name }).fi
   await page.locator(".ib-view button", { hasText: "Simple" }).click();
   await page.locator(".ib-more > summary").click();
   ok(!(await page.locator("#ib-cafe").isVisible()) && await page.locator("#ib-map").isVisible(), "the simple view shows the chat, and the panel has the map");
-  ok(await page.locator(".am-node").count() === 7 && !/object Object|undefined/.test(await page.locator("#ib-map").innerText()), "the map shows 4 agents, 2 data services and the partner, all with names");
+  ok(await page.locator(".am-node").count() === 8 && !/object Object|undefined/.test(await page.locator("#ib-map").innerText()), "the map shows 4 agents, 2 data services and the two partners, all with names");
   await page.locator(".ib-ask", { hasText: "sponsor" }).click();
   await page.waitForFunction(() => /The AI is busy. Trying again/.test(document.querySelector("#ib-panel")?.innerText || ""), null, { timeout: 8000 });
   ok(true, "a busy AI service is explained, and the page tries again by itself");

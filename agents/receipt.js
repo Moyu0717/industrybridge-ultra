@@ -18,11 +18,16 @@ const REFUSED = { mcp: "a server of its own", remote: "another website", coded: 
 const clip = (s, n) => String(s ?? "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, n);
 
 // --- from the trace ----------------------------------------------------------
-/** The latest visit in these events, or null. `from` skips the events of earlier questions. */
-export function receiptFrom(events, { name = "", from = 0 } = {}) {
+/** Every visit in these events, in order: one question may bring in more than one agent. `nameOf(url)` gives its name. */
+export const receiptsFrom = (events, { nameOf = () => "", from = 0 } = {}) => events.slice(from).filter((e) => e.kind === "remote_call" && e.phase === "end")
+  .map((e) => receiptFrom(events, { name: nameOf(e.url), from, visit: e.id })).filter(Boolean);
+/** The latest visit in these events, or the one with this id; null when nobody came in. `from` skips the events of earlier questions. */
+export function receiptFrom(events, { name = "", from = 0, visit = "" } = {}) {
   const list = events.slice(from), spans = new Map(list.filter((e) => e.phase === "start").map((e) => [e.id, e]));
-  const call = list.filter((e) => e.kind === "remote_call" && e.phase === "end").pop();
-  const start = call && spans.get(call.id), files = list.filter((e) => e.kind === "remote_fetch" && e.phase === "end" && e.files && e.peerOrigin === call?.peerOrigin).pop();
+  const call = list.filter((e) => e.kind === "remote_call" && e.phase === "end" && (!visit || e.id === visit)).pop();
+  // two agents may live on one website, so the address counts and not only the website
+  const its = (e) => e.peerOrigin === call.peerOrigin && (!call.url || !(e.peerUrl || e.url) || (e.peerUrl || e.url) === call.url);
+  const start = call && spans.get(call.id), files = list.filter((e) => e.kind === "remote_fetch" && e.phase === "end" && e.files && its(e)).pop();
   if (!start || !files) return null;
   const inside = (id) => { for (let i = 0; id && i < 60; i++) { if (id === call.id) return true; id = spans.get(id)?.parent; } return false; };
   const uses = new Map();
@@ -31,8 +36,8 @@ export function receiptFrom(events, { name = "", from = 0 } = {}) {
     let tool = ""; try { tool = (typeof e.args === "string" ? JSON.parse(e.args) : e.args)?.name || ""; } catch { /* not JSON */ }
     uses.set(tool, (uses.get(tool) || 0) + 1);
   }
-  const refused = list.filter((e) => e.kind === "pass_refused" && (e.what === "again" ? e.peerOrigin === call.peerOrigin : inside(e.parent))).map((e) => e.what);
-  const checked = list.filter((e) => e.kind === "gate" && e.target === "network" && e.state === "checked" && e.peerOrigin === call.peerOrigin).pop();
+  const refused = list.filter((e) => e.kind === "pass_refused" && (e.what === "again" ? its(e) : inside(e.parent))).map((e) => e.what);
+  const checked = list.filter((e) => e.kind === "gate" && e.target === "network" && e.state === "checked" && its(e)).pop();
   const said = list.filter((e) => e.kind === "agent_result" && inside(e.parent)).pop();
   return {
     name: clip(name || call.brand || call.network, 60), address: clip(files.url, 300), at: Math.round((start.wall || Date.now()) / 1000), seconds: Math.round((call.durationMs || 0) / 100) / 10,

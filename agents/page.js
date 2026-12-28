@@ -10,7 +10,8 @@ import { mountAgentCafe } from "./agent-cafe.js";
 import { mountAgentPanel } from "./agent-panel.js";
 import { panelAgents, stepsFromTrace } from "./agent-steps.js";
 import { AgentSwitch, peerKey } from "./runtime/agent-switch.js";
-import { receiptFrom, showReceipt } from "./receipt.js";
+import { peopleIn, proofCards } from "./proof.js";
+import { receiptsFrom, showReceipt } from "./receipt.js";
 
 const DATA_HOST = "oedcwgsglchkxabybxqu.supabase.co";
 const ROUTER = `https://${DATA_HOST}/functions/v1/agent-llm`;
@@ -23,6 +24,8 @@ const LABELS = {
   scoper: { name: "Scoper", about: "Writes the brief", doing: "Writing the brief…", did: "The brief is ready" },
   matchmaker: { name: "Matchmaker", about: "Finds experts and companies", doing: "Looking for people who can help…", did: "Here are my matches" },
   program_scout: { name: "Program Scout", about: "Finds hackathons", doing: "Looking for hackathons…", did: "Here is what I found" },
+  university: { name: "University Agent", about: "Finds researchers by their papers. Our own demo: no university runs it", bye: "Here are the papers. Goodbye!" },
+  research_liaison: { name: "Research Liaison", doing: "Looking who published on this…" },
   sponsors: { name: "Sponsor Scout", about: "Ranks likely sponsors" },
   sponsor_ranker: { name: "Sponsor Ranker", doing: "Ranking likely sponsors…" },
   "ib-match": { name: "Experts and companies", about: "University experts, solution companies" },
@@ -32,7 +35,7 @@ const LABELS = {
   search_library: { what: "past events" }, search_partners: { what: "companies" }, get_challenge: { what: "one challenge" }, get_program: { what: "one program" },
 };
 // Who plays whom in the café (artwork from the Meetup Hall).
-const CAST = { concierge: "concierge", scoper: "scoper", matchmaker: "matchmaker", program_scout: "program-scout", sponsors: "sponsor-scout", "@you": "you", "@host": "gate-guard" };
+const CAST = { concierge: "concierge", scoper: "scoper", matchmaker: "matchmaker", program_scout: "program-scout", sponsors: "sponsor-scout", university: "university-agent", "@you": "you", "@host": "gate-guard" };
 const ASKS = [
   { who: "Company", text: "Who can spot PCB defects with cameras at our Melaka factory?" },
   { who: "Student", text: "Find AI hackathons in Malaysia I can join as a student." },
@@ -74,7 +77,7 @@ const opts = {
   trustCheck, // before a partner site is contacted: its trust card. A red card blocks it.
   // Plain words for the permission prompt.
   describePeer: (info) => info.kind !== "mcp"
-    ? { peerLabel: LABELS[info.peerLabel]?.name || info.peerLabel, title: `Let ${LABELS[info.peerLabel]?.name || info.peerLabel} in? It is an agent on another website.` }
+    ? { peerLabel: LABELS[info.peerLabel]?.name || info.peerLabel, title: `Let ${LABELS[info.peerLabel]?.name || info.peerLabel} in? It is an agent on another website.`, about: LABELS[info.peerLabel]?.about }
     : info.peerOrigin === DATA_HOST
       ? { peerLabel: "IndustryBridge data", title: "Let the agents search IndustryBridge data?", why: "They look up experts, companies, programs and past events. It is read-only: nothing is saved." }
       : { peerLabel: info.peerOrigin, title: `Let the agents use ${info.peerOrigin}?`, why: "This is not an IndustryBridge service. The text below is sent to it." },
@@ -118,8 +121,8 @@ async function start() {
   let replaying = false;
   // one event for all three; the map takes the questions to the visitor through its own two calls
   function play(ev) {
-    if (ev.kind === "gate" && ev.state === "asked") map.waiting(ev.peerOrigin);
-    if (ev.kind === "gate" && ev.state === "decided") map.decided(ev.peerOrigin, ev.decision);
+    if (ev.kind === "gate" && ev.state === "asked") map.waiting(ev);
+    if (ev.kind === "gate" && ev.state === "decided") map.decided(ev);
     if (ev.kind === "gate" && ev.state === "asked" && app.dataset.view === "cafe") showSide(true); // the question is in the panel
     map.apply(ev); cafe.apply(ev); steps.apply(ev);
     if (ev.kind === "model_call" && ev.waitingMs) { // on a phone this line is all there is to see
@@ -157,7 +160,7 @@ async function start() {
   const welcome = document.createElement("div");
   welcome.className = "ib-welcome"; welcome.dataset.welcome = "true";
   welcome.innerHTML = `<h1>Bring a problem. The agents find who can solve it.</h1>
-    <p>Four agents work here in your browser, a fifth on another website. No key needed, and they ask before they contact anyone.</p>
+    <p>Four agents work here in your browser, and two more live on other websites. No key needed, and they ask before they contact anyone.</p>
     <div class="ib-asks">${ASKS.map((a, i) => `<button type="button" class="ib-ask" data-ask="${i}"><em>${a.who}</em><span>${a.text}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`).join("")}</div>
     <p class="ib-replays" hidden></p>`;
   msgs.append(welcome);
@@ -201,7 +204,7 @@ async function start() {
   send.addEventListener("click", beforeSend, true);
   app.addEventListener("keydown", (e) => { if (e.target === input && e.key === "Enter" && !e.isComposing) beforeSend(); }, true);
   welcome.addEventListener("click", (e) => { const b = e.target.closest("[data-ask]"); if (b) run(ASKS[b.dataset.ask].text); });
-  $("#ns-newchat").addEventListener("click", () => { stopReplay(); msgs.querySelectorAll(".ib-slip").forEach((n) => n.remove()); gate.replaceChildren(); seats.clear(); quiet(); paintBoard(); });
+  $("#ns-newchat").addEventListener("click", () => { stopReplay(); msgs.querySelectorAll(".ib-slip,.ib-proof").forEach((n) => n.remove()); gate.replaceChildren(); seats.clear(); quiet(); paintBoard(); });
 
   // --- the receipt of an agent from another website: what it got, used and was refused. Only for a visit that really took
   // place here, so a saved run has none.
@@ -209,9 +212,9 @@ async function start() {
   trace.addEventListener("event", ({ detail: ev }) => {
     if (ev.kind !== "run" || ev.origin !== location.host) return;
     if (ev.phase === "start") { asked = trace.events.length - 1; return; }
-    const name = names.get(peerKey(trace.events.slice(asked).find((e) => e.kind === "gate" && e.target === "network")?.peerUrl || ""));
-    const receipt = ev.phase === "end" && receiptFrom(trace.events, { from: asked, name });
-    if (receipt) setTimeout(() => {                   // under the answer, which the chat adds first
+    const mine = trace.events.slice(asked);
+    if (ev.phase === "end" && ev.status !== "error") setTimeout(() => showProof(mine), 50); // under the answer, which the chat adds first
+    if (ev.phase === "end") for (const receipt of receiptsFrom(trace.events, { from: asked, nameOf: (url) => names.get(peerKey(url)) })) setTimeout(() => {
       const d = document.createElement("div"); d.className = "ib-slip";
       d.innerHTML = `<span></span><button type="button">See its receipt</button>`;
       d.firstChild.textContent = `${receipt.name} went back over the bridge.`;
@@ -219,6 +222,14 @@ async function start() {
       msgs.append(d);
     }, 60);
   });
+
+  // The papers behind the researchers whom the answer names, from the search result itself (proof.js).
+  function showProof(events, replayed = false) {
+    const answer = events.filter((e) => e.kind === "agent_result").pop()?.text ?? "", people = peopleIn(events, answer);
+    if (!people.length) return;
+    const box = proofCards(people); if (replayed) box.dataset.replay = "1";
+    msgs.append(box); toQuestion();
+  }
 
   // --- saved runs: a real run recorded earlier, played back without calling any AI ----------------------------------
   const saved = await fetch("./examples/index.json").then((r) => (r.ok ? r.json() : [])).catch(() => []);
@@ -247,7 +258,7 @@ async function start() {
       timers.push(setTimeout(() => play(ev), at));
       if (ev.kind === "gate" && ev.target === "network") at += 800 * slow;   // time to see each step on the bridge
     }
-    timers.push(setTimeout(() => { status.remove(); add("ns-msg bot", (d) => renderMarkdown(d, rec.answer)); replaying = false; }, at + 250));
+    timers.push(setTimeout(() => { status.remove(); add("ns-msg bot", (d) => renderMarkdown(d, rec.answer)); showProof([...rec.events, { kind: "agent_result", text: rec.answer }], true); replaying = false; }, at + 250));
   }
   if (saved.length) {
     const p = welcome.querySelector(".ib-replays"); p.hidden = false;

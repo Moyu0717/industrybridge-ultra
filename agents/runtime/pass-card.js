@@ -3,7 +3,7 @@
 // It asks the trust check first (ib-trust verify_agent, #28). A red card blocks the contact and has no Allow button, and
 // without the files that were checked the gate stays shut. Otherwise the visitor sees the fields of the visitor pass, may
 // change them, and lets the agent in once. What the card shows is exactly what is sent.
-import { refusePass } from "./visitor-pass.js";
+import { refusePass, whatLeaves } from "./visitor-pass.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -56,14 +56,19 @@ export const askAtDoor = (info, { trustCheck, mount, status = () => {} }) => new
     gate.closed = ""; gate.files = trust.card.sri;
     status(`Waiting for your OK to contact ${info.peerLabel}…`);
     show(`<div class="ns-consent-title">${esc(info.title || `Let ${info.peerLabel} in?`)}</div>` +
-      `<div class="ns-consent-sub">${esc(info.peerOrigin)}</div>` +
+      `<div class="ns-consent-sub">${esc(info.peerOrigin)}</div>` + (info.about ? `<div class="ns-consent-why">${esc(info.about)}</div>` : "") +
       `<dl class="ns-pass-rows"><dt>It will get</dt><dd>${gate.values.map(field).join("")}` +
       `${gate.left ? `<small>Words that are not in your question were left out. You can change these lines.</small>` : ""}<small class="ns-pass-why" role="alert"></small></dd>` +
+      (gate.question ? `<dt>Your question</dt><dd><p class="ns-pass-q"></p><small>Only the green words go out. The rest stays here.</small></dd>` : "") +
       `<dt>It may use</dt><dd>${gate.uses.length ? gate.uses.map(esc).join("<br>") : "Nothing else"}</dd>` +
       `<dt>It never gets</dt><dd>Your login, your contact details, this chat</dd></dl>` + (trust.html || "") +
       `<div class="ns-consent-actions"><button data-d="allow" class="main">Let it in once</button><button data-d="decline" class="ghost">Not now</button></div>`);
+    const now = () => gate.values.map((v) => ({ ...v, value: el.querySelector(`[data-key="${CSS.escape(v.key)}"]`).value.replace(/\s+/g, " ").trim() }));
+    const q = el.querySelector(".ns-pass-q"); // follows what the visitor types on the card
+    const paint = () => { if (q) q.innerHTML = whatLeaves(gate.question, now()).map((p) => (p.goes ? esc(p.text).replace(/^(\s*)([\s\S]*?)(\s*)$/, "$1<mark>$2</mark>$3") : esc(p.text))).join(""); };
+    paint(); el.querySelectorAll("[data-key]").forEach((i) => i.addEventListener("input", paint));
     el.querySelector("[data-d=allow]").onclick = () => {
-      const values = gate.values.map((v) => ({ ...v, value: el.querySelector(`[data-key="${CSS.escape(v.key)}"]`).value.replace(/\s+/g, " ").trim() }));
+      const values = now();
       const why = refusePass(values);
       if (why) { el.querySelector(".ns-pass-why").textContent = why; return; }
       gate.values = values;

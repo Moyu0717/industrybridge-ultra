@@ -133,10 +133,12 @@ export class Engine {
   // Ask the user to approve contacting another hosted network. Remembers
   // "always" per origin; defaults to allow when no UI hook is attached (headless).
   async requestConsent(info) {
+    // IndustryBridge change: a search that is allowed for the visit does not wait behind a card that is open at the door.
+    if (info.kind !== "network" && this.consent.get(info.peerOrigin) === "always") return "allow";
     const decide = async () => {
+      if (info.kind !== "network" && this.consent.get(info.peerOrigin) === "always") return "allow"; // allowed while it waited for its turn
       // IndustryBridge change: an agent from another website is asked about and checked every time, and stays out when
       // there is nobody to ask. Only our own read-only searches can be allowed for the whole visit.
-      if (info.kind !== "network" && this.consent.get(info.peerOrigin) === "always") return "allow";
       if (typeof this.onConsent !== "function") return info.kind === "network" ? "decline" : "allow";
       // IndustryBridge change: the page may put the destination in plain words for the prompt. The question goes away
       // with a "no" when its agent is turned off. The "gate" notes tell the panel and the café what happens at the door.
@@ -615,6 +617,7 @@ class Session {
       parent: parentSpan,
       origin: hostOf(this.engine.top.base),
       peerOrigin: hostOf(this.base),
+      url: `${this.base}/${this.network.name}`, // IndustryBridge change: two agents may live on one website
       method: "fetch-and-run-locally",
       fetchedUrls: this.fetchedUrls,
       requestPayload: { ...request, sly_data: redactSlyData(request.sly_data) },

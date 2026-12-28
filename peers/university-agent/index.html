@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>University Agent (demo) · peer agent network</title>
+<meta name="description" content="University Agent, a demo by the IndustryBridge team: finds researchers at Malaysian universities by their papers.">
+<style>
+body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f0;color:#1d1d1a}
+main{max-width:720px;margin:0 auto;padding:40px 22px}
+h1{font-size:26px;margin:0 0 6px}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:#e7eedb;color:#4d6526;font-weight:600}
+code{overflow-wrap:anywhere;background:#ecebe4;padding:1px 6px;border-radius:5px;font-size:13px}
+table{border-collapse:collapse;width:100%;margin:14px 0}
+td,th{border-bottom:1px solid #e1e0d8;padding:8px 6px;text-align:left;vertical-align:top;font-size:14px}
+a{color:#4d6526}
+.note{background:#fff;border:1px solid #e1e0d8;border-radius:10px;padding:12px 16px}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Demo · made by the IndustryBridge team</span>
+  <h1>University Agent</h1>
+  <p>A factory has a technical problem. This agent finds researchers at Malaysian universities who published on it, shows the
+    paper, and suggests a small first test. It has no server: a site that links to it fetches these files and runs the
+    agent in its visitor's browser.</p>
+  <p class="note"><strong>No university runs this agent or has joined.</strong> It reads public records of papers (OpenAlex and
+    Crossref). It never contacts anyone, and it does not know who has time or what they charge.</p>
+  <table>
+    <tr><th>File</th><th>What it is</th></tr>
+    <tr><td><a href="agent-manifest.json"><code>agent-manifest.json</code></a></td><td>one network, <code>university_agent</code></td></tr>
+    <tr><td><a href="university_agent.network.json"><code>university_agent.network.json</code></a></td><td>one agent, <code>research_liaison</code>, with its instructions and its one search</td></tr>
+    <tr><td><a href="links.json"><code>links.json</code></a></td><td>no further agents</td></tr>
+  </table>
+  <p>Address for other sites: <code id="net-url">…/university_agent</code></p>
+  <p>Used by the <a href="https://moyu0717.github.io/industrybridge-ultra/agents/">IndustryBridge agents</a>, after the visitor lets it in.</p>
+</main>
+<script>document.getElementById('net-url').textContent = location.origin + location.pathname.replace(/\/[^/]*$/, '') + '/university_agent';</script>
+</body>
+</html>

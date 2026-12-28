@@ -18,7 +18,7 @@ export const GUEST = Object.freeze({
 
 export function passFor(doc, url) {
   const pass = doc?.passes?.[url];
-  return { ...GUEST, ...(pass || {}), known: !!pass, words: new Set((doc?.public_words || []).map((w) => w.toLowerCase())) };
+  return { ...GUEST, ...(pass || {}), known: !!pass, words: new Set([...(doc?.public_words || []), ...(pass?.public_words || [])].map((w) => w.toLowerCase())) };
 }
 
 /** The tool our own agent sees: the fields of the pass, not free text. */
@@ -56,6 +56,18 @@ const numbersOf = (text) => [...String(text).matchAll(NUMBER)].map((m) => (m[1] 
 const WORD = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]|[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N}'’&+-]*/gu;
 const wordsOf = (text) => new Set((String(text).toLowerCase().match(WORD) || []));
 
+// A field with "numbers": false in passes.json is about a problem, not about a company: amounts, figures and names of firms stay here.
+const FIRMS = [
+  /(?:[\p{Lu}\p{N}][\p{L}\p{N}&.'’-]*\s+){1,5}(?:\(M\)\s*)?(?:Sdn\.?\s*Bhd\.?|Berhad|Bhd\.?|PLT|Pte\.?\s*Ltd\.?|Ltd\.?|Inc\.?|Corp(?:oration)?\.?|GmbH)(?![\p{L}\p{N}])/gu,
+  /(?<=\b(?:[Ww]e are|[Ww]e['’]re|[Cc]alled|[Nn]amed|[Cc]ustomer(?: is)?|[Cc]lient(?: is)?)\s+)\p{Lu}[\p{L}\p{N}&-]*(?:\s+\p{Lu}[\p{L}\p{N}&-]*){0,3}/gu,
+];
+/** Which words of a question may go into such a field. A firm's word stays out even where it stands alone, unless it is an ordinary word too. */
+function topicOnly(question, publicWords) {
+  const q = withoutPrivate(question), firm = wordsOf(FIRMS.flatMap((re) => [...q.matchAll(re)].map((m) => m[0])).join(" "));
+  const rest = FIRMS.reduce((t, re) => t.replace(re, " "), q).replace(MONEY, " "), words = wordsOf(rest), small = new Set(rest.match(WORD) || []);
+  return (w) => !/^[\d.,]+[km]?$/.test(w) && (firm.has(w) ? words.has(w) && (publicWords.has(w) || small.has(w)) : words.has(w) || publicWords.has(w));
+}
+
 /** The values that may leave: from what the agent proposed, only words of the current question or public words. */
 export function fillPass(pass, args, question) {
   const asked = wordsOf(withoutPrivate(question)), numbers = new Set(numbersOf(withoutPrivate(question).replace(MONEY, " ")));
@@ -67,10 +79,17 @@ export function fillPass(pass, args, question) {
       if (raw != null && !fits) left = true;
       return { key, label: f.label, type: "integer", maxLength: 7, value: fits ? String(n) : "" };
     }
+    if (f.one_of) { // a line with a fixed list, such as the states: one of them that the question names, and nothing else
+      const names = (text, c) => ` ${[...String(text).toLowerCase().matchAll(WORD)].map((m) => m[0]).join(" ")} `.includes(` ${c.toLowerCase()} `);
+      const value = f.one_of.find((c) => names(raw ?? "", c) && names(withoutPrivate(question), c)) || "";
+      if (raw && oneWay(raw).trim().toLowerCase() !== value.toLowerCase()) left = true;
+      return { key, label: f.label, type: "string", maxLength: f.maxLength, value };
+    }
     const text = withoutPrivate(raw ?? "");
     let out = "", end = 0, cut = text !== oneWay(raw);
+    const mayGo = f.numbers === false ? topicOnly(question, pass.words) : (w) => asked.has(w) || pass.words.has(w);
     for (const m of text.matchAll(WORD)) {
-      const w = m[0].toLowerCase(), keep = asked.has(w) || pass.words.has(w);
+      const w = m[0].toLowerCase(), keep = mayGo(w);
       if (!keep) { cut = true; end = m.index + m[0].length; continue; }
       const gap = text.slice(end, m.index).replace(/[^\s,./&()-]/g, "").replace(/\s+/g, " ").slice(0, 3);
       if ((out + gap + m[0]).length > f.maxLength) { cut = true; break; }
@@ -91,6 +110,16 @@ export function refusePass(values) {
     if (v.type === "integer" && v.value && !/^\d+$/.test(v.value)) return `${v.label} must be a number.`;
   }
   return values.some((v) => v.value) ? "" : "Fill in at least one line.";
+}
+/** The visitor's question in pieces, each marked as sent or not: what the card shows as "stays here". */
+export function whatLeaves(question, values) {
+  const sent = wordsOf(values.map((v) => v.value).join(" ")), numbers = new Set(values.filter((v) => v.type === "integer" && v.value).map((v) => Number(v.value))), out = [];
+  const add = (text, goes) => { const last = out.at(-1); if (last && (last.goes === goes || !text.trim())) last.text += text; else if (text) out.push({ text, goes }); };
+  let end = 0;
+  const q = oneWay(question);
+  for (const m of q.matchAll(WORD)) { add(q.slice(end, m.index), false); add(m[0], sent.has(m[0].toLowerCase()) || numbers.has(numbersOf(m[0])[0])); end = m.index + m[0].length; }
+  add(q.slice(end), false);
+  return out;
 }
 export const passText = (values) => values.filter((v) => v.value).map((v) => `${v.label}: ${v.value}`).join("\n");
 

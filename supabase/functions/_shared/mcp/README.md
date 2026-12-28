@@ -6,7 +6,7 @@ Three read-only MCP servers, each an Edge Function speaking **Streamable HTTP** 
 | --- | --- | --- |
 | ib-data | `https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-data` | search_programs, get_program, get_profile, find_teammates, list_rooms, get_team, get_submission, search_library |
 | ib-match | `…/functions/v1/ib-match` | search_experts (pgvector, keyword fallback), search_partners, get_challenge, list_proposals, get_offers |
-| ib-research | `…/functions/v1/ib-research` | search_papers (OpenAlex), search_companies_web (Groq browser search → ILMU → Gemini), read_company_page (only sites a search returned) |
+| ib-research | `…/functions/v1/ib-research` | search_papers (OpenAlex), find_researchers (OpenAlex, else Crossref: people at Malaysian universities with their papers), search_companies_web (Groq browser search → ILMU → Gemini), read_company_page (only sites a search returned) |
 
 - **Who is calling:** send the publishable key as `apikey` (visitor), or the user's access token as `Authorization: Bearer <jwt>`.
   ib-data / ib-match call the `public.mcp_*` SQL functions with that key, so **RLS decides** what comes back

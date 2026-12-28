@@ -109,17 +109,36 @@ export function readNetwork(network, links = {}) {
   return { front, agents: [...agents.values()], services: [...services.values()], peers: [...peers.values()], edges };
 }
 
+/**
+ * Which agent from another website an event belongs to, or null. By its full address, not by its website: two of them may
+ * live on one website. What happens inside a visit has the visit above it. Show it every event, in order.
+ */
+export function visitorOf(peers) {
+  const under = new Map();
+  const byAddress = (ev) => {
+    const url = ev.peerUrl || ev.url, here = peers.filter((p) => p.host === ev.peerOrigin);
+    return here.find((p) => p.url === url) || here.find((p) => ev.network && p.url.endsWith("/" + ev.network)) || (here.length === 1 ? here[0] : null);
+  };
+  return (ev) => {
+    if (ev.kind === "run" && ev.phase === "start") under.clear();
+    const door = ["remote_fetch", "remote_call"].includes(ev.kind) || (ev.kind === "gate" && ev.target === "network") || (ev.kind === "pass_refused" && ev.what === "again");
+    const who = under.get(ev.id) || (door && byAddress(ev)) || under.get(ev.parent) || null;
+    if (ev.id && who) under.set(ev.id, who);
+    return who;
+  };
+}
+
 export function mountAgentMap(el, { network, links = {}, labels = {}, siteLabel = "This website", stepsEl = null, onChange = null } = {}) {
   const doc = el.ownerDocument;
   if (!doc.getElementById("agent-map-css")) { const s = doc.createElement("style"); s.id = "agent-map-css"; s.textContent = CSS; doc.head.appendChild(s); }
-  const g = readNetwork(network, links);
+  const g = readNetwork(network, links), visitor = visitorOf(g.peers);
   const nameOf = (key, fallback) => labels[key]?.name || fallback;
   const aboutOf = (key, fallback) => labels[key]?.about ?? clip(fallback, 56);
 
   // what the map shows about each node: idle | on | done | wait | bad
   const state = new Map();
   const edgeState = new Map();
-  const inner = new Map();             // peer host -> Map(agent name -> state): agents that only appear once a peer is loaded
+  const inner = new Map();             // peer id -> Map(agent name -> state): agents that only appear once a peer is loaded
   const spans = new Map();             // span id -> { agent, host, node }
   const stats = { agents: 0, searches: 0, partners: 0, ms: null, model: "" };
   let steps = [];
@@ -141,7 +160,7 @@ export function mountAgentMap(el, { network, links = {}, labels = {}, siteLabel 
   out.innerHTML = hosts.map((h) => `<div class="am-site" data-host="${esc(h)}" style="--n:${Math.min(3, g.services.filter((s) => s.host === h).length)}"><div class="am-row" style="--c:${Math.min(3, g.services.filter((s) => s.host === h).length)}">${
     g.services.filter((s) => s.host === h).map((s) => node(s.id, s.name, human(s.name), s.tools.map(human).join(", "))).join("")}</div><p class="am-cap"><b>${esc(nameOf(h, "Data service"))}</b> ${esc(labels[h]?.about ?? "read only")}</p></div>`).join("") +
     g.peers.map((p) => `<div class="am-site peer" data-peer="${esc(p.id)}"><div class="am-col">${
-      node(p.id, p.slot, p.name.replace(/\s*\(.*\)$/, ""), p.about)}<div class="am-col" data-inner="${esc(p.host)}"></div></div><p class="am-cap"><b>Another website</b> ${p.host ? `<code>${esc(p.host)}</code>` : ""}</p></div>`).join("");
+      node(p.id, p.slot, p.name.replace(/\s*\(.*\)$/, ""), p.about)}<div class="am-col" data-inner="${esc(p.id)}"></div></div><p class="am-cap"><b>Another website</b> ${p.host ? `<code>${esc(p.host)}</code>` : ""}</p></div>`).join("");
 
   const maxDepth = Math.max(0, ...g.agents.map((a) => a.depth));
   const depthOf = (id) => g.agents.find((a) => a.id === id)?.depth ?? 0;
@@ -181,12 +200,13 @@ export function mountAgentMap(el, { network, links = {}, labels = {}, siteLabel 
   const step = (s) => { steps.push(s); return s; };
 
   const serviceFor = (url) => g.services.find((s) => s.url === url) || g.services.find((s) => s.host === hostOf(url) && s.name === lastPart(url));
-  const peerFor = (host) => g.peers.find((p) => p.host === host);
+  let at = null; // the agent from another website that the event belongs to
   // the nearest agent above a span
   const agentAbove = (id) => { for (let i = 0; id && i < 40; i++) { const s = spans.get(id); if (!s) return null; if (s.agent) return s; id = s.parent; } return null; };
 
   function apply(ev) {
     if (!ev) return;
+    at = visitor(ev);
     if (ev.phase === "update") {
       // the shared free models have a per-minute limit: say why nothing moves for a few seconds
       if (ev.kind === "model_call" && ev.waitingMs && spans.get(ev.id)?.waited !== ev.waitingMs) {
@@ -198,8 +218,8 @@ export function mountAgentMap(el, { network, links = {}, labels = {}, siteLabel 
     }
     const { phase, kind } = ev;
     if (kind === "run" && phase === "start") reset();
-    if (phase === "start" && ev.id) spans.set(ev.id, { parent: ev.parent, kind, agent: kind === "agent" ? ev.agent : null, host: ev.origin });
-    const known = kind === "agent" && g.agents.find((a) => a.name === ev.agent && !peerFor(ev.origin));
+    if (phase === "start" && ev.id) spans.set(ev.id, { parent: ev.parent, kind, agent: kind === "agent" ? ev.agent : null, foreign: !!at });
+    const known = kind === "agent" && !at && g.agents.find((a) => a.name === ev.agent);
 
     if (kind === "agent") {
       const above = agentAbove(ev.parent);
@@ -214,18 +234,18 @@ export function mountAgentMap(el, { network, links = {}, labels = {}, siteLabel 
           const s = spans.get(ev.id)?.step;
           if (s) { s.time = ev.status === "error" ? "failed" : secs(ev.durationMs); if (ev.status === "error") s.cls = "bad"; }
         }
-      } else if (peerFor(ev.origin)) {
+      } else if (at) {
         // an agent of a partner website: it shows up inside that website's box
-        const host = ev.origin, box = net.querySelector(`[data-inner="${CSS_escape(host)}"]`), id = `i:${host}:${ev.agent}`;
-        if (!inner.has(host)) inner.set(host, new Set());
-        if (box && !inner.get(host).has(ev.agent)) { inner.get(host).add(ev.agent); box.insertAdjacentHTML("beforeend", node(id, `${host}/${ev.agent}`, human(ev.agent), "")); }
+        const host = ev.origin, box = net.querySelector(`[data-inner="${CSS_escape(at.id)}"]`), id = `i:${at.id}:${ev.agent}`;
+        if (!inner.has(at.id)) inner.set(at.id, new Set());
+        if (box && !inner.get(at.id).has(ev.agent)) { inner.get(at.id).add(ev.agent); box.insertAdjacentHTML("beforeend", node(id, `${host}/${ev.agent}`, human(ev.agent), "")); }
         set(id, phase === "end" ? (ev.status === "error" ? "bad" : "done") : "on");
         if (phase === "start") spans.get(ev.id).step = step({ title: `${human(ev.agent)}, on ${host}`, time: "working" });
         else { const s = spans.get(ev.id)?.step; if (s) { s.time = ev.status === "error" ? "failed" : secs(ev.durationMs); } }
       }
     } else if (kind === "mcp_call" && ev.method === "tools/call") {
       const svc = serviceFor(ev.url), above = agentAbove(ev.parent);
-      const from = above && !peerFor(above.host) ? "a:" + above.agent : null;
+      const from = above && !above.foreign ? "a:" + above.agent : null;
       if (svc) { set(svc.id, phase === "start" ? "on" : ev.status === "error" ? "bad" : "done"); if (from) setEdge(from, svc.id, phase === "start" ? "on" : ev.status === "error" ? "off" : "done"); }
       if (phase === "end") {
         stats.searches++;
@@ -234,7 +254,7 @@ export function mountAgentMap(el, { network, links = {}, labels = {}, siteLabel 
         step({ title: did(a?.name), detail: q ? `“${clip(q, 90)}”` : "", time: secs(ev.durationMs), cls: ev.status === "error" ? "sub bad" : "sub" });
       }
     } else if (kind === "remote_fetch" || kind === "remote_call") {
-      const p = peerFor(ev.peerOrigin) || g.peers.find((x) => x.url && ev.url && ev.url.startsWith(x.url));
+      const p = at;
       if (p) {
         const above = agentAbove(ev.parent);
         const s = phase === "start" ? "on" : phase === "end" ? (ev.status === "error" ? "bad" : kind === "remote_fetch" ? "on" : "done") : null;
@@ -259,16 +279,17 @@ export function mountAgentMap(el, { network, links = {}, labels = {}, siteLabel 
     info.innerHTML = "";
     paint();
   }
-  /** A consent prompt is open for this host. */
-  function waiting(host) {
-    const ids = [...g.services.filter((s) => s.host === host).map((s) => s.id), ...g.peers.filter((p) => p.host === host).map((p) => p.id)];
+  // A question to the visitor is open: about an agent from another website, or about a search at this host.
+  const asked = (ev) => (ev.target === "network" ? [visitor(ev)?.id].filter(Boolean) : g.services.filter((s) => s.host === ev.peerOrigin).map((s) => s.id));
+  function waiting(ev) {
+    const ids = asked(ev);
     ids.forEach((id) => { if (!state.get(id)) set(id, "wait"); });
     paint();
   }
-  function decided(host, d) {
-    const p = peerFor(host);
-    for (const id of [...g.services.filter((s) => s.host === host).map((s) => s.id), ...(p ? [p.id] : [])]) if (state.get(id) === "wait") d === "decline" ? set(id, "bad") : state.delete(id);
-    if (d === "decline") { step({ title: `You did not allow ${labels[host]?.name || p?.name || host}`, cls: "bad" }); if (p) setEdge("a:" + g.front, p.id, "off"); }
+  function decided(ev) {
+    const d = ev.decision, p = ev.target === "network" ? visitor(ev) : null;
+    for (const id of asked(ev)) if (state.get(id) === "wait") d === "decline" ? set(id, "bad") : state.delete(id);
+    if (d === "decline") { step({ title: `You did not allow ${(p ? labels[p.slot]?.name || p.name : labels[ev.peerOrigin]?.name) || ev.peerOrigin}`, cls: "bad" }); if (p) setEdge("a:" + g.front, p.id, "off"); }
     paint();
   }
 

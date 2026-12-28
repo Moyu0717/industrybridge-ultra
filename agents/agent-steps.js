@@ -3,7 +3,7 @@
 // Every line stands for something the browser really did: a call to the AI model, a search, a file that was loaded, a
 // question to the visitor. The agents cannot write a line. The one thing that comes from them is the plan, and that is
 // a list of tool names from a closed set (withPlans in runtime/runner.js), so it cannot carry a sentence of theirs.
-import { readNetwork } from "./agent-map.js";
+import { readNetwork, visitorOf } from "./agent-map.js";
 import { peerKey } from "./runtime/agent-switch.js";
 
 const human = (s) => String(s || "").replace(/^mcp_/, "").replace(/[_-]+/g, " ").trim().replace(/\b[a-z]/g, (c) => c.toUpperCase());
@@ -38,10 +38,10 @@ export function panelAgents({ network, links = {}, labels = {}, cast = {}, passe
 const mayUse = (pass, used) => (pass?.searches || []).map((s) => `${s.label}, ${used ? `${used} of ${s.max_calls || 3} used` : `up to ${s.max_calls || 3} times`}`).join(", ") || "Nothing but its own files";
 
 export function stepsFromTrace(panel, { network, links = {}, labels = {}, passes = null, ownKey = false }) {
-  const g = readNetwork(network, links), hosts = new Map(g.peers.map((p) => [p.host, p]));
+  const g = readNetwork(network, links), visitor = visitorOf(g.peers);
   const spans = new Map(), used = new Map(), out = new Set(); // out: partners that did not come in this time
   const nameOf = (k) => labels[k]?.name || human(k), front = g.front;
-  const keyAt = (host) => { const p = hosts.get(host); return p ? peerKey(p.url) : ""; };
+  let guest = ""; // the agent from another website that the event belongs to
   const above = (id, kind) => { for (let i = 0; id && i < 60; i++) { const s = spans.get(id); if (!s) return null; if (s.kind === kind) return s; id = s.parent; } return null; };
   const service = (url) => { const s = g.services.find((x) => x.url === url); return s ? labels[s.host]?.name || s.host : ""; };
   // A tool as the visitor knows it. A name chosen by another website is shown only when this page knows it.
@@ -54,9 +54,10 @@ export function stepsFromTrace(panel, { network, links = {}, labels = {}, passes
 
   function apply(ev) {
     if (!ev) return;
+    const at = visitor(ev); guest = at ? peerKey(at.url) : "";
     const { phase, kind, id } = ev, end = phase === "end", bad = ev.status === "error", stopped = ev.status === "steered" || /turned this agent off/.test(ev.error || "");
     if (kind === "run" && phase === "start") { reset(); panel.status(front, "on"); panel.facts(front, { got: clip(ev.input, 220) }); panel.step(front, { id, state: "done", text: "Got your question", at: ev.wall ?? 0 }); panel.open(front); }
-    if (phase === "start") spans.set(id, { kind, parent: ev.parent, agent: ev.agent, tool: ev.tool, args: ev.args, key: kind === "agent" ? keyAt(ev.origin) || ev.agent : "" });
+    if (phase === "start") spans.set(id, { kind, parent: ev.parent, agent: ev.agent, tool: ev.tool, args: ev.args, key: kind === "agent" ? guest || ev.agent : "" });
     const who = above(ev.parent, "agent")?.key || (kind === "run" ? front : "");
     const line = (key, doing, done, failed, more = {}) => {
       if (phase === "start") panel.step(key, { id, state: "doing", text: doing, at: ev.wall ?? 0, ...more });
@@ -69,8 +70,8 @@ export function stepsFromTrace(panel, { network, links = {}, labels = {}, passes
       if (phase === "start") {
         panel.status(key, "on");
         const t = above(ev.parent, "tool");
-        if (!keyAt(ev.origin)) { panel.facts(key, { got: words(t?.args) }); panel.step(key, { id, state: "done", text: `Got a task from ${nameOf(front)}`, at: ev.wall ?? 0 }); }
-      } else if (end && !keyAt(ev.origin) && !stopped) panel.status(key, bad ? "bad" : "done");
+        if (!guest) { panel.facts(key, { got: words(t?.args) }); panel.step(key, { id, state: "done", text: `Got a task from ${nameOf(front)}`, at: ev.wall ?? 0 }); }
+      } else if (end && !guest && !stopped) panel.status(key, bad ? "bad" : "done");
     } else if (kind === "model_call" && who) {
       if (phase === "update") { if (ev.waitingMs && spans.get(id)?.waited !== ev.waitingMs) { spans.get(id).waited = ev.waitingMs; panel.step(who, { id, state: "doing", text: `The AI is busy. Trying again in ${Math.round(ev.waitingMs / 1000)} s` }); } return; }
       const said = end && !bad && !(ev.toolCalls || []).length;
@@ -99,21 +100,21 @@ export function stepsFromTrace(panel, { network, links = {}, labels = {}, passes
         else if (ev.method === "tools/list") panel.step(who, { id: at, state: "done", text: `Connected to ${service(ev.url) || "the search"}` });
       }
     } else if (kind === "pass_refused") {
-      const key = ev.what === "again" ? keyAt(ev.peerOrigin) : who;
+      const key = ev.what === "again" ? guest : who;
       if (key) panel.step(key, { id: `refused ${ev.what} ${ev.tool || ""}`, state: "failed", text: REFUSED[ev.what] || "Wanted something that is not on its pass", at: ev.wall ?? 0 });
     } else if (kind === "gate") gate(ev, who);
-    else if (kind === "remote_fetch" && keyAt(ev.peerOrigin)) {
-      line(keyAt(ev.peerOrigin), "Loading its files", "Loaded its files, the same ones that were checked", clip(`It had to leave: ${ev.error || "its files did not load"}`, 120));
-      if (end && bad) panel.status(keyAt(ev.peerOrigin), "bad");
-    } else if (kind === "remote_call" && keyAt(ev.peerOrigin)) {
-      const key = keyAt(ev.peerOrigin);
+    else if (kind === "remote_fetch" && guest) {
+      line(guest, "Loading its files", "Loaded its files, the same ones that were checked", clip(`It had to leave: ${ev.error || "its files did not load"}`, 120));
+      if (end && bad) panel.status(guest, "bad");
+    } else if (kind === "remote_call" && guest) {
+      const key = guest;
       if (phase === "start") { panel.status(key, "on"); panel.facts(key, { got: String(ev.requestPayload?.user_message?.text || "").split("\n").join(" · ") }); panel.step(key, { id: id + "in", state: "done", text: "Came in with your pass", at: ev.wall ?? 0 }); }
       else if (end && !stopped) { panel.step(key, { id, state: bad ? "failed" : "done", text: bad ? "Could not finish" : `Gave its answer to ${nameOf(front)}. Its pass has ended`, ms: ev.durationMs }); panel.status(key, bad ? "bad" : "done"); }
     } else if (kind === "run" && end) panel.status(front, bad ? "bad" : "done");
   }
 
   function gate(ev, who) {
-    const key = ev.target === "network" ? keyAt(ev.peerOrigin) : who;
+    const key = ev.target === "network" ? guest : who;
     if (!key) return;
     const id = `gate ${ev.peerOrigin}`, set = (part, state, text) => panel.step(key, { id: id + part, state, text, at: ev.wall ?? 0 });
     if (ev.target !== "network") {

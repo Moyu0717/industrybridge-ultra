@@ -12,6 +12,7 @@ import { ChatMessageType, filterSlyData, allowedDownstreamSly, parseExternalAgen
 import { actionContext, proposalRefs } from "./actions.js";
 import { asData, fillPass, passFor, passSchema, passSearch, passText, passUses, plainAnswer } from "./visitor-pass.js"; // IndustryBridge change
 import { collectMarks } from "./demo-marks.js"; // IndustryBridge change
+import { foundItems } from "./found.js"; // IndustryBridge change
 import { stayedOut } from "./no-answer.js"; // IndustryBridge change
 import { AgentOff, offSignal, peerKey, whileOn } from "./agent-switch.js"; // IndustryBridge change
 import { parseAgentResponse, agentPresentationContext } from "./cruse.js";
@@ -408,6 +409,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
     }
     const found = await whileOn(ctx.agentSwitch, ctx.switchKeys || [], (signal) => entry.client.callTool(entry.mcpName, args, parentSpan, signal)); // IndustryBridge change
     if (ctx.composition) collectMarks(ctx.composition.madeUp ||= new Map(), found); // names of made-up entries keep their mark in the answer
+    if (ctx.pass) ctx.trace.note("found", { parent: parentSpan, origin: ctx.displayOrigin, tool: entry.mcpName, items: foundItems(entry.mcpName, found) }); // for the cards under the answer (../proof.js)
     return found;
   }
 
@@ -425,10 +427,10 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
     if (ctx.agentSwitch?.isOff(peerKey(entry.url))) { stayedOut(ctx.composition, ctx.agentLabel?.(peerKey(entry.url)) || entry.label || host, "off"); return offMessage(entry.label || host); }
     const outside = requiresThirdPartyApproval(entry.url, ctx.baseOrigin);
     const pass = outside ? passFor(ctx.passes, entry.url) : null;
-    const gate = pass ? { ...fillPass(pass, args, ctx.question), uses: passUses(pass), files: null } : null;
+    const gate = pass ? { ...fillPass(pass, args, ctx.question), question: ctx.question, uses: passUses(pass), files: null } : null;
     if (pass) {
       const visits = ctx.composition.visits ||= new Map(), n = visits.get(entry.url) || 0;
-      if (n >= pass.per_question) ctx.trace.note("pass_refused", { parent: parentSpan, origin: ctx.displayOrigin, peerOrigin: host, what: "again", reason: "one question, one visit" });
+      if (n >= pass.per_question) ctx.trace.note("pass_refused", { parent: parentSpan, origin: ctx.displayOrigin, peerOrigin: host, peerUrl: entry.url, what: "again", reason: "one question, one visit" });
       if (n >= pass.per_question) return `${entry.label || host} was already asked for this question. Use the answer you have; do not ask again.`;
       visits.set(entry.url, n + 1);
     }

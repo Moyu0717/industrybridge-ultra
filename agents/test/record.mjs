@@ -13,11 +13,11 @@ const BASE = process.argv[2] || "http://127.0.0.1:8099/agents/";
 const only = (process.argv[3] || "").split(",").filter(Boolean);
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../examples");
 const RUNS = [
-  { id: "pcb", title: "a factory", question: "We are a Melaka factory and need help detecting defects on our PCB line with cameras. Who could help?", needs: ["search_experts", "search_partners"] },
+  { id: "pcb", title: "a factory", question: "We are a Melaka factory and need help detecting defects on our PCB line with cameras. Who could help?", needs: ["search_experts", "search_partners", "find_researchers"] },
   { id: "sponsors", title: "an organiser", question: "Who could sponsor an AI hackathon in Johor Bahru for 150 students?", needs: ["search_library"] },
   { id: "student", title: "a student", question: "Find AI hackathons in Malaysia I can join as a student.", needs: ["search_programs"] },
 ];
-const KEEP = ["phase", "kind", "id", "parent", "origin", "peerOrigin", "agent", "method", "url", "status", "durationMs", "brand", "network", "respModel", "tool", "toolKind", "error", "wall", "input", "toolCalls", "next", "target", "state", "decision", "why", "verdict", "files", "firstVisit", "reason"];
+const KEEP = ["phase", "kind", "id", "parent", "origin", "peerOrigin", "agent", "method", "url", "status", "durationMs", "brand", "network", "respModel", "tool", "toolKind", "error", "wall", "input", "toolCalls", "next", "target", "state", "decision", "why", "verdict", "files", "firstVisit", "reason", "peerUrl", "items"];
 
 fs.mkdirSync(OUT, { recursive: true });
 const index = fs.existsSync(path.join(OUT, "index.json")) ? JSON.parse(fs.readFileSync(path.join(OUT, "index.json"))) : [];
@@ -41,7 +41,7 @@ for (const run of RUNS.filter((r) => !only.length || only.includes(r.id))) {
       await page.waitForTimeout(400);
     }
     const { events, answer } = await page.evaluate((keep) => {
-      const evs = window.__nsweb.trace.events.filter((e) => e.phase !== "update" && ["run", "agent", "tool", "plan", "gate", "mcp_call", "remote_fetch", "remote_call", "model_call"].includes(e.kind) && !(e.kind === "mcp_call" && e.method !== "tools/call"));
+      const evs = window.__nsweb.trace.events.filter((e) => e.phase !== "update" && ["run", "agent", "tool", "plan", "gate", "mcp_call", "found", "remote_fetch", "remote_call", "model_call"].includes(e.kind) && !(e.kind === "mcp_call" && e.method !== "tools/call"));
       return {
         events: evs.map((e) => { const o = { t: Math.round(e.t) }; for (const k of keep) if (e[k] !== undefined && e[k] !== null) o[k] = typeof e[k] === "number" ? Math.round(e[k]) : e[k];
           if (e.kind === "mcp_call") { const a = typeof e.args === "string" ? JSON.parse(e.args) : e.args; o.args = { name: a?.name, arguments: a?.arguments }; }

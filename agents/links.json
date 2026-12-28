@@ -2,6 +2,7 @@
   "version": 1,
   "networks": {
     "industrybridge": {
+      "university": "https://neohxy.github.io/university-agent/university_agent",
       "sponsors": "https://neohxy.github.io/industrybridge-prototype/peers/sponsor-scout/sponsor_scout"
     }
   }

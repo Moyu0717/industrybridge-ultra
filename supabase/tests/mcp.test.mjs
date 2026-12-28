@@ -96,7 +96,7 @@ check('a batch gets one answer per request (not per notification)', (await batch
 const want = {
   'ib-data': ['search_programs', 'get_program', 'get_profile', 'find_teammates', 'list_rooms', 'get_team', 'get_submission', 'search_library'],
   'ib-match': ['search_experts', 'search_partners', 'get_challenge', 'list_proposals', 'get_offers'],
-  'ib-research': ['search_papers', 'search_companies_web', 'read_company_page'],
+  'ib-research': ['search_papers', 'find_researchers', 'search_companies_web', 'read_company_page'],
 };
 for (const s of [IB_DATA, IB_MATCH, IB_RESEARCH]) {
   const tools = (await rpc(s, 'tools/list')).body.result.tools;
@@ -198,6 +198,9 @@ check('search_papers: maps OpenAlex works (title, year, citations, venue, author
 check('search_papers: sends search, per-page and the year + Malaysia filters', asked.searchParams.get('search') === 'AOI deep learning'
   && asked.searchParams.get('per-page') === '5' && asked.searchParams.get('filter') === 'from_publication_date:2020-01-01,institutions.country_code:MY');
 check('search_papers: OpenAlex down → a clear tool error', (await call(IB_RESEARCH, 'search_papers', { query: 'x' }, 'anon', { fetch: async () => new Response('', { status: 503 }) })).isError);
+r = await use(IB_RESEARCH, 'find_researchers', { query: 'AOI deep learning', state: 'Melaka' }, 'anon', { fetch: async u => new Response(JSON.stringify({ results: [{ id: 'W1', doi: 'https://doi.org/10.1/x', display_name: 'AOI with deep learning', publication_year: 2024,
+  authorships: [{ author: { id: 'https://openalex.org/A1', display_name: 'A. Researcher' }, institutions: [{ display_name: 'Universiti Teknikal Malaysia Melaka', country_code: 'MY', type: 'education' }] }] }] })) });
+check('find_researchers: people with their paper', r.data?.researchers?.[0]?.name === 'A. Researcher' && r.data.researchers[0].state === 'Melaka' && r.data.researchers[0].papers[0].doi === 'https://doi.org/10.1/x');
 // the web tools: a model with its provider's search, then the company's own page (the rules are tested in functions/tests/web.test.ts)
 const logged = [], cache = new Map();
 const store = { countCalls: async () => 0, logCall: async r => { logged.push(r); }, getCache: async h => cache.get(h) ?? null, putCache: async (h, c, v) => { cache.set(h, v); } };

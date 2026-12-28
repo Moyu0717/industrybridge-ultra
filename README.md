@@ -50,6 +50,12 @@ help is missing. What was already sent cannot be called back, so the panel keeps
    one visit. No other website, no code, no forms, no saved changes.
 4. Its answer comes back as plain text. It walks home, and the pass ends.
 
+The [University Agent](peers/university-agent/) comes the same way. For a company's problem it looks for researchers at
+Malaysian universities by their published papers. Its card has the technical problem, a method and a state. Amounts and
+figures stay here, and so does a company name written with Sdn Bhd or Berhad or after "we are". You see every word before
+it goes. Under the answer each researcher has a card with the papers, made from the search result and not by the AI.
+**It is our own demo. No university runs it**, and nobody is contacted.
+
 We test this against a partner that wants to steal. The test lets it in and assumes that the AI is completely fooled.
 **21 of 21 attempts are held** by the page's code: the login, the key, the earlier chat and phone numbers do not leave,
 swapped files do not run, and a partner that was turned off sends nothing more. This shows that these 21 ways are

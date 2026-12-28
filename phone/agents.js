@@ -746,8 +746,8 @@ function briefFacts(f) {
 var plainBrief = (f) => nameless(f, clip(`A company${f.state ? " in " + f.state : ""} needs help with this problem: ${clip(f.title, 160).replace(/[. ]+$/, "")}. ${(clip(f.summary, 400).match(/^.*?[.!?](?=\s|$)/) ?? [""])[0]}`, 420));
 var briefSchema = { type: "object", required: ["spoken"], properties: { spoken: str } };
 async function writeBrief(d) {
-  const { facts: f, watch: w } = d, plain = plainBrief(f);
-  if (await w.isOff("brief_writer")) return plain;
+  const { facts: f, watch: w } = d, plain2 = plainBrief(f);
+  if (await w.isOff("brief_writer")) return plain2;
   w.agent("brief_writer", "doing");
   try {
     const r = await w.work("brief_writer", { kind: "model", doing: "Putting the problem into spoken words", done: "Wrote what the Caller may say", failed: "No model answered. The Caller uses the title and the summary", model: (x) => x.model }, () => d.llm({
@@ -767,10 +767,10 @@ ${briefFacts(f)}
     const ok = clean.length >= 40 && clean.length <= 600 && !/@|https?:|\bRM\b|ringgit/i.test(clean);
     w.note("brief_writer", ok ? clean === said2 ? "Checked: the company's name is not in it" : "Took the company's name out" : "The text was not usable. The Caller uses the title and the summary", ok ? "done" : "failed");
     w.agent("brief_writer", "done");
-    return ok ? clean : plain;
+    return ok ? clean : plain2;
   } catch {
     w.agent("brief_writer", "failed");
-    return plain;
+    return plain2;
   }
 }
 var YES = /^(?:(?:uh|um|er|ah|oh|well|hi|hello)[\s,.]+)*(?:yes|yeah|yep|yup|ya|yea|sure|correct|right|that'?s right|that is right|ok|okay|please do|go ahead|of course|speaking|this is (?:he|she|me|him|her)|it'?s me|i am|betul|boleh|can)\b/i;
@@ -1831,6 +1831,152 @@ function viaRpc(fn, map = {}) {
   };
 }
 
+// supabase/functions/_shared/mcp/researchers.ts
+var STATES = [
+  [/teknikal malaysia melaka|\butem\b|multimedia university/i, "Melaka"],
+  [/teknologi malaysia|\butm\b|tun hussein onn/i, "Johor"],
+  [/sains malaysia/i, "Penang"],
+  [/malaysia perlis/i, "Perlis"],
+  [/utara malaysia/i, "Kedah"],
+  [/teknologi petronas|sultan azlan shah|tunku abdul rahman|pendidikan sultan idris/i, "Perak"],
+  [/malaysia pahang|al-sultan abdullah/i, "Pahang"],
+  [/malaysia terengganu|sultan zainal abidin/i, "Terengganu"],
+  [/malaysia kelantan/i, "Kelantan"],
+  [/malaysia sabah/i, "Sabah"],
+  [/malaysia sarawak|curtin university malaysia|swinburne.*sarawak/i, "Sarawak"],
+  [/sains islam malaysia/i, "Negeri Sembilan"],
+  [/universiti malaya\b|university of malaya|\bucsi\b/i, "Kuala Lumpur"],
+  [/kebangsaan malaysia|national university of malaysia|putra malaysia|teknologi mara|tenaga nasional|monash university malaysia|sunway|taylor'?s|islamic university malaysia/i, "Selangor"]
+];
+var stateOf = (university) => STATES.find(([re]) => re.test(university))?.[1] ?? null;
+var SMALL = new Set("a an and the of for in on with to from by at or our we using use based need help find who can system systems method study approach".split(" "));
+var plain = (s) => String(s ?? "").replace(/<[^>]*>/g, " ").replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" })[e]).replace(/\s+/g, " ").trim();
+var topicWords = (q) => [...new Set((q.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}-]*/gu) ?? []).filter((w) => w.length > 1 && !SMALL.has(w)))];
+var stem = (w) => w.length > 5 ? w.replace(/(?:ations?|ings?|ions?|ers?|ed|es|s)$/, "") : w.replace(/s$/, "");
+function fitOf(words, text) {
+  const t = topicWords(text).map(stem);
+  return words.length ? words.filter((w) => {
+    const s = stem(w);
+    return t.some((x) => x === s || s.length > 3 && x.startsWith(s));
+  }).length / words.length : 0;
+}
+var keyOf = (name) => name.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+var roleOf = (i, n) => i === 0 ? "first author" : i === n - 1 ? "last author" : "co-author";
+var SCHOOL = /\b(?:universit|college|institut|polytechnic|politeknik)/i;
+async function get(ctx, u) {
+  const res = await ctx.fetch(u, { headers: { accept: "application/json", "user-agent": "IndustryBridge/1.0" }, signal: AbortSignal.timeout(12e3) });
+  if (!res.ok) {
+    await res.body?.cancel();
+    throw new Error(`${u.host} answered ${res.status}`);
+  }
+  return await res.json();
+}
+async function openAlex(ctx, words, from) {
+  const ask = async (w) => {
+    const u = new URL("https://api.openalex.org/works");
+    u.searchParams.set("filter", `title_and_abstract.search:${w.join(" ")},institutions.country_code:MY,from_publication_date:${from}-01-01`);
+    u.searchParams.set("per-page", "25");
+    u.searchParams.set("select", "id,doi,display_name,publication_year,cited_by_count,authorships,primary_location");
+    const key = ctx.env("OPENALEX_API_KEY");
+    if (key) u.searchParams.set("api_key", key);
+    return (await get(ctx, u)).results ?? [];
+  };
+  let rows = await ask(words);
+  if (rows.length < 3 && words.length > 3) rows = [...rows, ...await ask(words.slice(0, 3))];
+  return [...new Map(rows.map((w) => [w.id, w])).values()].map((w) => {
+    const all = w.authorships ?? [];
+    return {
+      title: plain(w.display_name),
+      year: w.publication_year ?? null,
+      citations: w.cited_by_count ?? 0,
+      doi: w.doi ?? null,
+      venue: w.primary_location?.source?.display_name ?? null,
+      fit: Math.max(0.5, fitOf(words, plain(w.display_name))),
+      people: all.flatMap((a, i) => {
+        const at = (a.institutions ?? []).find((x) => x.country_code === "MY" && (x.type === "education" || SCHOOL.test(x.display_name ?? "")));
+        return at && a.author?.display_name ? [{ key: a.author.id ?? keyOf(a.author.display_name), name: plain(a.author.display_name), university: plain(at.display_name), role: roleOf(i, all.length) }] : [];
+      })
+    };
+  });
+}
+function universityIn(address) {
+  const a = plain(address);
+  if (!/malaysia/i.test(a)) return null;
+  const parts = a.split(/[,;]/).map((s) => s.replace(/\([^)]*\)/g, "").trim());
+  return (parts.find((p) => /universit/i.test(p)) ?? parts.find((p) => SCHOOL.test(p)))?.slice(0, 90) ?? null;
+}
+async function crossref(ctx, words, from) {
+  const u = new URL("https://api.crossref.org/works");
+  u.searchParams.set("query.bibliographic", words.join(" "));
+  u.searchParams.set("query.affiliation", "Malaysia");
+  u.searchParams.set("filter", `from-pub-date:${from}`);
+  u.searchParams.set("rows", "40");
+  u.searchParams.set("select", "DOI,title,author,issued,container-title,is-referenced-by-count,abstract");
+  const items = (await get(ctx, u)).message?.items ?? [];
+  return items.map((w) => {
+    const all = w.author ?? [], title = plain(w.title?.[0]);
+    return {
+      title,
+      year: w.issued?.["date-parts"]?.[0]?.[0] ?? null,
+      citations: w["is-referenced-by-count"] ?? 0,
+      venue: plain(w["container-title"]?.[0]) || null,
+      doi: w.DOI ? `https://doi.org/${w.DOI}` : null,
+      fit: fitOf(words, `${title} ${plain(w.abstract)}`),
+      people: all.flatMap((a, i) => {
+        const at = (a.affiliation ?? []).map((x) => universityIn(x.name)).find(Boolean), name = plain(`${a.given ?? ""} ${a.family ?? ""}`);
+        return at && name ? [{ key: keyOf(name), name, university: at, role: roleOf(i, all.length) }] : [];
+      })
+    };
+  }).filter((w) => w.title && w.fit >= Math.min(1, 2 / words.length));
+}
+function byPerson(works, { near = "", limit: limit2 = 5, year: year2 = (/* @__PURE__ */ new Date()).getUTCFullYear() } = {}) {
+  const people = /* @__PURE__ */ new Map();
+  for (const w of works) {
+    const named = w.people.length > 2 ? [w.people[0], w.people[w.people.length - 1]] : w.people;
+    for (const p of new Map(named.map((x) => [x.key, x])).values()) {
+      const one2 = people.get(p.key) ?? { ...p, score: 0, works: [] };
+      one2.works.push({ ...w, role: p.role });
+      one2.score += w.fit * (w.year && year2 - w.year <= 5 ? 1.25 : 1) + Math.min(w.citations, 100) / 500;
+      people.set(p.key, one2);
+    }
+  }
+  const here = near.trim().toLowerCase(), same = (s) => !!here && !!s && (s.toLowerCase() === here || /^(pulau pinang|penang)$/.test(here) && s === "Penang" || here === "malacca" && s === "Melaka");
+  return [...people.values()].map((p) => ({ p, state: stateOf(p.university) })).map((x) => ({ ...x, score: x.p.score + (same(x.state) ? 0.75 : 0) })).sort((a, b) => b.score - a.score).slice(0, limit2).map(({ p, state }) => ({
+    name: p.name,
+    university: p.university,
+    state,
+    fitting_papers: p.works.length,
+    papers: p.works.sort((a, b) => b.fit - a.fit || (b.year ?? 0) - (a.year ?? 0)).slice(0, 2).map(({ title, year: year3, citations, venue, doi, role }) => ({ title: title.slice(0, 220), year: year3, citations, venue, doi, role }))
+  }));
+}
+var kept = /* @__PURE__ */ new Map();
+async function findResearchers(args, ctx) {
+  const words = topicWords(String(args.query).slice(0, 200)).slice(0, 6);
+  if (!words.length) throw new ToolError('Give two to four technical words, for example "solder joint X-ray".');
+  const year2 = (/* @__PURE__ */ new Date()).getUTCFullYear(), from = year2 - 9, id = words.join(" ");
+  let hit = kept.get(id);
+  if (!hit || Date.now() - hit.at > 6e5) {
+    let out = null, why = "";
+    for (const [source, ask] of [["OpenAlex", openAlex], ["Crossref", crossref]]) {
+      try {
+        const works2 = (await ask(ctx, words, from)).filter((w) => w.people.length);
+        if (works2.length || !out) out = { source, works: works2 };
+        if (works2.length) break;
+      } catch (e) {
+        why = e.message;
+        console.warn("find_researchers", why);
+      }
+    }
+    if (!out) throw new ToolError(`The paper search did not answer (${why}). Try again in a minute.`);
+    hit = { at: Date.now(), out };
+    if (kept.size > 200) kept.clear();
+    kept.set(id, hit);
+  }
+  const gone = await ctx.optedOut?.() ?? [], names = new Set(gone.map((g) => keyOf(g.name))), ids = new Set(gone.map((g) => g.openalex_id).filter(Boolean));
+  const works = hit.out.works.map((w) => ({ ...w, people: w.people.filter((p) => !names.has(keyOf(p.name)) && !ids.has(p.key.split("/").pop())) }));
+  return { source: hit.out.source, since: from, researchers: byPerson(works, { near: String(args.state ?? ""), limit: Math.min(Math.max(Number(args.limit ?? 5), 1), 8), year: year2 }) };
+}
+
 // supabase/functions/_shared/web/page.ts
 var WebError = class extends Error {
 };
@@ -2067,6 +2213,17 @@ var researchTools = [
       limit
     }, required: ["query"] },
     call: searchPapers
+  },
+  {
+    name: "find_researchers",
+    title: "Find researchers",
+    description: "Researchers at Malaysian universities who published on a topic, each with the papers they were found by (title, year, DOI). From public records (OpenAlex, else Crossref). No contact details; it does not say whether somebody has time.",
+    inputSchema: { type: "object", properties: {
+      query: str2('Two to four technical words, e.g. "solder joint X-ray". Never a company name.'),
+      state: str2('Malaysian state to put first, e.g. "Melaka".'),
+      limit: int("How many people (1–8, default 5).", 1, 8)
+    }, required: ["query"] },
+    call: findResearchers
   },
   {
     name: "search_companies_web",

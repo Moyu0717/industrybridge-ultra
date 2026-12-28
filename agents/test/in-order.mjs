@@ -7,7 +7,8 @@ export function whatIsWrong(text) {
   const lists = new Map(); let at = null;
   for (const line of String(text).split("\n").map((l) => l.trim()).filter(Boolean)) {
     const head = HEAD.exec(line), score = SCORE.exec(line);
-    if (head && !score) { at = /expert/i.test(head[1]) ? "Experts" : "Companies"; if (!lists.has(at)) lists.set(at, []); }
+    if (/^\W*From the University Agent/i.test(line)) at = null;   // no scores there: they are listed by their papers
+    else if (head && !score) { at = /expert/i.test(head[1]) ? "Experts" : "Companies"; if (!lists.has(at)) lists.set(at, []); }
     else if (at && score) lists.get(at).push(Number(score[1] || score[2] || score[3]));
   }
   for (const name of ["Companies", "Experts"]) {

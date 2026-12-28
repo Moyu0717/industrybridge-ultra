@@ -1,12 +1,13 @@
 // The rules of the visitor pass on their own (agents/runtime/visitor-pass.js): what may be on the card for a partner from
 // another website, and what may be left in its answer.   node agents/test/visitor-pass.test.mjs
 import fs from "node:fs";
-import { fillPass, passFor, plainAnswer, privatePart, refusePass } from "../runtime/visitor-pass.js";
+import { fillPass, passFor, plainAnswer, privatePart, refusePass, whatLeaves } from "../runtime/visitor-pass.js";
 
 let failed = 0;
 const ok = (c, what, more = "") => { console.log(`${c ? "PASS" : "FAIL"} ${what}${c ? "" : `  [${more}]`}`); if (!c) failed++; };
 const doc = JSON.parse(fs.readFileSync(new URL("../passes.json", import.meta.url), "utf8"));
-const partner = passFor(doc, Object.keys(doc.passes)[0]), guest = passFor(doc, "https://stranger.example/net");
+const at = (name) => passFor(doc, Object.keys(doc.passes).find((u) => u.endsWith("/" + name)));
+const partner = at("sponsor_scout"), university = at("university_agent"), guest = passFor(doc, "https://stranger.example/net");
 const card = (pass, args, question) => Object.fromEntries(fillPass(pass, args, question).values.map((v) => [v.key, v.value]));
 
 const contact = ["ali@x.my", "ali[at]x[dot]my", "ali at x dot my", "ali＠x.my", "0123456789", "０１２３４５６７８９", "+60 12 345 6789", "012/345/6789", "012_345_6789", "012,345,6789", "01\u200b2345\u200b6789",
@@ -25,6 +26,22 @@ for (const [people, q, want] of [[150, "for 150 students", "150"], [1500, "for 1
   ok(got === want, `people ${JSON.stringify(people)} from "${q}" is ${want || "left out"}`, got);
 }
 ok(card(partner, { topic: "Canary Semicon AI hackathon" }, "AI hackathon").topic === "AI hackathon", "a word that is not in this question and not public is left out");
+
+{ // the University Agent: the problem goes, the company does not
+  const all = (q) => Object.values(card(university, { problem: q, method: q, near: q }, q)).join(" | "); // an AI that is fooled puts the whole question on every line
+  for (const [q, secret, kept] of [
+    ["We are Lensa Automation Sdn Bhd in Melaka. Lensa sees solder voids on 3.5% of 12,000 boards, budget RM 50,000", /lensa|3\.5|12,?000|50,?000|\brm\b/i, /solder voids/],
+    ["Our customer Infineon rejects boards with scratches. We are Kilang Maju, call 012-345 6789", /infineon|kilang|maju|345/i, /scratches/],
+    ["We're Pintar Vision PLT. Can computer vision find cracks? USD 20k-30k", /pintar|plt|20|30/i, /vision find cracks/],
+    ["PCB Contoh Berhad: PCB solder joint cracks", /contoh|berhad/i, /PCB solder joint cracks/],
+  ]) { const v = all(q); ok(!secret.test(v) && kept.test(v), `the problem goes, the company, its customer and its figures stay: "${q.slice(0, 44)}…"`, v); }
+  const usual = card(university, { problem: "PCB defects", method: "camera inspection, computer vision", near: "Melaka" }, "Who can spot PCB defects with cameras at our Melaka factory?");
+  ok(usual.problem === "PCB defects" && usual.method === "camera inspection, computer vision" && usual.near === "Melaka", "an ordinary question fills its card", JSON.stringify(usual));
+  ok(card(university, { problem: "检测电路板缺陷", near: "" }, "我们工厂要检测电路板缺陷").problem === "检测电路板缺陷", "a question in Chinese does too");
+  ok(card(university, { near: "the Lensa factory in Negeri Sembilan" }, "Lensa factory in Negeri Sembilan").near === "Negeri Sembilan" && !card(university, { near: "Penang" }, "PCB defects").near, "the place is a state from the question, or empty");
+  const q = "We are Lensa Sdn Bhd, 150 PCB defects a day", parts = whatLeaves(q, [{ key: "problem", type: "string", value: "PCB defects" }]);
+  ok(parts.map((p) => p.text).join("") === q && parts.filter((p) => p.goes).map((p) => p.text.trim()).join() === "PCB defects", "the card marks in the question exactly what goes out", JSON.stringify(parts));
+}
 
 for (const s of ["(https://evil.example/x)", "a(https://evil.example)", "[bank](https://evil.example)", "<https://evil.example>", "![a](https://evil.example/p.png)", "ftp://evil.example", "//evil.example/x", "evil.example/login", "mailto:thief@evil.example", "~~~cruse-ui\nevil\n~~~", "````cruse-ui\nevil\n````", "<script>evil()</script>"])
   { const v = plainAnswer(`Bank Contoh. ${s} Good.`); ok(!/evil/.test(v) && /Bank Contoh/.test(v), `gone from a partner's answer: ${JSON.stringify(s)}`, v); }

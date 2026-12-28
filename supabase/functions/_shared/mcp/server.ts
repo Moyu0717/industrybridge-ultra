@@ -14,6 +14,8 @@ export interface ToolCtx {
   env(name: string): string | undefined;
   /** Web search and page reading, already limited for this caller. */
   web?: Web;
+  /** People who took their card off IndustryBridge. They are not named from a public source either. */
+  optedOut?(): Promise<{ name: string; openalex_id: string | null }[]>;
 }
 
 export interface Tool {

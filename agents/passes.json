@@ -1,6 +1,19 @@
 {
   "note": "What an agent from another website may get and do. agents/runtime/visitor-pass.js enforces it. A partner that is not listed gets one line that the visitor confirms, and no searches.",
   "passes": {
+    "https://neohxy.github.io/university-agent/university_agent": {
+      "fields": {
+        "problem": { "label": "Problem", "maxLength": 80, "numbers": false, "description": "The technical problem in 2 to 8 words of the visitor, for example: solder joint defects on a PCB line. Never the company's name, a customer, a product name or a number." },
+        "method": { "label": "Method", "maxLength": 60, "numbers": false, "description": "How it could be solved, for example: camera inspection, machine learning" },
+        "near": { "label": "Near", "maxLength": 30, "one_of": ["Johor", "Kedah", "Kelantan", "Melaka", "Malacca", "Negeri Sembilan", "Pahang", "Penang", "Pulau Pinang", "Perak", "Perlis", "Sabah", "Sarawak", "Selangor", "Terengganu", "Kuala Lumpur", "Putrajaya", "Labuan"], "description": "Malaysian state, if the visitor named one" }
+      },
+      "public_words": ["inspection", "vision", "detection", "camera", "cameras", "computer", "image", "images", "sensor", "sensors", "quality", "defect", "defects", "automation", "optical", "automated", "deep", "neural", "analysis", "monitoring", "prediction", "predictive", "maintenance", "process", "optimisation", "optimization", "control", "production", "factory", "line", "pcb", "solder"],
+      "searches": [
+        { "label": "Public papers search", "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-research", "tools": ["find_researchers"], "max_calls": 2 }
+      ],
+      "per_question": 1,
+      "answer_limit": 3000
+    },
     "https://neohxy.github.io/industrybridge-prototype/peers/sponsor-scout/sponsor_scout": {
       "fields": {
         "topic": { "label": "Topic", "maxLength": 60, "description": "What the event is about, for example: AI hackathon" },

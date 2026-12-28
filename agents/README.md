@@ -8,6 +8,8 @@ Page: https://moyu0717.github.io/industrybridge-ultra/agents/. Network URL for o
 | `agent-manifest.json` | the site's one network (`industrybridge`, front agent `concierge`), default router, peer policy, limits, actions module |
 | `industrybridge.network.json` | data-only Neuro SAN network: `concierge` → `scoper`, `matchmaker` (MCP `ib-match`), `program_scout` (MCP `ib-data`) |
 | `links.json` | named peers: `sponsors` → the Sponsor Scout network on a second site (`peers/sponsor-scout/`, M27). The visitor approves the site before it is contacted. |
+| `../peers/university-agent/` | the University Agent, slot `university`: for a company's problem the concierge asks it together with the matchmaker |
+| `proof.js`, `runtime/found.js` | the cards under an answer: the researchers it names and the papers they were found by, taken from the search result and not from the AI model's text |
 | `settings.html` | AI model settings (BYOK): use the free site router, or save your own provider key in this browser only |
 | `spec-checks.html` | shows the 8.6 spec checks one by one, with the free mock router and test networks in `spec-checks/` |
 | `actions.js` | registered site actions (writes): create_challenge_draft, start_challenge_brief, find_candidates, invite_candidates, register_for_program, join_team_forming. Agents only propose them; the runtime shows the arguments and the visitor confirms. They use the visitor's own login, so RLS decides again. |
@@ -26,6 +28,7 @@ Page: https://moyu0717.github.io/industrybridge-ultra/agents/. Network URL for o
 | `desk-room.js`, `run-watch.js` | the same café with one long desk, and the panel for agents that work on the server: [the phone](../phone/) and [the jury](../docs/nebius.md) |
 | `agent-panel.js`, `agent-steps.js` | the agents panel (also used by [the phone](../phone/), the jury and the photo): what each agent did, does and means to do, what it got, and its switch. `agent-steps.js` turns the runtime's trace into its lines |
 | `runtime/agent-switch.js` | turning an agent off: stops its running calls and keeps it out until the visitor turns it on. Enforced in the runtime, not in the panel |
+| `test/university.e2e.mjs` | a factory's problem goes over the bridge, its name, figures and phone number do not, also when our own AI is fooled |
 | `test/panel.e2e.mjs` | compares every line in the café and the panel with the requests that really left the page |
 | `runtime/demo-marks.js`, `test/demo-marks.test.mjs` | made-up people and organisations keep their "(demo)" mark in every answer, whatever the AI model writes |
 | `runtime/no-answer.js`, `test/no-answer.test.mjs` | when the only helper for a question stayed outside, code writes the answer, so a model cannot fill the gap with names it remembers |

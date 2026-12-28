@@ -1,0 +1,24 @@
+{
+  "brand": "University Agent (demo)",
+  "networks": [
+    {
+      "name": "university_agent",
+      "front_man": "research_liaison",
+      "hocon": "./university_agent.network.json",
+      "description": "Finds researchers at Malaysian universities who published on a factory's problem, with their papers, and suggests a small first test. A demo by the IndustryBridge team. No university runs it. Never contacts anyone.",
+      "tags": ["research", "universities", "manufacturing", "malaysia", "peer", "demo"],
+      "sample_queries": ["Problem: solder joint voids\nMethod: X-ray inspection\nNear: Melaka"]
+    }
+  ],
+  "llm_router": {
+    "base_url": "",
+    "mock": false,
+    "note": "This network has no router of its own. A site that loads it runs it in the visitor's browser with that site's router; no key is ever sent here."
+  },
+  "allowed_peers": ["https://oedcwgsglchkxabybxqu.supabase.co"],
+  "peer_policy": {
+    "mode": "allowlist",
+    "note": "This network only reads public records of papers through the ib-research MCP server. It takes no private fields (sly_data) and no keys."
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": false }
+}

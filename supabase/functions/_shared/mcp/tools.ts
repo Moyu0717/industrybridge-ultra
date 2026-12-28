@@ -1,9 +1,10 @@
 // IndustryBridge · the three read-only MCP servers (T1.4, #13, PLAN.md 8.7 "Base: networks and MCP").
 //   ib-data      programs, people, teams, rooms, submissions, past-hackathon library
 //   ib-match     experts (pgvector), partners, challenges, bids, counter-offers
-//   ib-research  OpenAlex papers, company search on the web, the text of a found company's page (../web)
+//   ib-research  OpenAlex papers, researchers by their papers, company search on the web, the text of a found company's page (../web)
 // ib-data and ib-match call public.mcp_* functions with the caller's key, so RLS decides what each caller sees
 // (migration 20261212200100_mcp_tools.sql). ib-research only reads public outside sources.
+import { findResearchers } from './researchers.ts';
 import { int, type McpServer, str, strList, type Tool, type ToolCtx, ToolError, viaRpc } from './server.ts';
 import { siteOf, WebError, type WebSearchResult } from '../web/page.ts';
 
@@ -204,6 +205,15 @@ const researchTools: Tool[] = [
     call: searchPapers,
   },
   {
+    name: 'find_researchers', title: 'Find researchers',
+    description: 'Researchers at Malaysian universities who published on a topic, each with the papers they were found by (title, year, DOI). From public records (OpenAlex, else Crossref). No contact details; it does not say whether somebody has time.',
+    inputSchema: { type: 'object', properties: {
+      query: str('Two to four technical words, e.g. "solder joint X-ray". Never a company name.'),
+      state: str('Malaysian state to put first, e.g. "Melaka".'), limit: int('How many people (1–8, default 5).', 1, 8),
+    }, required: ['query'] },
+    call: findResearchers,
+  },
+  {
     name: 'search_companies_web', title: 'Search companies on the web',
     description: 'Malaysian companies found by web search, each with its own website, and the pages the search returned (with a ticket for read_company_page). Public information only: never put confidential challenge text in the query.',
     inputSchema: { type: 'object', properties: {
@@ -228,4 +238,4 @@ export const IB_DATA: McpServer = { name: 'ib-data', version: VERSION, tools: da
 export const IB_MATCH: McpServer = { name: 'ib-match', version: VERSION, tools: matchTools,
   instructions: 'IndustryBridge Bridge Match: experts, partners, challenges and sealed bids. Read only; bids follow the caller\'s login.' };
 export const IB_RESEARCH: McpServer = { name: 'ib-research', version: VERSION, tools: researchTools,
-  instructions: 'Outside public sources: OpenAlex papers and web company search. Do not send confidential text.' };
+  instructions: 'Outside public sources: papers, researchers by their papers, and web company search. Do not send confidential text.' };
