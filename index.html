@@ -2003,6 +2003,7 @@ body[data-view=hall] .hall-portal:focus-visible .hp-label,body[data-view=hall] .
 #view-signin .lp-copy{position:relative;z-index:3;text-align:center;padding:clamp(22px,4.5vh,52px) 16px 0}
 #view-signin .lp-copy .hero-title{font-size:clamp(32px,4.3vw,60px);line-height:1.02;letter-spacing:-.045em}
 #view-signin .lp-copy .page-sub{margin:12px auto 0;max-width:46ch;color:#86867f}
+#view-signin .lp-go{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
 #lp-canvas{position:absolute;left:0;width:100%;z-index:2;pointer-events:none;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
 #view-signin .lp-cards{width:min(900px,94vw);margin:0 auto;padding:48px 0 88px}
 #view-signin .role-card{min-height:0;gap:12px;padding:22px}
@@ -2147,10 +2148,10 @@ body[data-view=hall] .hall-portal:focus-visible .hp-label,body[data-view=hall] .
   <div class="lp" id="lp">
     <div class="lp-st" id="lp-st">
       <div class="lp-copy" id="lp-copy">
-        <div class="kicker">AI-powered challenge management</div>
-        <h1 class="page-title hero-title"><span class="soft">A New Bridge</span><br>between Industry and Campus</h1>
-        <p class="page-sub">Companies post real problems. AI finds the experts and students who can solve them.</p>
-        <div class="lp-who" id="lp-who" role="group" aria-label="What do you want to do?"></div>
+        <div class="kicker">A new bridge between industry and campus</div>
+        <h1 class="page-title hero-title"><span class="soft">Turn your problem</span><br>into a real solution</h1>
+        <p class="page-sub">Show us what is wrong. AI finds the right experts, calls them and helps you get a price.</p>
+        <div class="lp-go"><a class="btn primary lg" href="take/">Try the full experience</a><button type="button" class="btn ghost lg" id="lp-roles">Choose your role</button></div>
       </div>
       <canvas id="lp-canvas" aria-label="A campus and a factory on two cliffs, joined by an arch bridge with students walking across"></canvas>
       <button type="button" class="lp-cue" id="lp-cue">See how it works<svg class="i sm"><use href="#i-chev-down"/></svg></button>
@@ -2161,7 +2162,7 @@ body[data-view=hall] .hall-portal:focus-visible .hp-label,body[data-view=hall] .
     <div class="role-grid">
       <div class="role-card org signin-card">
         <div class="signin-top"><span class="role-ico"><svg class="i"><use href="#i-user"/></svg></span>
-          <div><div class="eyebrow">One account for every role</div><h2>Sign in to IndustryBridge</h2></div></div>
+          <div><div class="eyebrow">Already have an account?</div><h2>Sign in to IndustryBridge</h2></div></div>
         <button class="btn light block lg" type="button" id="signin-google">Continue with Google <svg class="i sm"><use href="#i-arrow"/></svg></button>
         <form class="signin-email" id="signin-email" novalidate>
           <label class="field-label" for="signin-addr">Or get a sign-in link by email</label>

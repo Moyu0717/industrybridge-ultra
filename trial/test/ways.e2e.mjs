@@ -17,11 +17,12 @@ const ways = {};
 for (const k of ['company', 'expert', 'student', 'organiser']) {
   await p.click(`#ways [data-way=${k}]`);
   ways[k] = await p.$$eval('#ways-panel a', l => l.map(a => a.href));
+  ok(`${k}: one whole way behind one button, the parts have no numbers`, await p.locator('.ways-whole a').count() === 1 && await p.locator('.ways-parts a').count() >= 2 && await p.locator('.ways-parts li').count() === 0);
   ok(`${k}: its steps are shown, and only this one is chosen`, await p.locator('#ways-panel li').count() >= 4 && await p.locator('#ways [aria-selected=true]').count() === 1);
 }
-await p.evaluate(() => scrollTo(0, 0)); await p.click('#lp-who [data-way=student]');
-ok('a button on the first screen goes to that way', await p.getAttribute('#way-student', 'aria-selected') === 'true' && await p.locator('#way-student').evaluate(e => { const r = e.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; }));
-await p.keyboard.press('ArrowRight'); ok('the arrow keys move between the ways', await p.getAttribute('#way-organiser', 'aria-selected') === 'true');
+await p.evaluate(() => scrollTo(0, 0)); ok('the first screen starts the whole way', (await p.getAttribute('.lp-go a', 'href')) === 'take/'); await p.click('#lp-roles');
+ok('and leads to the roles', await p.locator('#way-student').evaluate(e => { const r = e.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; }));
+await p.click('#way-student'); await p.keyboard.press('ArrowRight'); ok('the arrow keys move between the ways', await p.getAttribute('#way-organiser', 'aria-selected') === 'true');
 await p.click('#top-signin'); ok('Sign in leads to the card', await p.locator('#signin-google').evaluate(e => { const r = e.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; }));
 await p.click('#ways-panel p button'); ok('the other sides are one press away', await p.locator('dialog.tr-dlg [data-kind]').count() === 7);
 ok('no page errors', !front.errors.length, front.errors.join()); await front.done();
@@ -36,6 +37,6 @@ const one = async ([k, u]) => {
 };
 while (jobs.length) await Promise.all(jobs.splice(0, 4).map(one));
 // the pages outside the site have one menu, in one order
-const menus = await Promise.all(['take/', 'agents/', 'phone/', 'agents/talk/', 'agents/steal/', 'agents/trust.html'].map(async f => { const v = await open(BASE + f); const m = await v.page.$$eval('.ib-flow a,.ib-safe a', l => l.map(a => a.textContent + ' ' + a.href)); await v.done(); return m.join('\n'); }));
+const menus = await Promise.all(['take/', 'agents/', 'phone/', 'agents/talk/', 'agents/steal/', 'agents/trust.html'].map(async f => { const v = await open(BASE + f); const m = await v.page.$$eval('.ib-whole a,.ib-parts a,.ib-safe a', l => l.map(a => a.textContent + ' ' + a.href)); await v.done(); return m.join('\n'); }));
 ok('one menu on every page', new Set(menus).size === 1 && menus[0].split('\n').length === 6, menus.join('\n\n'));
 await browser.close(); console.log(fails.length ? `${fails.length} failed` : 'all passed'); process.exit(fails.length ? 1 : 0);
