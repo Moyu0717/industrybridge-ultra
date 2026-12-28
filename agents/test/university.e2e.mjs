@@ -33,7 +33,7 @@ const sri = (text) => "sha256-" + createHash("sha256").update(text).digest("base
 const until = async (fn, ms = 15000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await fn()) return true; await new Promise((r) => setTimeout(r, 40)); } return false; };
 
 const browser = await chromium.launch();
-async function open({ size = [1440, 860], both = false, short = false, swapped = false, verdict = "green", view = "" } = {}) {
+async function open({ size = [1440, 860], both = false, short = false, forgets = false, swapped = false, verdict = "green", view = "" } = {}) {
   const page = await browser.newPage({ viewport: { width: size[0], height: size[1] }, deviceScaleFactor: SHOTS ? 2 : 1 });
   const seen = { left: [], files: [], errors: [], got: "", search: [], matched: 0, told: "" };
   page.on("pageerror", (e) => seen.errors.push(String(e)));
@@ -49,7 +49,8 @@ async function open({ size = [1440, 860], both = false, short = false, swapped =
       let out;
       if (sys.includes("IndustryBridge concierge")) {
         if (!done.includes("scoper")) out = use(["scoper", { problem: question }]);
-        else if (!done.includes("matchmaker")) out = use(["matchmaker", { brief: "solder voids" }], ["university", { problem: question, method: question, near: question }], ...(both ? [["sponsors", { topic: "AI hackathon" }]] : []));
+        else if (!done.includes("matchmaker")) out = forgets ? use(["matchmaker", { brief: "solder voids" }]) : use(["matchmaker", { brief: "solder voids" }], ["university", { problem: question, method: question, near: question }], ...(both ? [["sponsors", { topic: "AI hackathon" }]] : []));
+        else if (forgets && !done.includes("university")) out = /You have not asked university yet/.test(JSON.stringify(turn)) ? use(["university", { problem: question, method: question, near: question }]) : say("Shall I ask?");
         else if (short) out = say("**Challenge brief**\n\nSolder voids in Melaka.");
         else { seen.told = turn.filter((m) => m.role === "tool").map((m) => String(m.content)).join("\n"); out = say(/Aminah/.test(seen.told) ? "**Companies**\n\n- Contoh Vision, 80\n\n**From the University Agent (demo)**\n\n- Aminah Contoh, Universiti Teknikal Malaysia Melaka: Solder voids found with X-ray\n- Lim Contoh, Universiti Sains Malaysia: Reflow and voids\n- Made Up Professor, Universiti Rekaan: a paper that nobody wrote" : "**Companies**\n\n- Contoh Vision, 80\n\nThe University Agent stayed outside."); }
       } else if (/challenge brief\. Use only/.test(sys)) out = say("Solder voids on boards.");
@@ -143,6 +144,10 @@ async function open({ size = [1440, 860], both = false, short = false, swapped =
   const shown = await page.locator(".ns-msg.bot").last().innerText();
   ok(/Solder voids in Melaka/.test(shown) && /From the University Agent \(demo\)/.test(shown) && /Aminah Contoh/.test(shown) && await page.locator(".ib-proof-card").count() === 2, "an answer that forgets the researchers still shows them, with their cards", shown);
   ok(!seen.errors.length, "no page errors", seen.errors.join(" | ")); await page.close();
+}
+{ // the first model forgets to ask the University Agent
+  const { page, seen, ask, done, door } = await open({ forgets: true }); await ask(ASK); await door().click(); await done(); await page.waitForTimeout(300);
+  ok(/solder voids/.test(seen.got || "") && await page.locator(".ib-proof-card").count() === 2, "a model that forgets the University Agent is reminded, once", seen.got); await page.close();
 }
 { // two agents of one website in one question
   const { page, seen, row, ask, done, door, shot } = await open({ both: true });

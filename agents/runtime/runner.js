@@ -582,6 +582,7 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
     const maxSteps = spec.max_steps || network.config.max_steps || 12;
 
     let finalText = "";
+    const asked = new Set();
     for (let step = 0; step < maxSteps; step++) {
       if (isTopFrontMan) {
         applyPendingSteering(ctx.turnControl, (text) => messages.push({ role: "user", content: text }));
@@ -615,6 +616,12 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
       for (const result of toolResults) {
         messages.push({ role: "tool", tool_call_id: result.id, name: result.name, content: result.content });
         trace.note("tool_result", { parent: agentSpan, origin, tool: result.name, preview: result.content.slice(0, 200), type: ChatMessageType.AGENT_TOOL_RESULT });
+      }
+      // IndustryBridge change: helpers that work as a pair ("ask_together" in the network file). A small model sometimes
+      // asks one and forgets the other, so it hears that here. A helper that is turned off is not on the table.
+      for (const c of calls) asked.add(c.name);
+      for (const [one, other] of Object.entries(network.config.ask_together || {})) {
+        if (calls.some((c) => c.name === one) && !asked.has(other) && toolByName.has(other)) messages.at(-1).content += `\n\n(You have not asked ${other} yet. Call it now, before you answer. Do not ask the visitor whether you should.)`;
       }
     }
 

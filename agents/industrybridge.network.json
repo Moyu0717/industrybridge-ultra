@@ -16,6 +16,7 @@
     "sponsors": { "description": "Peer network on another site that ranks likely sponsors for a hackathon from past events (sponsor-scout, M27)." }
   },
   "link_labels": { "university": "University Agent (another site)", "sponsors": "Sponsor Scout (another site)" },
+  "ask_together": { "matchmaker": "university" },
   "max_iterations": 8,
   "max_execution_seconds": 120,
   "tools": [
