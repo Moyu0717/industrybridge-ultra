@@ -140,6 +140,7 @@ jobs:
           node agents/test/visitor-pass.test.mjs
           node agents/test/llm-empty.test.mjs
           node agents/test/left-out.test.mjs
+          node agents/test/true-names.test.mjs
           node agents/test/table.test.mjs
           node agents/test/steal.e2e.mjs http://127.0.0.1:8099/agents/
           node agents/test/talk.e2e.mjs http://127.0.0.1:8099/agents/

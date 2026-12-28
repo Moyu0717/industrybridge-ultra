@@ -1986,7 +1986,8 @@ async function findResearchers(args, ctx) {
   }
   const gone = await ctx.optedOut?.() ?? [], names = new Set(gone.map((g) => keyOf(g.name))), ids = new Set(gone.map((g) => g.openalex_id).filter(Boolean));
   const works = hit.out.works.map((w) => ({ ...w, people: w.people.filter((p) => !names.has(keyOf(p.name)) && !ids.has(p.key.split("/").pop())) }));
-  return { source: hit.out.source, since: from, researchers: byPerson(works, { near: String(args.state ?? ""), limit: Math.min(Math.max(Number(args.limit ?? 5), 1), 8), year: year2 }) };
+  const researchers = byPerson(works, { near: String(args.state ?? ""), limit: Math.min(Math.max(Number(args.limit ?? 5), 1), 8), year: year2 });
+  return { source: hit.out.source, since: from, researchers, ...researchers.length ? {} : { hint: 'Nobody for these words. Search once more with simpler words: the product and the problem, or the wider field, e.g. "food spoilage".' } };
 }
 
 // supabase/functions/_shared/web/page.ts
@@ -2231,7 +2232,7 @@ var researchTools = [
     title: "Find researchers",
     description: "Researchers at Malaysian universities who published on a topic, each with the papers they were found by (title, year, DOI). From public records (OpenAlex, else Crossref). No contact details; it does not say whether somebody has time.",
     inputSchema: { type: "object", properties: {
-      query: str2('Two to four technical words, e.g. "solder joint X-ray". Never a company name.'),
+      query: str2('Two to four plain words that a paper title would have: the material or product and what goes wrong with it, e.g. "solder joint voids", "chilli sauce spoilage", "palm oil wastewater". No rare guess about the cause, no brand, no company name.'),
       state: str2('Malaysian state to put first, e.g. "Melaka".'),
       limit: int("How many people (1–8, default 5).", 1, 8)
     }, required: ["query"] },

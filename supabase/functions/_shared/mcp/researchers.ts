@@ -145,5 +145,6 @@ export async function findResearchers(args: Record<string, unknown>, ctx: ToolCt
   }
   const gone = await ctx.optedOut?.() ?? [], names = new Set(gone.map((g) => keyOf(g.name))), ids = new Set(gone.map((g) => g.openalex_id).filter(Boolean));
   const works = hit.out.works.map((w) => ({ ...w, people: w.people.filter((p) => !names.has(keyOf(p.name)) && !ids.has(p.key.split('/').pop()!)) }));
-  return { source: hit.out.source, since: from, researchers: byPerson(works, { near: String(args.state ?? ''), limit: Math.min(Math.max(Number(args.limit ?? 5), 1), 8), year }) };
+  const researchers = byPerson(works, { near: String(args.state ?? ''), limit: Math.min(Math.max(Number(args.limit ?? 5), 1), 8), year });
+  return { source: hit.out.source, since: from, researchers, ...(researchers.length ? {} : { hint: 'Nobody for these words. Search once more with simpler words: the product and the problem, or the wider field, e.g. "food spoilage".' }) };
 }

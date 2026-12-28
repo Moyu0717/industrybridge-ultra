@@ -50,7 +50,7 @@ async function open({ size = [1440, 860], both = false, short = false, forgets =
       if (sys.includes("IndustryBridge concierge")) {
         if (!done.includes("scoper")) out = use(["scoper", { problem: question }]);
         else if (!done.includes("matchmaker")) out = forgets ? use(["matchmaker", { brief: "solder voids" }]) : use(["matchmaker", { brief: "solder voids" }], ["university", { problem: question, method: question, near: question }], ...(both ? [["sponsors", { topic: "AI hackathon" }]] : []));
-        else if (forgets && !done.includes("university")) out = /You have not asked university yet/.test(JSON.stringify(turn)) ? use(["university", { problem: question, method: question, near: question }]) : say("Shall I ask?");
+        else if (forgets && !/was asked at the same time/.test(JSON.stringify(turn))) out = say("Shall I ask?");
         else if (short) out = say("**Challenge brief**\n\nSolder voids in Melaka.");
         else { seen.told = turn.filter((m) => m.role === "tool").map((m) => String(m.content)).join("\n"); out = say(/Aminah/.test(seen.told) ? "**Companies**\n\n- Contoh Vision, 80\n\n**From the University Agent (demo)**\n\n- Aminah Contoh, Universiti Teknikal Malaysia Melaka: Solder voids found with X-ray\n- Lim Contoh, Universiti Sains Malaysia: Reflow and voids\n- Made Up Professor, Universiti Rekaan: a paper that nobody wrote" : "**Companies**\n\n- Contoh Vision, 80\n\nThe University Agent stayed outside."); }
       } else if (/challenge brief\. Use only/.test(sys)) out = say("Solder voids on boards.");
@@ -147,7 +147,7 @@ async function open({ size = [1440, 860], both = false, short = false, forgets =
 }
 { // the first model forgets to ask the University Agent
   const { page, seen, ask, done, door } = await open({ forgets: true }); await ask(ASK); await door().click(); await done(); await page.waitForTimeout(300);
-  ok(/solder voids/.test(seen.got || "") && await page.locator(".ib-proof-card").count() === 2, "a model that forgets the University Agent is reminded, once", seen.got); await page.close();
+  ok(/solder voids/.test(seen.got || "") && await page.locator(".ib-proof-card").count() === 2, "a model that forgets the University Agent: code asks it at the same time, with the visitor's words", seen.got); await page.close();
 }
 { // two agents of one website in one question
   const { page, seen, row, ask, done, door, shot } = await open({ both: true });

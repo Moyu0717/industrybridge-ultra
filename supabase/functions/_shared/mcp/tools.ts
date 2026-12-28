@@ -208,7 +208,7 @@ const researchTools: Tool[] = [
     name: 'find_researchers', title: 'Find researchers',
     description: 'Researchers at Malaysian universities who published on a topic, each with the papers they were found by (title, year, DOI). From public records (OpenAlex, else Crossref). No contact details; it does not say whether somebody has time.',
     inputSchema: { type: 'object', properties: {
-      query: str('Two to four technical words, e.g. "solder joint X-ray". Never a company name.'),
+      query: str('Two to four plain words that a paper title would have: the material or product and what goes wrong with it, e.g. "solder joint voids", "chilli sauce spoilage", "palm oil wastewater". No rare guess about the cause, no brand, no company name.'),
       state: str('Malaysian state to put first, e.g. "Melaka".'), limit: int('How many people (1–8, default 5).', 1, 8),
     }, required: ['query'] },
     call: findResearchers,

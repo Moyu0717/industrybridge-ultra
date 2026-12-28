@@ -13,7 +13,8 @@ import { actionContext, proposalRefs } from "./actions.js";
 import { asData, fillPass, passFor, passSchema, passSearch, passText, passUses, plainAnswer } from "./visitor-pass.js"; // IndustryBridge change
 import { collectMarks } from "./demo-marks.js"; // IndustryBridge change
 import { foundItems } from "./found.js"; // IndustryBridge change
-import { stayedOut } from "./no-answer.js"; // IndustryBridge change
+import { collectNames } from "./true-names.js"; // IndustryBridge change
+import { languageOf, stayedOut } from "./no-answer.js"; // IndustryBridge change
 import { AgentOff, offSignal, peerKey, whileOn } from "./agent-switch.js"; // IndustryBridge change
 import { parseAgentResponse, agentPresentationContext } from "./cruse.js";
 import { applyPendingSteering, runInterruptibleModelCall } from "./turn-control.js";
@@ -409,6 +410,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
     }
     const found = await whileOn(ctx.agentSwitch, ctx.switchKeys || [], (signal) => entry.client.callTool(entry.mcpName, args, parentSpan, signal)); // IndustryBridge change
     if (ctx.composition) collectMarks(ctx.composition.madeUp ||= new Map(), found); // names of made-up entries keep their mark in the answer
+    if (ctx.composition) collectNames(ctx.composition.names ||= new Set(), entry.mcpName, found); // only these names may stand in a shortlist (true-names.js)
     if (ctx.pass) ctx.trace.note("found", { parent: parentSpan, origin: ctx.displayOrigin, tool: entry.mcpName, items: foundItems(entry.mcpName, found) }); // for the cards under the answer (../proof.js)
     return found;
   }
@@ -574,6 +576,9 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
     if (spec.instructions) sysParts.push(spec.instructions.trim());
     if (spec.command) sysParts.push(spec.command.trim());
     if (off.length) sysParts.push(`The visitor turned these agents off, so you cannot ask them: ${off.join(", ")}. If the question needed one of them, say in one short sentence whose help is missing.`);
+    const language = isTopFrontMan ? { zh: "Chinese (简体中文)", ms: "Malay (Bahasa Melayu)" }[languageOf(ctx.question)] : ""; // IndustryBridge change: a small model forgets it after long results in English
+    const inLanguage = language ? `Write the whole answer in ${language}, headings and evidence too. Names of people, universities, companies and papers stay exactly as they are.` : "";
+    if (inLanguage) sysParts.push(inLanguage);
     const messages = [{ role: "system", content: sysParts.join("\n\n") || "You are a helpful agent." }];
     if (isTopFrontMan && ctx.history?.length) messages.push(...ctx.history);
     messages.push({ role: "user", content: userText });
@@ -611,18 +616,20 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
         catch { args = { request: tc.function.arguments }; }
         return { id: tc.id, name: tc.function.name, args, entry: toolByName.get(tc.function.name) };
       });
-      trace.note("plan", { parent: agentSpan, origin, agent: agentName, next: takePlan(calls, toolNames) }); // IndustryBridge change
-      const toolResults = await executeToolCalls(ctx, calls, agentSpan, chain);
+      // IndustryBridge change: helpers that work as a pair ("ask_together" in the network file). A small model often asks one
+      // and forgets the other, or asks it a step later. Then code asks it at the same time, with the visitor's question: only
+      // what the visitor pass lets through goes. A helper that is turned off is not on the table.
+      for (const c of calls) asked.add(c.name);
+      const extra = Object.entries(network.config.ask_together || {}).filter(([one, pair]) => calls.some((c) => c.name === one) && !asked.has(pair.agent) && toolByName.has(pair.agent))
+        .map(([one, pair]) => { asked.add(pair.agent); return { id: `together-${pair.agent}`, name: pair.agent, one, args: Object.fromEntries(pair.fields.map((f) => [f, ctx.question])), entry: toolByName.get(pair.agent) }; });
+      trace.note("plan", { parent: agentSpan, origin, agent: agentName, next: takePlan([...calls, ...extra], toolNames) }); // IndustryBridge change
+      const all = await executeToolCalls(ctx, [...calls, ...extra], agentSpan, chain), toolResults = all.filter((r) => !r.one);
+      for (const r of all.filter((x) => x.one)) toolResults.find((t) => t.name === r.one).content += `\n\n(${r.name} was asked at the same time. Do not call it again. Its answer:)\n${r.content}`;
       for (const result of toolResults) {
         messages.push({ role: "tool", tool_call_id: result.id, name: result.name, content: result.content });
         trace.note("tool_result", { parent: agentSpan, origin, tool: result.name, preview: result.content.slice(0, 200), type: ChatMessageType.AGENT_TOOL_RESULT });
       }
-      // IndustryBridge change: helpers that work as a pair ("ask_together" in the network file). A small model sometimes
-      // asks one and forgets the other, so it hears that here. A helper that is turned off is not on the table.
-      for (const c of calls) asked.add(c.name);
-      for (const [one, other] of Object.entries(network.config.ask_together || {})) {
-        if (calls.some((c) => c.name === one) && !asked.has(other) && toolByName.has(other)) messages.at(-1).content += `\n\n(You have not asked ${other} yet. Call it now, before you answer. Do not ask the visitor whether you should.)`;
-      }
+      if (inLanguage) messages.at(-1).content += `\n\n(${inLanguage})`;
     }
 
     trace.end(agentSpan, { answerChars: finalText.length });

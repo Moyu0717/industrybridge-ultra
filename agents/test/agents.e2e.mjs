@@ -122,6 +122,8 @@ let consents = 0;
 while (Date.now() - t0 < (LIVE ? 150000 : 30000)) {
   const btn = page.locator(".ns-consent-actions button[data-d='always']").first();
   if (await btn.count()) { consents++; await btn.click(); }
+  const door = page.locator(`.ns-pass .ns-consent-actions button[data-d='${LIVE ? "allow" : "decline"}']`).first();   // the University Agent is always asked too
+  if (await door.count()) await door.click();
   const busy = await page.locator(".ns-inputbar[data-turn-active='true']").count();
   if (!busy && Date.now() - t0 > 3000) break;
   await page.waitForTimeout(500);

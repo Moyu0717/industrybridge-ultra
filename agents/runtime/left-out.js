@@ -10,7 +10,7 @@ export function namesIn(text) {
   const names = [];
   for (const line of String(text ?? "").split("\n")) {
     const m = /^\s*(?:[-*•]\s+|\d{1,2}[.)]\s+|\|\s*(?:\d{1,2}\s*\|)?)\s*(.+)$/.exec(line);
-    const name = m?.[1].replace(/[*_]/g, "").split(/\s*(?:[|,(:]|\s[–—-]\s)/)[0].trim();
+    const name = m?.[1].replace(/[*_]/g, "").split(/\s*(?:[|,(:，：（。；]|\s[–—-]\s)/)[0].trim();
     if (name && /^\p{Lu}[^\s]*(?:\s+[^\s]+){1,7}$/u.test(name) && name.split(/\s+/).filter((w) => /^\p{Lu}/u.test(w)).length > 1 && !/^(?:first test|fit score|whether they|name\b|rank\b)/i.test(name)) names.push(name);
   }
   return [...new Set(names)];

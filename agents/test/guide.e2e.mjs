@@ -20,6 +20,7 @@ const ok = (c, what, more = "") => { console.log(`${c ? "PASS" : "FAIL"} ${what}
   ok(some.map((s) => s.point).join() === "detail,where,goal,budget" && !/evil/.test(some[1].text) && some[2].text === "How dry must it be?", "the AI may leave out what the visitor really said and word a question, not add a link, claim an answer nobody gave, or drop the detail or the budget", JSON.stringify(some));
 }
 
+ok(planFrom('{"ask":{"where":"在生产还是运输时发生？"}}', "zh", "瓶子漏气")[1].text === "在生产还是运输时发生？ 你们在哪个州？" && planFrom('{"ask":{"where":"在生产还是运输时发生？"}}', "zh", "雪兰莪的瓶子漏气")[1].text === "在生产还是运输时发生？", "the place question asks for the state, unless it was said");
 ok(tradeFrom('{"trade":"食品"}') === "食品" && tradeFrom('{"trade":"see http://x"}') === "" && tradeFrom("no") === "", "the trade is words only");
 const browser = await chromium.launch();
 async function open({ size = [1366, 768], plan, slow = 100, voice = [] } = {}) {

@@ -11,19 +11,20 @@ import { languageOf } from "./runtime/no-answer.js";
 
 export const POINTS = ["detail", "where", "tried", "goal", "budget"];
 const TEXT = {
-  en: { title: "Let me ask you", first: "What is going wrong? Say it in your own words.", detail: "What exactly do you see, and when did it start?", where: "Where does it happen? Tell me the product or machine, the state, and how often.", tried: "What do you use now, or what have you tried?", goal: "What do you need, and by when?",
+  en: { title: "Let me ask you", state: "Which state are you in?", first: "What is going wrong? Say it in your own words.", detail: "What exactly do you see, and when did it start?", where: "Where does it happen? Tell me the product or machine, the state, and how often.", tried: "What do you use now, or what have you tried?", goal: "What do you need, and by when?",
     budget: "Do you have a budget? It stays with our own agents and is never sent to another website.", skip: "Skip", next: "Next", back: "Back", type: "Type your answer", speak: "Talk instead of typing", hear: "I am listening…", stop: "Stop talking",
     wait: "One moment, I am thinking about what else to ask…", check: "Is this right? You can change it.", go: "Find who can help", price: "Experts give their own price after they read the problem. We never guess it.", mic: "The browser did not allow the microphone. You can type.",
     voice: "Your browser turns speech into text. Some browsers send the sound to their maker for that.", line: { detail: "Details", where: "Where", tried: "Now or tried", goal: "We need", budget: "Budget" }, lang: "en-US", end: ". " },
-  ms: { title: "Biar saya bertanya", first: "Apa masalahnya? Cerita dengan ayat anda sendiri.", detail: "Apa sebenarnya yang anda nampak, dan bila ia bermula?", where: "Di mana ia berlaku? Beritahu produk atau mesin, negeri, dan berapa kerap.", tried: "Apa yang anda guna sekarang, atau sudah cuba?", goal: "Apa yang anda perlukan, dan bila?",
+  ms: { title: "Biar saya bertanya", state: "Di negeri mana?", first: "Apa masalahnya? Cerita dengan ayat anda sendiri.", detail: "Apa sebenarnya yang anda nampak, dan bila ia bermula?", where: "Di mana ia berlaku? Beritahu produk atau mesin, negeri, dan berapa kerap.", tried: "Apa yang anda guna sekarang, atau sudah cuba?", goal: "Apa yang anda perlukan, dan bila?",
     budget: "Ada bajet? Ia kekal dengan ejen kami sendiri dan tidak dihantar ke laman web lain.", skip: "Langkau", next: "Seterusnya", back: "Kembali", type: "Taip jawapan anda", speak: "Bercakap, tidak perlu menaip", hear: "Saya sedang mendengar…", stop: "Berhenti bercakap",
     wait: "Sekejap, saya fikir apa lagi yang perlu ditanya…", check: "Betul? Anda boleh mengubahnya.", go: "Cari siapa boleh bantu", price: "Pakar memberi harga sendiri selepas membaca masalah ini. Kami tidak meneka.", mic: "Pelayar tidak membenarkan mikrofon. Anda boleh menaip.",
     voice: "Pelayar anda menukar suara kepada teks. Sesetengah pelayar menghantar suara kepada pembuatnya.", line: { detail: "Butiran", where: "Di mana", tried: "Sekarang atau sudah cuba", goal: "Kami perlukan", budget: "Bajet" }, lang: "ms-MY", end: ". " },
-  zh: { title: "让我来问你", first: "出了什么问题？用你自己的话说就行。", detail: "具体看到什么情况？什么时候开始的？", where: "在哪里发生？请说产品或机器、在哪个州、多久发生一次。", tried: "现在用什么方法？试过什么？", goal: "你需要什么结果？什么时候要？",
+  zh: { title: "让我来问你", state: "你们在哪个州？", first: "出了什么问题？用你自己的话说就行。", detail: "具体看到什么情况？什么时候开始的？", where: "在哪里发生？请说产品或机器、在哪个州、多久发生一次。", tried: "现在用什么方法？试过什么？", goal: "你需要什么结果？什么时候要？",
     budget: "有预算吗？这一项只留给我们自己的 Agent，不会送去别的网站。", skip: "跳过", next: "下一个", back: "上一个", type: "输入你的回答", speak: "用说的，不用打字", hear: "我在听…", stop: "不说了",
     wait: "等一下，我想想还要问什么…", check: "这样对吗？你可以改。", go: "找谁能帮忙", price: "专家看过问题后自己报价，我们不会乱猜。", mic: "浏览器没有允许使用麦克风，你可以打字。",
     voice: "语音由你的浏览器转成文字，有些浏览器会把声音传给它的厂商。", line: { detail: "细节", where: "地点和情况", tried: "现在的方法", goal: "需要", budget: "预算" }, lang: "zh-CN", end: "。" },
 };
+const STATES = /johor|kedah|kelantan|melaka|malacca|negeri sembilan|pahang|penang|pinang|perak|perlis|sabah|sarawak|selangor|terengganu|kuala lumpur|putrajaya|labuan|柔佛|吉打|吉兰丹|马六甲|森美兰|彭亨|槟城|霹雳|玻璃市|沙巴|砂拉越|雪兰莪|登嘉楼|吉隆坡|布城|纳闽/i;
 const clean = (s, n = 400) => String(s ?? "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 
 /** What the AI is asked after the first answer. It may only pick points and word questions. */
@@ -44,9 +45,11 @@ export function planFrom(reply, lang = "en", problem = "") {
   try { data = JSON.parse(String(reply).match(/\{[\s\S]*\}/)?.[0]); } catch { /* the fixed questions */ }
   // A point is left out only when the AI can show the visitor's own words for it. The detail and the budget always stay.
   const said = clean(problem, 600).toLowerCase(), known = (p) => { const w = clean(data?.known?.[p]).toLowerCase(); return ["where", "tried", "goal"].includes(p) && w.length > 1 && said.includes(w); };
+  // The state decides who is near, so the question about the place asks for it unless the visitor already said it.
+  const place = (q) => (/\bstates?\b|\bnegeri\b|州/i.test(q) || STATES.test(said) ? q : `${q} ${t.state}`);
   return POINTS.filter((p) => !known(p)).map((p) => {
     const q = p === "budget" ? "" : clean(data?.ask?.[p], 180);
-    return { point: p, text: q.length > 7 && !/https?:|www\.|@/i.test(q) ? q : t[p] };
+    return { point: p, text: q.length > 7 && !/https?:|www\.|@/i.test(q) ? (p === "where" ? place(q) : q) : t[p] };
   });
 }
 /** The finished question. The budget is last, on a line that the visitor pass knows and keeps here. */
