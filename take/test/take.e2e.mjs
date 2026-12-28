@@ -93,7 +93,7 @@ const scenes = [async () => { // the sample, with the free AI used up
 }, async () => { // over the bridge: what goes, who is found, and nobody is called before a press
   const page = await open({ uni: true }); await page.click('#ot-sample'); await page.waitForSelector('#ot-gate [data-d=allow]');
   ok(!page.uni.length && !page.asked && /Ask the University Agent/.test(await text(page, '#ot-gate')), 'the University Agent waits outside: nothing was asked of its website', page.uni.join());
-  const line = await page.inputValue('#ot-gate [data-key=problem]'); ok(await page.evaluate(() => { const i = document.querySelector('#ot-gate [data-key=problem]'); return i.scrollWidth <= i.clientWidth; }), 'the card shows all of the line that goes', line);
+  const line = await page.inputValue('#ot-gate [data-key=problem]'); ok(await page.evaluate(() => { const i = document.querySelector('#ot-gate [data-key=problem]'); return i.scrollWidth <= i.clientWidth && i.scrollHeight <= i.clientHeight; }), 'the card shows all of the line that goes', line);
   if (SHOTS) await page.screenshot({ path: SHOTS + '/take-gate.png' });
   await page.click('#ot-gate [data-d=allow]'); await page.waitForSelector('.ot-ask .main'); const who = await text(page, '#ot-experts');
   ok(page.asked.includes(line) && !/final test/i.test(page.asked) && page.uni.length > 0, 'the title crossed the bridge, the rest of the problem did not', page.asked);

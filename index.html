@@ -113,6 +113,8 @@ main{position:relative;z-index:1}
 .starting body::after{content:"Loading…";position:fixed;left:0;right:0;top:42%;text-align:center;color:var(--muted);font-size:14px;opacity:0;animation:starting .2s .5s forwards}
 @keyframes starting{to{opacity:1}}
 body:is([data-view=signin],[data-view=register]) :is(.mainnav,.top-actions,.role-pill){display:none}
+#top-signin{display:none;grid-column:3;justify-self:end}body[data-view=signin] #top-signin{display:inline-flex}
+@media (max-width:900px){body[data-view=signin] .topbar-in{padding-block:10px}}
 .dd-menu .dd-item{display:flex;flex-direction:column;padding:9px 12px;border-radius:7px;font-weight:600;font-size:13.5px;width:100%;background:none;border:0;text-align:left}
 .dd-menu .dd-item small{font-weight:400;color:var(--muted);font-size:12px}
 .dd-menu .dd-item:hover{background:var(--accent-soft)}
@@ -1994,26 +1996,25 @@ body[data-view=hall] .hall-portal:hover .hp-label{background:#2a3d27;border-colo
 body[data-view=hall] .hall-portal:focus-visible .hp-label,body[data-view=hall] .hall-announce button:focus-visible{outline:2px solid #bedb9f;outline-offset:3px}
 
 
-/* ---------- Front page: 3D bridge hero, role cards rise on scroll ---------- */
+/* ---------- Front page: 3D bridge hero, the ways through the platform (ways.js), sign in ---------- */
 #view-signin{padding:0}
-#view-signin .lp{position:relative;height:200vh}
-#view-signin .lp-st{position:sticky;top:68px;height:calc(100vh - 68px);overflow:hidden;background:radial-gradient(120% 70% at 50% 100%,#e2e1dd 0%,#f3f3f1 45%,#fff 75%)}
+#view-signin .lp{position:relative}
+#view-signin .lp-st{position:relative;height:calc(100vh - 68px);min-height:600px;overflow:hidden;background:radial-gradient(120% 70% at 50% 100%,#e2e1dd 0%,#f3f3f1 45%,#fff 75%)}
 #view-signin .lp-copy{position:relative;z-index:3;text-align:center;padding:clamp(22px,4.5vh,52px) 16px 0}
 #view-signin .lp-copy .hero-title{font-size:clamp(32px,4.3vw,60px);line-height:1.02;letter-spacing:-.045em}
 #view-signin .lp-copy .page-sub{margin:12px auto 0;max-width:46ch;color:#86867f}
 #lp-canvas{position:absolute;left:0;width:100%;z-index:2;pointer-events:none;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
-#view-signin .lp-cards{position:absolute;left:50%;bottom:clamp(14px,3vh,32px);width:min(900px,94vw);z-index:4;transform:translate(-50%,calc(100% + 60px));will-change:transform}
+#view-signin .lp-cards{width:min(900px,94vw);margin:0 auto;padding:48px 0 88px}
 #view-signin .role-card{min-height:0;gap:12px;padding:22px}
 #view-signin .role-card ul{padding:10px 12px}
 #view-signin .signin-note{margin-top:12px}
 .lp-cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#55554f;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:999px;padding:7px 14px;animation:lpbob 1.8s ease-in-out infinite}
 @keyframes lpbob{50%{transform:translate(-50%,5px)}}
-/* Phones: no rising cards (they ended on top of the headline); headline, bridge, then the sign-in cards in normal flow */
+/* Phones: headline, bridge, ways, sign in */
 @media (max-width:760px){
-  #view-signin .lp{height:auto}
-  #view-signin .lp-st{position:relative;top:0;height:auto;overflow:visible;padding-bottom:28px}
+  #view-signin .lp-st{height:auto;min-height:0;padding-bottom:8px}
   #lp-canvas{position:relative;display:block;height:clamp(190px,56vw,300px)}
-  #view-signin .lp-cards{position:relative;left:auto;bottom:auto;width:auto;margin:0 14px;transform:none!important}
+  #view-signin .lp-cards{width:auto;margin:0 14px;padding:28px 0 72px}
   .lp-cue{display:none}
   #view-signin .role-card ul{display:none}
 }
@@ -2109,12 +2110,12 @@ body[data-view=hall] .hall-portal:focus-visible .hp-label,body[data-view=hall] .
     <nav class="mainnav" aria-label="Main">
       <a href="#discover" data-nav="discover" data-role="student client admin">Discover</a>
       <a href="#bridge-inbox" data-nav="bridge-inbox" data-role="expert partner" hidden>Invitations</a>
+      <a href="#hall" data-nav="hall" data-role="student">Meetup Hall</a>
       <div class="nav-dd" data-role="student"><a href="#programs" data-nav="programs" aria-haspopup="true">My programs<svg class="i sm nav-chev" aria-hidden="true"><use href="#i-chev-down"/></svg></a>
         <div class="nav-menu" role="menu" aria-label="Browse programs"><button type="button" role="menuitem" data-nav-cat="Hackathon">Hackathons</button><button type="button" role="menuitem" data-nav-cat="Challenge">Challenges</button><button type="button" role="menuitem" data-nav-cat="Workshop">Workshops</button></div></div>
-      <a href="#archive" data-nav="archive" data-role="student">Archive</a>
       <a href="#planner" data-nav="planner" data-role="student">Planner</a>
       <a href="#leaderboard" data-nav="leaderboard" data-role="student">Leaderboard</a>
-      <a href="#hall" data-nav="hall" data-role="student">Meetup Hall</a>
+      <a href="#archive" data-nav="archive" data-role="student">Archive</a>
       <a href="#bridge-opps" data-nav="bridge-opps" data-role="student">Industry projects</a>
       <a href="#studio-plan" data-nav="studio-plan" data-role="client" hidden>Program plan</a>
       <a href="#studio-design" data-nav="studio-design" data-role="client" hidden>Design &amp; publish</a>
@@ -2122,6 +2123,7 @@ body[data-view=hall] .hall-portal:focus-visible .hp-label,body[data-view=hall] .
       <a href="#sponsors" data-nav="sponsors" data-role="admin" hidden>Sponsors</a>
       <a href="#bridge-admin" data-nav="bridge-admin" data-role="admin" hidden>Bridge admin</a>
     </nav>
+    <button class="btn light sm" type="button" id="top-signin">Sign in</button>
     <div class="top-actions">
       <button class="icon-btn" title="Share on LinkedIn" id="linkedin-btn" aria-label="Share on LinkedIn"><svg class="i"><use href="#i-linkedin"/></svg></button>
       <span class="vsep"></span>
@@ -2148,10 +2150,14 @@ body[data-view=hall] .hall-portal:focus-visible .hp-label,body[data-view=hall] .
         <div class="kicker">AI-powered challenge management</div>
         <h1 class="page-title hero-title"><span class="soft">A New Bridge</span><br>between Industry and Campus</h1>
         <p class="page-sub">Companies post real problems. AI finds the experts and students who can solve them.</p>
+        <div class="lp-who" id="lp-who" role="group" aria-label="What do you want to do?"></div>
       </div>
       <canvas id="lp-canvas" aria-label="A campus and a factory on two cliffs, joined by an arch bridge with students walking across"></canvas>
-      <div class="lp-cue" id="lp-cue">Scroll to sign in<svg class="i sm"><use href="#i-chev-down"/></svg></div>
-      <div class="lp-cards" id="lp-cards">
+      <button type="button" class="lp-cue" id="lp-cue">See how it works<svg class="i sm"><use href="#i-chev-down"/></svg></button>
+    </div>
+  </div>
+  <section class="ways" id="ways" aria-label="How it works for you"></section>
+  <div class="lp-cards" id="lp-cards">
     <div class="role-grid">
       <div class="role-card org signin-card">
         <div class="signin-top"><span class="role-ico"><svg class="i"><use href="#i-user"/></svg></span>
@@ -2164,8 +2170,6 @@ body[data-view=hall] .hall-portal:focus-visible .hp-label,body[data-view=hall] .
         <p class="signin-new">New here? Sign in the same way, then choose your role.</p>
         <div id="trial-slot"></div>
         <p class="signin-msg" id="signin-msg" role="status" aria-live="polite"></p>
-      </div>
-    </div>
       </div>
     </div>
   </div>
@@ -3020,7 +3024,7 @@ function groupNav(){
   if(!on){n.replaceChildren(...navFlat);return}
   navFlat=[...n.children];
   let last=$('a[data-nav="discover"]',n);
-  NAV_GROUPS.forEach(([name,pages],i)=>{
+  (window.IB?.trial?.kind==='organiser'?[...NAV_GROUPS].reverse():NAV_GROUPS).forEach(([name,pages],i)=>{   // an organiser came to run a hackathon
     const links=pages.map(v=>$(`a[data-nav="${v}"]`,n)).filter(a=>a&&!a.hidden);if(!links.length)return;
     const g=document.createElement('div');g.className='nav-dd nav-group';
     g.innerHTML=`<button type="button" aria-expanded="false" aria-controls="nav-g${i}">${name}<svg class="i sm nav-chev" aria-hidden="true"><use href="#i-chev-down"/></svg></button><div class="nav-menu" id="nav-g${i}"></div>`;
@@ -5466,10 +5470,10 @@ hydrateAvatars();renderCards();renderPlanner();renderModules();renderAssignState
 // after the scripts below: they add pages, and what a role loads
 document.addEventListener('DOMContentLoaded',startAuth);
 
-/* Front page: static render + looping walking-students layer; role cards rise with scroll */
+/* Front page: static render + looping walking-students layer */
 (function(){
-  const view=document.getElementById('view-signin'), lp=document.getElementById('lp'), st=document.getElementById('lp-st'), copy=document.getElementById('lp-copy');
-  const cv=document.getElementById('lp-canvas'), cx=cv.getContext('2d'), cards=document.getElementById('lp-cards'), cue=document.getElementById('lp-cue');
+  const view=document.getElementById('view-signin'), st=document.getElementById('lp-st'), copy=document.getElementById('lp-copy');
+  const cv=document.getElementById('lp-canvas'), cx=cv.getContext('2d');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PPN=96, PPB={x0:0.12182,y1:0.73806};
   const base=new Image(); base.decoding='async'; base.src='landing/base.webp';
@@ -5481,14 +5485,11 @@ document.addEventListener('DOMContentLoaded',startAuth);
     else { const top=copy.offsetTop+copy.offsetHeight+6; H=Math.max(200,st.clientHeight-top); cv.style.top=top+'px'; cv.style.height=H+'px'; }
     cv.width=cv.clientWidth*d; cv.height=H*d; cv._d=d; }
   addEventListener('resize',size); addEventListener('load',size); if(document.fonts) document.fonts.ready.then(size);
-  const ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x); let last=0, wasHidden=true;
+  let last=0, wasHidden=true;
   function tick(t){
     requestAnimationFrame(tick);
     if(view.hidden){ wasHidden=true; return; }
     if(wasHidden){ wasHidden=false; load(); size(); }
-    const r=lp.getBoundingClientRect(), p=Math.min(1,Math.max(0,-r.top/Math.max(1,lp.offsetHeight-st.clientHeight))), e=ss(p*1.25);
-    if(!phone.matches) cards.style.transform='translate(-50%,calc('+((1-e)*100).toFixed(2)+'% + '+((1-e)*60).toFixed(1)+'px))';
-    cue.style.opacity=(1-Math.min(1,p*4)).toFixed(2);
     const W=cv.clientWidth,H=cv.clientHeight,d=cv._d||1; cx.setTransform(d,0,0,d,0,0); cx.clearRect(0,0,W,H);
     if(!(base.complete&&base.naturalWidth)) return;
     const s=Math.min(W*1.02/1920,H/(1080*0.76)), w=1920*s, h=1080*s, x=(W-w)/2, y=-h*0.11;
@@ -5610,6 +5611,7 @@ document.addEventListener('DOMContentLoaded',startAuth);
 <script src="staff.js"></script>
 
 <script src="agents/launcher.js" defer></script>
+<script src="ways.js"></script>
 <script src="project.js"></script>
 <script src="organiser.js"></script>
 <script src="jira-bridge.js"></script>

@@ -8,8 +8,8 @@ import { refusePass, whatLeaves } from "./visitor-pass.js";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 // A long line gets a box of several rows, so that the visitor sees all of what is sent.
-const field = (v) => { const same = `data-key="${esc(v.key)}" maxlength="${v.maxLength}" autocomplete="off"`; return v.maxLength > 80
-  ? `<label class="long"><span>${esc(v.label)}</span><textarea ${same} rows="3">${esc(v.value)}</textarea></label>`
+const field = (v) => { const same = `data-key="${esc(v.key)}" maxlength="${v.maxLength}" autocomplete="off"`; return v.maxLength >= 80
+  ? `<label class="long"><span>${esc(v.label)}</span><textarea ${same} rows="${v.maxLength > 80 ? 3 : 2}">${esc(v.value)}</textarea></label>`
   : `<label><span>${esc(v.label)}</span><input ${same} value="${esc(v.value)}"${v.type === "integer" ? ' inputmode="numeric"' : ""} /></label>`; };
 
 /**

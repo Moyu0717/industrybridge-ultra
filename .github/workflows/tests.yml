@@ -99,7 +99,9 @@ jobs:
       - name: Signing in and registering, on a desktop and a phone (stand-in server)
         env:
           NODE_PATH: /tmp/pw/node_modules
-        run: node trial/test/register.e2e.mjs http://127.0.0.1:8099/
+        run: |
+          node trial/test/register.e2e.mjs http://127.0.0.1:8099/
+          node trial/test/ways.e2e.mjs http://127.0.0.1:8099/
       - name: Ask by phone on the website, and the phone page (stand-in AI and server)
         env:
           NODE_PATH: /tmp/pw/node_modules
