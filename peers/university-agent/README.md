@@ -15,9 +15,11 @@ shows what a university could publish itself: the same files, on the university'
 On a website with **another host name** than IndustryBridge (`moyu0717.github.io`). The browser runtime treats files from
 our own host as our own agents, so there would be no bridge, no pass and no trust check.
 
-The address is in `agents/links.json` and `agents/passes.json`: `https://ib-university-demo.github.io/university-agent/university_agent`.
+In industrybridge-ultra the address is in `agents/links.json` and `agents/passes.json`: `https://ib-university-demo.github.io/university-agent/university_agent`.
 That is a repository called `university-agent` with these files at the top and GitHub Pages turned on. Until it is
 online the trust check says that the site did not answer, and the agent waits outside.
+
+The source of these files is `peers/university-agent/` in [industrybridge-ultra](https://github.com/Moyu0717/industrybridge-ultra).
 
 Every change of these files makes the trust check red until the new files are reviewed and pinned (`docs/`, ib-trust).
 
