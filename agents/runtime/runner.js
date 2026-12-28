@@ -605,6 +605,13 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
         step -= 1;
         continue;
       }
+      // IndustryBridge change: a step that always follows another one ("ask_next" in the network file). A small model
+      // sometimes writes "I am looking for people now" and stops. Then code takes the step: our own next agent, once.
+      const [did, next] = res.toolCalls.length ? [] : Object.entries(network.config.ask_next || {}).find(([one, n]) => asked.has(one) && !asked.has(n.agent) && toolByName.has(n.agent)) || [];
+      if (next) {
+        const brief = messages.findLast((m) => m.role === "tool" && m.name === did)?.content || "";
+        res.toolCalls = [{ id: `next-${next.agent}`, type: "function", function: { name: next.agent, arguments: JSON.stringify({ [next.field]: `${ctx.question}\n\n${brief}`.slice(0, 3000) }) } }];
+      }
       if (res.toolCalls.length === 0) {
         finalText = res.content;
         break;
