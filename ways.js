@@ -22,7 +22,7 @@
         ['Event', 'Pick a hackathon or a real factory problem.'], ['Team', 'Find people in the Meetup Hall.'], ['Plan', 'Keep tasks and deadlines in one place.'], ['Entry', 'Hand it in and read what the judges say.'] ],
       head: 'Or go straight to a page', parts: [['Events', 'What you can join now.', '#discover'], ['Meetup Hall', 'Walk around and meet other students.', '#hall'], ['Planner', 'Your tasks and deadlines.', '#planner'], ['Past hackathons', 'Who won what, and who paid for it.', '#archive']] },
     organiser: { who: 'Organiser', say: 'I run a hackathon', title: 'From one line to a hackathon', go: ['Try it as an organiser', ''], steps: [
-        ['Idea', 'Write one line. AI plans the program.'], ['Design', 'Change it, add the dates, make a poster.'], ['Publish', 'Open it to students.'], ['Judging', 'Five AI judges debate. The last word is yours.'] ],
+        ['Idea', 'Write one line.'], ['Plan', 'AI plans the program. Change what you like.'], ['Design', 'Add the dates and make a poster.'], ['Publish', 'Open it to students.'], ['Judging', 'Five AI judges debate. The last word is yours.'] ],
       head: 'Or try one part', parts: [['Find sponsors', 'Who backed which event, and a board for your talks.', '#sponsors'], ['Ask the agents', 'Tell them your event. They name sponsors that fit.', 'agents/?replay=sponsors'], ['Jury panel', 'Ask the AI judges about an entry.', '#jury']] },
   };
   const css = `

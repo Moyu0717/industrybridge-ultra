@@ -36,6 +36,19 @@ const one = async ([k, u]) => {
   ok(name, trial ? at.tag.toLowerCase().includes(k) && (!view || at.view === view) : at.nav, JSON.stringify(at)); await v.done();
 };
 while (jobs.length) await Promise.all(jobs.splice(0, 4).map(one));
+// the logo leads to the first page of the side you are on, and never changes your role
+const HOMES = { company: ['challenges', 'client'], student: ['discover', 'student'], organiser: ['studio-plan', 'client'], expert: ['bridge-inbox', 'expert'], partner: ['bridge-inbox', 'partner'], mentor: ['mentor', 'mentor'], admin: ['bridge-admin', 'admin'] };
+// a hall with a bad network: nothing but this site answers, and no copy of the library is put in its place
+async function alone([k, [view, role]]) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }), page = await ctx.newPage(), errors = []; page.on('pageerror', e => errors.push(String(e)));
+  await ctx.route(u => u.origin !== new URL(BASE).origin, r => r.abort());
+  await page.goto(`${BASE}index.html?trial=${k}`); await page.waitForSelector('.tr-bar', { timeout: 20000 }).catch(() => {}); await page.waitForFunction(v => document.body.dataset.view === v, view, { timeout: 15000 }).catch(() => {});
+  await page.evaluate(h => { location.hash = h; }, ['expert', 'partner'].includes(k) ? 'my-agent' : 'discover'); await page.waitForTimeout(600);
+  await page.click('#brand'); await page.waitForTimeout(500);
+  const at = await page.evaluate(() => [document.body.dataset.view, role]);
+  ok(`${k}: opens without any other website, and the logo leads home`, at[0] === view && at[1] === role && !errors.length, [...at, ...errors].join()); await ctx.close();
+}
+const sides = Object.entries(HOMES); while (sides.length) await Promise.all(sides.splice(0, 4).map(alone));
 // the pages outside the site have one menu, in one order
 const menus = await Promise.all(['take/', 'agents/', 'phone/', 'agents/talk/', 'agents/steal/', 'agents/trust.html'].map(async f => { const v = await open(BASE + f); const m = await v.page.$$eval('.ib-whole a,.ib-parts a,.ib-safe a', l => l.map(a => a.textContent + ' ' + a.href)); await v.done(); return m.join('\n'); }));
 ok('one menu on every page', new Set(menus).size === 1 && menus[0].split('\n').length === 6, menus.join('\n\n'));

@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="bridge-pages.css">
 <style>
 .mkt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font:600 .74rem var(--f-m);color:var(--muted);margin-top:10px}
@@ -35,7 +35,7 @@
   <div class="skel" style="width:70%;height:34px"></div><div class="skel"></div><div class="skel" style="width:85%"></div>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="vendor/supabase-js-2.49.4.js"></script>
 <script src="supabase-config.js"></script>
 <script src="api.js"></script>
 <script src="trial.js"></script>

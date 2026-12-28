@@ -18,6 +18,7 @@
   const db = () => IB.api.client();
   const T = { cards: {}, managed: [], mgCur: null, lib: false, mentor: undefined, rv: 'events', runs: [], runFilter: { agent: '', status: '' }, roleQ: '' };
   window.IB.staff = T;
+  document.addEventListener('click', e => { const m = e.target.closest('[data-manage]'); if (m) T.mgCur = m.dataset.manage; });   // Manage programs opens on it
 
   // ---------- helpers ----------
   const nice = e => /row-level security|permission denied|42501/i.test(e.message + ' ' + (e.code || '')) ? 'you do not have access to do this. Ask an admin if you need it.' : e.message;

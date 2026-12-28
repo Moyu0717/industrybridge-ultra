@@ -18,7 +18,7 @@ document.documentElement.classList.add('starting');setTimeout(()=>document.docum
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: centred 1180px column under a black top bar on a warm stone ground; each screen is a <section class="view"> shown by the URL hash.
    One light look on purpose, matching the landing page: stone neutrals, ink-black actions, moss-green highlights. */
@@ -2107,7 +2107,7 @@ body[data-view=hall] .hall-portal:focus-visible .hp-label,body[data-view=hall] .
 <!-- ================= TOP BAR ================= -->
 <header class="topbar">
   <div class="wrap topbar-in">
-    <div class="brand-wrap"><a class="brand" href="#discover"><svg class="i"><use href="#i-bridge"/></svg>IndustryBridge</a><span class="role-pill student" id="role-pill">Student</span></div>
+    <div class="brand-wrap"><a class="brand" href="#signin" id="brand"><svg class="i"><use href="#i-bridge"/></svg>IndustryBridge</a><span class="role-pill student" id="role-pill">Student</span></div>
     <nav class="mainnav" aria-label="Main">
       <a href="#discover" data-nav="discover" data-role="student client admin">Discover</a>
       <a href="#bridge-inbox" data-nav="bridge-inbox" data-role="expert partner" hidden>Invitations</a>
@@ -2150,7 +2150,7 @@ body[data-view=hall] .hall-portal:focus-visible .hp-label,body[data-view=hall] .
       <div class="lp-copy" id="lp-copy">
         <div class="kicker">A new bridge between industry and campus</div>
         <h1 class="page-title hero-title"><span class="soft">Turn your problem</span><br>into a real solution</h1>
-        <p class="page-sub">Show us what is wrong. AI finds the right experts, calls them and helps you get a price.</p>
+        <p class="page-sub">Snap a photo. Find an expert. Let AI make the call, and decide on the price yourself.</p>
         <div class="lp-go"><a class="btn primary lg" href="take/">Try the full experience</a><button type="button" class="btn ghost lg" id="lp-roles">Choose your role</button></div>
       </div>
       <canvas id="lp-canvas" aria-label="A campus and a factory on two cliffs, joined by an arch bridge with students walking across"></canvas>
@@ -2847,7 +2847,7 @@ body[data-view=hall] .hall-portal:focus-visible .hp-label,body[data-view=hall] .
 </div>
 <div class="toast" id="toast" role="status"><svg class="i"><use href="#i-check-circle"/></svg><span></span></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="vendor/supabase-js-2.49.4.js"></script>
 <script src="supabase-config.js"></script>
 <script src="api.js"></script>
 <script src="trial.js"></script>
@@ -2952,6 +2952,8 @@ const VIEW_ROLES={discover:['student','client','admin','mentor'],event:['student
   'studio-plan':['client','admin'],'studio-design':['client','admin'],'studio-manage':['client','admin'],sponsors:['admin','client'],
   'bridge-inbox':['expert','partner'],'bridge-opps':['student'],'bridge-admin':['admin']};
 const HOME={client:'challenges',student:'discover',expert:'bridge-inbox',partner:'bridge-inbox',admin:'bridge-admin',mentor:'discover'};
+/* The logo leads to the first page of the side you are on. It must never change your role. */
+function brandHome(){const t=window.IB&&IB.trial;$('#brand').href='#'+(!role?'signin':t&&t.on?t.home:HOME[role])}
 function isOrg(){return role==='client'||role==='admin'}
 /* Mentors don't register teams: they see the event without the Register button */
 function isMentor(){return role==='mentor'}
@@ -3009,7 +3011,7 @@ function route(v=location.hash.slice(1)){
   // My programs opens on the list; buttons that name a workspace tab (data-set-tab="programs:…") open the workspace
   if(v==='programs'){showMP(mpPending?'ws':'home');mpPending=false}
   if(v==="hall"){setTB();if(prevV!=="hall")showHallLoader()}
-  closeDD();window.scrollTo(0,0);navIntoView();
+  brandHome();closeDD();window.scrollTo(0,0);navIntoView();
 }
 /* On a phone the menu is one swipeable row: keep the open page's item in sight */
 function navIntoView(){const n=$('.mainnav'),a=n&&$('.active',n);if(!a||n.scrollWidth<=n.clientWidth)return;const r=a.getBoundingClientRect(),b=n.getBoundingClientRect();n.scrollLeft+=r.left-b.left-(b.width-r.width)/2}
@@ -4022,7 +4024,7 @@ function renderEvent(){
   // XP + CTA
   const total=xp.reduce((a,r)=>a+r[1],0);
   let cta,note;
-  if(org){cta=p.id==='smart'?`<a class="btn primary" href="#studio-manage">Manage program ${I('arrow','sm')}</a>`:`<button class="btn primary" type="button" disabled>Students register here</button>`;note='You’re viewing this page as students see it.'}
+  if(org){const own=ME&&p.hostId===ME.id;cta=p.id==='smart'||own?`<a class="btn primary" href="#studio-manage"${own?` data-manage="${esc(p.dbId)}"`:''}>Manage program ${I('arrow','sm')}</a>`:`<button class="btn primary" type="button" disabled>Students register here</button>`;note=own?'This is your program. Students see a Register button here.':'You’re viewing this page as students see it.'}
   else if(isMentor()&&!ws){cta=`<button class="btn primary" type="button" disabled>Students register here</button>`;note='You’re viewing this as a mentor. Organisers invite mentors to a program.'}
   else if(ws){cta=p.status==='past'?`<button class="btn primary" type="button" data-toast="Recording opens in a new tab">Watch recording</button>`:p.status==='live'?`<button class="btn primary" type="button" data-toast="Joining the live session">Join now ${I('arrow','sm')}</button>`:`<button class="btn ${p.rsvp?'ghost':'primary'}" type="button" data-register="${p.id}">${p.rsvp?`${I('check','sm')} Seat saved`:`Save my seat ${I('arrow','sm')}`}</button>`;note=p.rsvp?'We’ll remind you an hour before it starts.':'Attend live to earn +50 XP.'}
   else if(p.status==='soon'){cta=`<button class="btn ${p.notify?'ghost':'primary'}" type="button" data-register="${p.id}">${p.notify?`${I('check','sm')} Reminder set`:`Remind me when it opens ${I('bell','sm')}`}</button>`;note=`Registration opens ${fmtDate(p.opensAt)}.`}

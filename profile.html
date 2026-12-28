@@ -6,7 +6,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Expert profile · IndustryBridge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="bridge-pages.css">
 <style>
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:14px}
@@ -20,7 +20,7 @@
 <body>
 <div class="top"><div class="in"><a class="brand" href="index.html">IndustryBridge</a><span class="tag">Expert Index</span></div></div>
 <main class="wrap" id="app" aria-live="polite"><div class="skel" style="width:60%;height:30px"></div><div class="skel"></div><div class="skel" style="width:80%"></div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="vendor/supabase-js-2.49.4.js"></script>
 <script src="supabase-config.js"></script>
 <script src="api.js"></script>
 <script src="trial.js"></script>

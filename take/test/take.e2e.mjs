@@ -77,7 +77,13 @@ const scenes = [async () => { // the sample, with the free AI used up
   ok(/^RM 38,000 in about 10 weeks \d:\d\d after the photo/.test(end) && /simple rules understood/.test(end) && /saved ones/.test(end), 'a price, the time it took, and what was saved or understood by rules', end);
   ok(await page.locator('.ot-steps .ok').count() === 6 && !page.other.length && !page.errors.length, 'all six steps are done, nobody else was contacted, no page errors', [...page.other, ...page.errors].join());
   if (SHOTS) await page.screenshot({ path: SHOTS + '/take-end.png' });
-  await page.click('.ot-price .yes'); ok(/You accepted/.test(await text(page, '#ot-end')), 'a person has the last word'); await page.click('.ot-price .main'); ok(await page.isVisible('#ot-start') && /Nobody is calling/.test(await text(page, '#ot-phone')), 'another photo starts clean'); await page.close();
+  await page.click('.ot-price .yes'); ok(/You accepted/.test(await text(page, '#ot-end')), 'a person has the last word'); 
+  const card = await text(page, '.ot-done'); ok(/Project agreed .*Expert Dr. Lim Shu Fen \(demo\) Price RM 38,000 Time About 10 weeks Status Ready to start/.test(card) && /A demo/.test(card), 'a card says what was agreed, and that it is a demo', card);
+  const [file] = await Promise.all([page.waitForEvent('download'), page.click('.ot-done .save')]), saved = fs.readFileSync(await file.path(), 'utf8');
+  ok(/RM 38,000 in about 10 weeks/.test(saved) && /Azman Real/.test(saved) && /Made up for this demo/.test(saved) && /You accepted/.test(saved) && !/undefined|null/.test(saved), 'the summary can be taken along', saved);
+  ok(await page.getAttribute('.ot-done a.main', 'href') === '../index.html?trial=company#challenges', 'and the work goes on in the company workspace');
+  if (SHOTS) await page.screenshot({ path: SHOTS + '/take-done.png' });
+  await page.click('.ot-done .again'); ok(await page.isVisible('#ot-start') && /Nobody is calling/.test(await text(page, '#ot-phone')), 'another photo starts clean'); await page.close();
 }, async () => { // a photo of the visitor's own, with a working AI, on a phone
   let callers = 0; const page = await open({ size: [375, 780], experts: [REAL], ai: kind => ({ look: { usable: true, why_not: '', seen: ['A pump', 'Water under it <img src=x onerror=window.bad=1>'], unsure: [], private_things: false }, write: { title: 'A pump leaks', sentences: ['Water stands under the pump.', 'It belongs to Bigfoot.'], questions: ['Since when?'] },
     check: { wrong: [{ n: 2, why: 'not in the photo' }] }, brief: { spoken: 'A pump in a factory leaks, and water stands on the floor under it all day.' }, checker: { said_price: true, agreed: true }, notes: { note: 'They can start soon.' },

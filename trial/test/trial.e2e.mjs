@@ -183,6 +183,7 @@ if (LIVE) {
   await page.click('#publish-btn'); await page.click('#og-publish');
   await page.waitForSelector(`#ev-hero >> text=${title}`, { timeout: 15000 });
   ok('organiser: publishing opens the public page of the program', /UTeM, Melaka/.test(await page.textContent('#ev-hero')));
+  await page.click('#ev-xp [data-manage]'); ok('organiser: and from there back to managing it', await page.waitForSelector(`#mg-db h1:has-text("${title}")`, { timeout: 8000 }).then(() => true, () => false));
   await v.go('studio-manage', `#mg-db h1:has-text("${title}")`);
   ok('organiser: Manage programs shows it as open', /open/i.test(await page.textContent('#mg-db .title-tags')));
   await page.click('[data-mg-tab=learning]'); await page.click('[data-learn=res]'); await page.fill('#ln-title', 'Canteen waste numbers'); await page.fill('#ln-url', 'javascript:alert(1)'); await page.click('#ln-form [type=submit]');

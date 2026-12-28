@@ -66,7 +66,7 @@
   }
   const kind = PEOPLE[kv.get(KEY)] ? kv.get(KEY) : null;
   window.IB = window.IB || {};
-  const trial = IB.trial = { on: !!kind, kind, start, stop, ready: null };
+  const trial = IB.trial = { on: !!kind, kind, home: kind ? PEOPLE[kind].home : null, start, stop, ready: null };
 
   /* ---------------- the sample answers instead of the server ---------------- */
   if (kind) {

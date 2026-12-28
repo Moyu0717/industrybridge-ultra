@@ -135,23 +135,34 @@ async function start(image, hint, clip = false) {
   ears();
   const mine = run = { took: {}, at: '', since: 0, t0: performance.now(), over: false, saved: false, rules: false };
   $('#ot-start').hidden = true; $('#ot-film').hidden = false; $('#ot-end').replaceChildren(); $('#ot-experts').hidden = $('#ot-gate').hidden = true; $('.ot-words').replaceChildren(); $('.ot-pic img').src = image; rest();
-  main.classList.add('busy'); scrollTo(0, 0); step('photo');
+  main.classList.add('busy'); scrollTo(0, 0); step('photo'); let problem = null, asked = null;
   const tick = setInterval(() => { $('#ot-clock').textContent = clockText(performance.now() - mine.t0); }, 250); $('#ot-clock').textContent = '0:00';
   let error = '', facts = null;
   try {
     doing('Looking at the photo');
     const d = await read(image, hint, clip, p => { if (p.seen) { step('problem'); $('.ot-words').innerHTML = `<ul class="ot-seen">${p.seen.seen.map((s, i) => `<li style="--i:${i}">${esc(s)}</li>`).join('')}</ul>`; doing('Writing down the problem'); } if (p.draft) { showProblem(p.draft); doing('Comparing every line with the photo'); } });
-    showProblem(d, true); step('bridge');
+    problem = d; showProblem(d, true); step('bridge');
     const ours = findExperts(d).catch(e => { console.warn('experts', e); return []; });   // our own list, asked at the same time
     const uni = await crossBridge(d); step('expert');
-    const found = await ours, chosen = choose(found, uni.people);
+    const found = await ours, chosen = asked = choose(found, uni.people);
     showExperts(chosen, [!uni.people.length && NO_VISIT[uni.state], !found.length && 'The expert search did not answer, so a made-up expert takes the call.'].filter(Boolean).join(' '));
     if (await mayCall(chosen.callee)) { step('call'); facts = await call(d, chosen.callee); } else { step('price'); facts = { status: 'off', result: {} }; }
   } catch (e) { error = e.message; }
   clearInterval(tick); const total = performance.now() - mine.t0; $('#ot-clock').textContent = clockText(total); mine.over = true; main.classList.remove('busy');
-  paintEnd({ error, facts, total });
+  paintEnd({ error, facts, total, problem, asked });
 }
-function paintEnd({ error, facts, total }) {
+/** What the visitor takes along: a page of plain text, made here. Nothing is sent. */
+function summary({ problem, asked, said, accepted }) {
+  const by = asked ? asked.callee : null, line = x => x.papers ? `${plain(x.name)}, ${x.university || ''}\n    ${x.papers[0].title}${x.papers[0].year ? ` (${x.papers[0].year})` : ''}${x.papers[0].doi ? `\n    ${x.papers[0].doi}` : ''}` : `${plain(x.name)}, ${x.university || ''}${x === by ? '\n    Made up for this demo. Took the call.' : ''}`;
+  const part = (t, l) => l.length ? `${t.toUpperCase()}\n${l.map(x => `  - ${x}`).join('\n')}\n` : '';
+  return [`IndustryBridge: ${problem.title}`, new Date().toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short' }), 'A demo. The expert is made up and nothing here is a contract.\n',
+    part('The problem', problem.sentences), part('What an expert will ask', problem.questions || []), part('Who could solve it', asked ? asked.rows.map(line) : []), part('The call', said),
+    part('Next', accepted ? ['You accepted. On the platform the expert hears it and the project starts.'] : ['Nothing is agreed yet. A person decides.'])].join('\n');
+}
+function download(text) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/plain;charset=utf-8' })); a.download = 'industrybridge-summary.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function paintEnd({ error, facts, total, problem, asked }) {
   const el = $('#ot-end'), r = facts?.result || {}, priced = r.outcome === 'offer' && r.price_rm;
   const lines = facts?.status === 'off' ? ['Nobody was called'] : facts ? resultLines(r, facts.status).slice(priced ? 1 : 0) : [];
   main.dataset.now = 'end'; $('#ot-steps li[aria-current]')?.classList.replace('on', priced || r.outcome === 'referral' ? 'ok' : 'no'); doing('');
@@ -159,12 +170,21 @@ function paintEnd({ error, facts, total }) {
   $('h2', el).textContent = priced ? `RM ${Number(r.price_rm).toLocaleString('en-US')}${r.weeks ? ` in about ${r.weeks} weeks` : ''}` : error ? 'It stopped here' : lines.shift() || 'No price this time';
   $('p', el).textContent = error || (priced ? `${clockText(total)} after the photo. Nothing is binding until a person accepts it.` : `${clockText(total)} after the photo.`);
   $('ul', el).innerHTML = lines.map(l => `<li>${esc(l)}</li>`).join('');
+  const said = [$('h2', el).textContent, ...lines]; let accepted = false;
+  if (facts) { const b = document.createElement('button'); b.type = 'button'; b.className = 'save'; b.textContent = 'Download summary'; b.onclick = () => download(summary({ problem, asked, said, accepted })); $('.ot-go', el).append(b); }
   const how = [run.saved && `The answers about the sample photo are saved ones. ${facts?.status === 'off' ? 'The search was' : 'The search and the call were'} live.`, run.rules && 'The free AI was busy during the call, so simple rules understood your answers.'].filter(Boolean).join(' ');
   if (how) $('ul', el).insertAdjacentHTML('afterend', `<p class="ot-small">${how}</p>`);
   // the last step is a person's: nothing goes on without this press
   if (priced || r.outcome === 'referral') {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'yes'; b.textContent = priced ? 'Accept this price' : 'Ask for the introduction';
-    b.onclick = () => { const p = document.createElement('p'); p.className = 'ot-agreed'; p.setAttribute('role', 'status'); p.textContent = priced ? 'You accepted. On the platform the expert hears it now, and the project starts.' : 'You said yes. On the platform the expert is asked to introduce you now.'; b.replaceWith(p); };
+b.onclick = () => {
+      accepted = true; const c = document.createElement('div'), row = (k, v) => v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : ''; c.className = 'ot-done'; c.tabIndex = -1; c.setAttribute('role', 'status');
+      c.innerHTML = `<h2>${priced ? 'Project agreed' : 'Introduction asked for'}</h2><p>${esc(problem.title)}</p><dl>${row('Expert', `${plain(asked.callee.name)} (demo)`)}${priced ? row('Price', `RM ${Number(r.price_rm).toLocaleString('en-US')}`) + row('Time', r.weeks && `About ${r.weeks} weeks`) : ''}${row('Status', priced ? 'Ready to start' : 'Waiting for the colleague')}</dl>
+        <p class="ot-small">${priced ? 'You accepted. A demo: no real expert is waiting. On the platform the expert hears it now, and the project starts.' : 'You said yes. A demo: nobody is contacted. On the platform the expert is asked to introduce you now.'}</p><div class="ot-go"></div>`;
+      const go = $('.ot-go', c), next = document.createElement('a'); next.className = 'main'; next.href = '../index.html?trial=company#challenges'; next.textContent = 'See what a company does next';
+      go.append(next, ...el.querySelectorAll('.save, button.main')); $('button.main', go).className = 'again';
+      go.insertAdjacentHTML('afterend', '<p class="ot-small">It opens another sample problem, with bids to compare, a grant to look for and a project to run.</p>'); el.replaceChildren(c); c.focus({ preventScroll: true }); c.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+    };
     $('.ot-go', el).prepend(b);
   }
   $('button.main', el).onclick = () => { $('#ot-film').hidden = true; $('#ot-start').hidden = false; main.dataset.now = 'start'; rest(); };

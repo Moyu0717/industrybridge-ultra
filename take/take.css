@@ -85,3 +85,11 @@ body{background:#efe2c0}
 #ot-gate .ns-pass-rows dt:first-child{display:none}#ot-gate .ns-pass-rows dd:nth-child(2){grid-column:1/-1;grid-template-columns:1fr 1fr;gap:8px 10px}
 #ot-gate .ns-pass-rows dd:nth-child(2) label{grid-template-columns:minmax(0,1fr);gap:3px;align-content:start}#ot-gate .ns-pass-rows dd:nth-child(2) :is(label:first-child,small){grid-column:1/-1}#ot-gate .ns-pass-rows dd:nth-child(2) .ns-pass-why:empty{display:none}
 #ot-experts a{color:var(--moss-deep)}#ot-experts i{font-style:normal}#ot-experts h2+.ot-small{margin:0 0 6px}#ot-experts ol+.ot-small{margin:12px 0 0}
+/* the project card, after the visitor has accepted */
+.ot-done{margin-bottom:18px;padding:26px 28px;border-radius:14px;background:#f1f8e6;border:2px solid #4d7a2a;color:#142008;outline:0}
+.ot-done h2{display:flex;align-items:center;gap:12px;font:600 32px/1.1 var(--font-display);letter-spacing:-.03em;margin:0 0 6px}
+.ot-done h2::before{content:"";flex:none;width:32px;height:32px;border-radius:50%;background:#4d7a2a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 16.5l5 5 9-11'/%3E%3C/svg%3E")}
+.ot-done p{margin:0;font-size:17px}.ot-done .ot-small{margin-top:12px;font-size:13.5px;color:#46523a}
+.ot-done dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin:18px 0 0}.ot-done dt{font-size:13px;color:#46523a}.ot-done dd{margin:2px 0 0;font-weight:600;font-size:17px}
+.ot-go a.main{min-height:52px;padding:0 24px;display:inline-flex;align-items:center;border-radius:12px;font:600 16px/1 var(--font-body);text-decoration:none}
+.ot-price .save{background:transparent;color:inherit;border-color:currentColor}
