@@ -133,6 +133,7 @@ jobs:
           node agents/test/hostile.e2e.mjs http://127.0.0.1:8099/agents/
           node agents/test/panel.e2e.mjs http://127.0.0.1:8099/agents/
           node agents/test/university.e2e.mjs http://127.0.0.1:8099/agents/
+          node agents/test/guide.e2e.mjs http://127.0.0.1:8099/agents/
           node agents/test/spec.e2e.mjs http://127.0.0.1:8099/agents/
           node agents/test/demo-marks.test.mjs
           node agents/test/no-answer.test.mjs

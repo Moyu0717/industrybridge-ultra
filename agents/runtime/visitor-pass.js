@@ -68,8 +68,12 @@ function topicOnly(question, publicWords) {
   return (w) => !/^[\d.,]+[km]?$/.test(w) && (firm.has(w) ? words.has(w) && (publicWords.has(w) || small.has(w)) : words.has(w) || publicWords.has(w));
 }
 
+// guide.js writes the budget last, after this word. All that follows stays here, also an amount written in words.
+const BUDGET = /(?:\b(?:budget|bajet)|预算)\s*[:：][\s\S]*$/i;
+
 /** The values that may leave: from what the agent proposed, only words of the current question or public words. */
 export function fillPass(pass, args, question) {
+  question = String(question ?? "").replace(BUDGET, " ");
   const asked = wordsOf(withoutPrivate(question)), numbers = new Set(numbersOf(withoutPrivate(question).replace(MONEY, " ")));
   let left = false;
   // The line without which a visit makes no sense. When less than half of what our own agent wrote may

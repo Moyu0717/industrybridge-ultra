@@ -88,6 +88,7 @@ a{color:var(--moss-deep)}
 .ib-welcome{margin:auto 0;padding:10px 0 26px}
 .ib-welcome h1{font:600 clamp(28px,3.4vw,42px)/1.08 var(--font-display);letter-spacing:-.035em;margin:0 0 12px;text-wrap:balance}
 .ib-welcome>p{margin:0 0 24px;color:var(--body-2);max-width:56ch}
+.ib-guide{min-height:44px;margin:0 0 14px;font:600 15px/1.3 var(--font-body);color:#fff;background:var(--moss-deep);border:0;border-radius:999px;padding:9px 18px;cursor:pointer}
 .ib-asks{display:grid;gap:10px}
 .ib-ask{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-2);
   border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .15s,transform .15s}
@@ -209,6 +210,7 @@ a{color:var(--moss-deep)}
 .ib-work[data-view="cafe"] .ib-welcome{margin:0;padding:0}
 .ib-work[data-view="cafe"] .ib-welcome h1{font:600 clamp(18px,calc(var(--px)*8px),25px)/1.2 var(--font-pixel);letter-spacing:0;color:#a6e86b;margin:0 0 3px}
 .ib-work[data-view="cafe"] .ib-welcome>p{margin:0 0 7px;font-size:13px;line-height:1.4;color:#cfd8c4;max-width:none}
+.ib-work[data-view="cafe"] .ib-guide{min-height:32px;margin:0 0 7px;padding:5px 14px;font-size:13.5px;background:#a6e86b;color:#142008}
 .ib-work[data-view="cafe"] .ib-asks{gap:0}
 .ib-work[data-view="cafe"] .ib-ask{background:none;border:0;border-top:1px dashed #5b6c60;border-radius:0;padding:7px 2px;gap:10px;grid-template-columns:76px minmax(0,1fr) 16px;font-size:14px;line-height:1.35;color:#fff8e6}
 .ib-work[data-view="cafe"] .ib-ask:hover{background:#2c3d35;transform:none}

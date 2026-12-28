@@ -10,6 +10,7 @@ Page: https://moyu0717.github.io/industrybridge-ultra/agents/. Network URL for o
 | `links.json` | named peers: `sponsors` → the Sponsor Scout network on a second site (`peers/sponsor-scout/`, M27). The visitor approves the site before it is contacted. |
 | `../peers/university-agent/` | the University Agent, slot `university`: for a company's problem the concierge asks it together with the matchmaker |
 | `proof.js`, `runtime/found.js` | the cards under an answer: the researchers it names and the papers they were found by, taken from the search result and not from the AI model's text |
+| `guide.js` | "Let our agent ask you": the Scoper asks one thing at a time, spoken or written, and code makes the finished question. The budget stays here |
 | `settings.html` | AI model settings (BYOK): use the free site router, or save your own provider key in this browser only |
 | `spec-checks.html` | shows the 8.6 spec checks one by one, with the free mock router and test networks in `spec-checks/` |
 | `actions.js` | registered site actions (writes): create_challenge_draft, start_challenge_brief, find_candidates, invite_candidates, register_for_program, join_team_forming. Agents only propose them; the runtime shows the arguments and the visitor confirms. They use the visitor's own login, so RLS decides again. |

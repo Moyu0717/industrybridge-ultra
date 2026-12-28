@@ -10,6 +10,7 @@ import { mountAgentCafe } from "./agent-cafe.js";
 import { mountAgentPanel } from "./agent-panel.js";
 import { panelAgents, stepsFromTrace } from "./agent-steps.js";
 import { AgentSwitch, peerKey } from "./runtime/agent-switch.js";
+import { mountGuide } from "./guide.js";
 import { peopleIn, proofCards } from "./proof.js";
 import { receiptsFrom, showReceipt } from "./receipt.js";
 
@@ -161,6 +162,7 @@ async function start() {
   welcome.className = "ib-welcome"; welcome.dataset.welcome = "true";
   welcome.innerHTML = `<h1>Bring a problem. The agents find who can solve it.</h1>
     <p>Four agents work here in your browser, and two more live on other websites. No key needed, and they ask before they contact anyone.</p>
+    <button type="button" class="ib-guide">Not sure what to write? Let our agent ask you</button>
     <div class="ib-asks">${ASKS.map((a, i) => `<button type="button" class="ib-ask" data-ask="${i}"><em>${a.who}</em><span>${a.text}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`).join("")}</div>
     <p class="ib-replays" hidden></p>`;
   msgs.append(welcome);
@@ -203,6 +205,12 @@ async function start() {
   }
   send.addEventListener("click", beforeSend, true);
   app.addEventListener("keydown", (e) => { if (e.target === input && e.key === "Enter" && !e.isComposing) beforeSend(); }, true);
+  const guide = mountGuide({ art, send: run, ask: async (messages) => { // the free router, or the visitor's own provider and key
+    const r = await fetch(`${ownKey ? own.router.replace(/\/$/, "") : ROUTER}/chat/completions`, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${ownKey ? own.key : SITE_TOKEN}` }, signal: AbortSignal.timeout(9000),
+      body: JSON.stringify({ model: ownKey ? own.model : "ib-agent", messages, temperature: 0.2, max_tokens: 900, stream: false }) });
+    return r.ok ? (await r.json()).choices?.[0]?.message?.content || "" : "";
+  } });
+  welcome.querySelector(".ib-guide").addEventListener("click", () => guide.open());
   welcome.addEventListener("click", (e) => { const b = e.target.closest("[data-ask]"); if (b) run(ASKS[b.dataset.ask].text); });
   $("#ns-newchat").addEventListener("click", () => { stopReplay(); msgs.querySelectorAll(".ib-slip,.ib-proof").forEach((n) => n.remove()); gate.replaceChildren(); seats.clear(); quiet(); paintBoard(); });
 
