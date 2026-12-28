@@ -12,14 +12,16 @@ export interface Researcher { name: string; university: string; state: string | 
 interface Person { key: string; name: string; university: string }
 interface Work extends Omit<Paper, 'role'> { fit: number; people: (Person & { role: string })[] }
 
-// Where a university is. Only for "near you first": a university that is not in this list is still found.
+// Where a university is. Only for "near you first": one that is not in this list, or that has large campuses in several
+// states (Multimedia University, UiTM), is still found and has no state.
 const STATES: [RegExp, string][] = [
-  [/teknikal malaysia melaka|\butem\b|multimedia university/i, 'Melaka'], [/teknologi malaysia|\butm\b|tun hussein onn/i, 'Johor'],
-  [/sains malaysia/i, 'Penang'], [/malaysia perlis/i, 'Perlis'], [/utara malaysia/i, 'Kedah'], [/teknologi petronas|sultan azlan shah|tunku abdul rahman|pendidikan sultan idris/i, 'Perak'],
+  [/sungai long/i, 'Selangor'],
+  [/teknikal malaysia melaka|\butem\b/i, 'Melaka'], [/teknologi malaysia|university of technology malaysia|\butm\b|tun hussein onn/i, 'Johor'],
+  [/sains malaysia/i, 'Penang'], [/malaysia perlis/i, 'Perlis'], [/utara malaysia/i, 'Kedah'], [/teknologi petronas|sultan azlan shah|universiti tunku abdul rahman|pendidikan sultan idris/i, 'Perak'],
   [/malaysia pahang|al-sultan abdullah/i, 'Pahang'], [/malaysia terengganu|sultan zainal abidin/i, 'Terengganu'], [/malaysia kelantan/i, 'Kelantan'],
-  [/malaysia sabah/i, 'Sabah'], [/malaysia sarawak|curtin university malaysia|swinburne.*sarawak/i, 'Sarawak'], [/sains islam malaysia/i, 'Negeri Sembilan'],
-  [/universiti malaya\b|university of malaya|\bucsi\b/i, 'Kuala Lumpur'],
-  [/kebangsaan malaysia|national university of malaysia|putra malaysia|teknologi mara|tenaga nasional|monash university malaysia|sunway|taylor'?s|islamic university malaysia/i, 'Selangor'],
+  [/malaysia sabah/i, 'Sabah'], [/malaysia sarawak|technology sarawak|curtin university malaysia|swinburne.*sarawak/i, 'Sarawak'], [/sains islam malaysia|\binti international/i, 'Negeri Sembilan'],
+  [/universiti malaya\b|university of malaya|\bucsi\b|tunku abdul rahman university of management/i, 'Kuala Lumpur'],
+  [/kebangsaan malaysia|national university of malaysia|putra malaysia|tenaga nasional|nottingham malaysia|segi university|monash university malaysia|sunway|taylor'?s|islamic university malaysia/i, 'Selangor'],
 ];
 export const stateOf = (university: string) => STATES.find(([re]) => re.test(university))?.[1] ?? null;
 
@@ -33,6 +35,8 @@ export function fitOf(words: string[], text: string) {
   const t = topicWords(text).map(stem);
   return words.length ? words.filter((w) => { const s = stem(w); return t.some((x) => x === s || (s.length > 3 && x.startsWith(s))); }).length / words.length : 0;
 }
+/** "SITI CONTOH" -> "Siti Contoh": some records have names in capitals only. */
+const nameOf = (s: unknown) => { const n = plain(s); return n === n.toUpperCase() ? n.toLowerCase().replace(/(?<![\p{L}\p{M}'’])\p{L}/gu, (c) => c.toUpperCase()) : n; };
 const keyOf = (name: string) => name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const roleOf = (i: number, n: number) => (i === 0 ? 'first author' : i === n - 1 ? 'last author' : 'co-author');
 const SCHOOL = /\b(?:universit|college|institut|polytechnic|politeknik)/i;
@@ -64,7 +68,7 @@ async function openAlex(ctx: ToolCtx, words: string[], from: number): Promise<Wo
       fit: Math.max(0.5, fitOf(words, plain(w.display_name))),
       people: all.flatMap((a: Any, i: number) => {
         const at = (a.institutions ?? []).find((x: Any) => x.country_code === 'MY' && (x.type === 'education' || SCHOOL.test(x.display_name ?? '')));
-        return at && a.author?.display_name ? [{ key: a.author.id ?? keyOf(a.author.display_name), name: plain(a.author.display_name), university: plain(at.display_name), role: roleOf(i, all.length) }] : [];
+        return at && a.author?.display_name ? [{ key: a.author.id ?? keyOf(a.author.display_name), name: nameOf(a.author.display_name), university: plain(at.display_name), role: roleOf(i, all.length) }] : [];
       }),
     };
   });
@@ -91,7 +95,7 @@ async function crossref(ctx: ToolCtx, words: string[], from: number): Promise<Wo
       title, year: w.issued?.['date-parts']?.[0]?.[0] ?? null, citations: w['is-referenced-by-count'] ?? 0, venue: plain(w['container-title']?.[0]) || null,
       doi: w.DOI ? `https://doi.org/${w.DOI}` : null, fit: fitOf(words, `${title} ${plain(w.abstract)}`),
       people: all.flatMap((a: Any, i: number) => {
-        const at = (a.affiliation ?? []).map((x: Any) => universityIn(x.name)).find(Boolean), name = plain(`${a.given ?? ''} ${a.family ?? ''}`);
+        const at = (a.affiliation ?? []).map((x: Any) => universityIn(x.name)).find(Boolean), name = nameOf(`${a.given ?? ''} ${a.family ?? ''}`);
         return at && name ? [{ key: keyOf(name), name, university: at, role: roleOf(i, all.length) }] : [];
       }),
     };
@@ -111,8 +115,12 @@ export function byPerson(works: Work[], { near = '', limit = 5, year = new Date(
     }
   }
   const here = near.trim().toLowerCase(), same = (s: string | null) => !!here && !!s && (s.toLowerCase() === here || (/^(pulau pinang|penang)$/.test(here) && s === 'Penang') || (here === 'malacca' && s === 'Melaka'));
-  return [...people.values()].map((p) => ({ p, state: stateOf(p.university) }))
-    .map((x) => ({ ...x, score: x.p.score + (same(x.state) ? 0.75 : 0) })).sort((a, b) => b.score - a.score).slice(0, limit)
+  const ranked = [...people.values()].map((p) => ({ p, state: stateOf(p.university) }))
+    .map((x) => ({ ...x, score: x.p.score + (same(x.state) ? 0.75 : 0) })).sort((a, b) => b.score - a.score);
+  // Different papers first: two authors of one paper are one piece of evidence.
+  const first: typeof ranked = [], second: typeof ranked = [], used = new Set<string>();
+  for (const x of ranked) { const fresh = x.p.works.some((w) => !used.has(w.title)); (fresh ? first : second).push(x); for (const w of x.p.works) used.add(w.title); }
+  return [...first, ...second].slice(0, limit)
     .map(({ p, state }) => ({
       name: p.name, university: p.university, state, fitting_papers: p.works.length,
       papers: p.works.sort((a, b) => b.fit - a.fit || (b.year ?? 0) - (a.year ?? 0)).slice(0, 2).map(({ title, year, citations, venue, doi, role }) => ({ title: title.slice(0, 220), year, citations, venue, doi, role })),

@@ -427,7 +427,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
     if (ctx.agentSwitch?.isOff(peerKey(entry.url))) { stayedOut(ctx.composition, ctx.agentLabel?.(peerKey(entry.url)) || entry.label || host, "off"); return offMessage(entry.label || host); }
     const outside = requiresThirdPartyApproval(entry.url, ctx.baseOrigin);
     const pass = outside ? passFor(ctx.passes, entry.url) : null;
-    const gate = pass ? { ...fillPass(pass, args, ctx.question), question: ctx.question, uses: passUses(pass), files: null } : null;
+    const gate = pass ? { ...fillPass(pass, args, ctx.question), question: ctx.question, required: pass.required || "", uses: passUses(pass), files: null } : null;
     if (pass) {
       const visits = ctx.composition.visits ||= new Map(), n = visits.get(entry.url) || 0;
       if (n >= pass.per_question) ctx.trace.note("pass_refused", { parent: parentSpan, origin: ctx.displayOrigin, peerOrigin: host, peerUrl: entry.url, what: "again", reason: "one question, one visit" });

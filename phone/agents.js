@@ -1833,20 +1833,21 @@ function viaRpc(fn, map = {}) {
 
 // supabase/functions/_shared/mcp/researchers.ts
 var STATES = [
-  [/teknikal malaysia melaka|\butem\b|multimedia university/i, "Melaka"],
-  [/teknologi malaysia|\butm\b|tun hussein onn/i, "Johor"],
+  [/sungai long/i, "Selangor"],
+  [/teknikal malaysia melaka|\butem\b/i, "Melaka"],
+  [/teknologi malaysia|university of technology malaysia|\butm\b|tun hussein onn/i, "Johor"],
   [/sains malaysia/i, "Penang"],
   [/malaysia perlis/i, "Perlis"],
   [/utara malaysia/i, "Kedah"],
-  [/teknologi petronas|sultan azlan shah|tunku abdul rahman|pendidikan sultan idris/i, "Perak"],
+  [/teknologi petronas|sultan azlan shah|universiti tunku abdul rahman|pendidikan sultan idris/i, "Perak"],
   [/malaysia pahang|al-sultan abdullah/i, "Pahang"],
   [/malaysia terengganu|sultan zainal abidin/i, "Terengganu"],
   [/malaysia kelantan/i, "Kelantan"],
   [/malaysia sabah/i, "Sabah"],
-  [/malaysia sarawak|curtin university malaysia|swinburne.*sarawak/i, "Sarawak"],
-  [/sains islam malaysia/i, "Negeri Sembilan"],
-  [/universiti malaya\b|university of malaya|\bucsi\b/i, "Kuala Lumpur"],
-  [/kebangsaan malaysia|national university of malaysia|putra malaysia|teknologi mara|tenaga nasional|monash university malaysia|sunway|taylor'?s|islamic university malaysia/i, "Selangor"]
+  [/malaysia sarawak|technology sarawak|curtin university malaysia|swinburne.*sarawak/i, "Sarawak"],
+  [/sains islam malaysia|\binti international/i, "Negeri Sembilan"],
+  [/universiti malaya\b|university of malaya|\bucsi\b|tunku abdul rahman university of management/i, "Kuala Lumpur"],
+  [/kebangsaan malaysia|national university of malaysia|putra malaysia|tenaga nasional|nottingham malaysia|segi university|monash university malaysia|sunway|taylor'?s|islamic university malaysia/i, "Selangor"]
 ];
 var stateOf = (university) => STATES.find(([re]) => re.test(university))?.[1] ?? null;
 var SMALL = new Set("a an and the of for in on with to from by at or our we using use based need help find who can system systems method study approach".split(" "));
@@ -1860,6 +1861,10 @@ function fitOf(words, text) {
     return t.some((x) => x === s || s.length > 3 && x.startsWith(s));
   }).length / words.length : 0;
 }
+var nameOf = (s) => {
+  const n = plain(s);
+  return n === n.toUpperCase() ? n.toLowerCase().replace(/(?<![\p{L}\p{M}'’])\p{L}/gu, (c) => c.toUpperCase()) : n;
+};
 var keyOf = (name) => name.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 var roleOf = (i, n) => i === 0 ? "first author" : i === n - 1 ? "last author" : "co-author";
 var SCHOOL = /\b(?:universit|college|institut|polytechnic|politeknik)/i;
@@ -1894,7 +1899,7 @@ async function openAlex(ctx, words, from) {
       fit: Math.max(0.5, fitOf(words, plain(w.display_name))),
       people: all.flatMap((a, i) => {
         const at = (a.institutions ?? []).find((x) => x.country_code === "MY" && (x.type === "education" || SCHOOL.test(x.display_name ?? "")));
-        return at && a.author?.display_name ? [{ key: a.author.id ?? keyOf(a.author.display_name), name: plain(a.author.display_name), university: plain(at.display_name), role: roleOf(i, all.length) }] : [];
+        return at && a.author?.display_name ? [{ key: a.author.id ?? keyOf(a.author.display_name), name: nameOf(a.author.display_name), university: plain(at.display_name), role: roleOf(i, all.length) }] : [];
       })
     };
   });
@@ -1923,7 +1928,7 @@ async function crossref(ctx, words, from) {
       doi: w.DOI ? `https://doi.org/${w.DOI}` : null,
       fit: fitOf(words, `${title} ${plain(w.abstract)}`),
       people: all.flatMap((a, i) => {
-        const at = (a.affiliation ?? []).map((x) => universityIn(x.name)).find(Boolean), name = plain(`${a.given ?? ""} ${a.family ?? ""}`);
+        const at = (a.affiliation ?? []).map((x) => universityIn(x.name)).find(Boolean), name = nameOf(`${a.given ?? ""} ${a.family ?? ""}`);
         return at && name ? [{ key: keyOf(name), name, university: at, role: roleOf(i, all.length) }] : [];
       })
     };
@@ -1941,7 +1946,14 @@ function byPerson(works, { near = "", limit: limit2 = 5, year: year2 = (/* @__PU
     }
   }
   const here = near.trim().toLowerCase(), same = (s) => !!here && !!s && (s.toLowerCase() === here || /^(pulau pinang|penang)$/.test(here) && s === "Penang" || here === "malacca" && s === "Melaka");
-  return [...people.values()].map((p) => ({ p, state: stateOf(p.university) })).map((x) => ({ ...x, score: x.p.score + (same(x.state) ? 0.75 : 0) })).sort((a, b) => b.score - a.score).slice(0, limit2).map(({ p, state }) => ({
+  const ranked = [...people.values()].map((p) => ({ p, state: stateOf(p.university) })).map((x) => ({ ...x, score: x.p.score + (same(x.state) ? 0.75 : 0) })).sort((a, b) => b.score - a.score);
+  const first = [], second = [], used = /* @__PURE__ */ new Set();
+  for (const x of ranked) {
+    const fresh = x.p.works.some((w) => !used.has(w.title));
+    (fresh ? first : second).push(x);
+    for (const w of x.p.works) used.add(w.title);
+  }
+  return [...first, ...second].slice(0, limit2).map(({ p, state }) => ({
     name: p.name,
     university: p.university,
     state,

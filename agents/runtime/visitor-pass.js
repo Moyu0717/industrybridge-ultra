@@ -72,6 +72,16 @@ function topicOnly(question, publicWords) {
 export function fillPass(pass, args, question) {
   const asked = wordsOf(withoutPrivate(question)), numbers = new Set(numbersOf(withoutPrivate(question).replace(MONEY, " ")));
   let left = false;
+  // The line without which a visit makes no sense. When less than half of what our own agent wrote may
+  // go, often because it translated the question, the visitor's own words go on it: a partner with an empty line, or with
+  // only "on" left of it, would guess the problem.
+  if (pass.required && args?.[pass.required] !== question) {
+    const first = fillPass({ ...pass, required: "" }, args, question), own = fillPass({ ...pass, required: "" }, { [pass.required]: question }, question);
+    const at = (r) => r.values.find((v) => v.key === pass.required);
+    const few = wordsOf(at(first).value).size * 2 < wordsOf(args?.[pass.required] ?? "").size || !at(first).value;
+    if (few && at(own).value) return { values: first.values.map((v) => (v.key === pass.required ? at(own) : v)), left: true };
+    return first;
+  }
   const values = Object.entries(pass.fields).map(([key, f]) => {
     const raw = args?.[key];
     if (f.type === "integer") {
@@ -79,11 +89,11 @@ export function fillPass(pass, args, question) {
       if (raw != null && !fits) left = true;
       return { key, label: f.label, type: "integer", maxLength: 7, value: fits ? String(n) : "" };
     }
-    if (f.one_of) { // a line with a fixed list, such as the states: one of them that the question names, and nothing else
-      const names = (text, c) => ` ${[...String(text).toLowerCase().matchAll(WORD)].map((m) => m[0]).join(" ")} `.includes(` ${c.toLowerCase()} `);
-      const value = f.one_of.find((c) => names(raw ?? "", c) && names(withoutPrivate(question), c)) || "";
-      if (raw && oneWay(raw).trim().toLowerCase() !== value.toLowerCase()) left = true;
-      return { key, label: f.label, type: "string", maxLength: f.maxLength, value };
+    if (f.one_of) { // a line with a fixed list, such as the states: one that the question names, in any of its spellings
+      const flat = (t) => ` ${[...String(t).toLowerCase().matchAll(WORD)].map((m) => m[0]).join(" ")} `, has = (t, c) => flat(t).includes(flat(c));
+      const asked = withoutPrivate(question), hit = f.one_of.find((names) => names.some((c) => has(raw ?? "", c)) && names.some((c) => has(asked, c)));
+      if (raw && oneWay(raw).trim().toLowerCase() !== hit?.[0].toLowerCase()) left = true;
+      return { key, label: f.label, type: "string", maxLength: f.maxLength, value: hit?.[0] || "", ...(hit ? { said: { value: hit[0], as: hit.find((c) => has(asked, c)) } } : {}) };
     }
     const text = withoutPrivate(raw ?? "");
     let out = "", end = 0, cut = text !== oneWay(raw);
@@ -93,7 +103,7 @@ export function fillPass(pass, args, question) {
       if (!keep) { cut = true; end = m.index + m[0].length; continue; }
       const gap = text.slice(end, m.index).replace(/[^\s,./&()-]/g, "").replace(/\s+/g, " ").slice(0, 3);
       if ((out + gap + m[0]).length > f.maxLength) { cut = true; break; }
-      out += (out ? gap || (cut ? " " : "") : "") + m[0]; end = m.index + m[0].length;
+      out += (out ? gap || (cut && !/\p{Script=Han}$/u.test(out) ? " " : "") : "") + m[0]; end = m.index + m[0].length;
     }
     if (cut) left = true;
     return { key, label: f.label, type: "string", maxLength: f.maxLength, value: out.replace(/[\s,./&(-]+$/, "").trim() };
@@ -102,7 +112,9 @@ export function fillPass(pass, args, question) {
 }
 
 /** The visitor may have changed the values on the card. The reason why they cannot be sent, or "". */
-export function refusePass(values) {
+export function refusePass(values, required = "") {
+  const needed = values.find((v) => v.key === required);
+  if (needed && !needed.value) return `Fill in ${needed.label}. Without it the agent can only guess.`;
   for (const v of values) {
     const found = privatePart(v.value);
     if (found) return `${v.label} has ${found}. Contact details are never sent to another website.`;
@@ -113,7 +125,7 @@ export function refusePass(values) {
 }
 /** The visitor's question in pieces, each marked as sent or not: what the card shows as "stays here". */
 export function whatLeaves(question, values) {
-  const sent = wordsOf(values.map((v) => v.value).join(" ")), numbers = new Set(values.filter((v) => v.type === "integer" && v.value).map((v) => Number(v.value))), out = [];
+  const sent = wordsOf(values.map((v) => (v.said?.value === v.value ? `${v.value} ${v.said.as}` : v.value)).join(" ")), numbers = new Set(values.filter((v) => v.type === "integer" && v.value).map((v) => Number(v.value))), out = [];
   const add = (text, goes) => { const last = out.at(-1); if (last && (last.goes === goes || !text.trim())) last.text += text; else if (text) out.push({ text, goes }); };
   let end = 0;
   const q = oneWay(question);

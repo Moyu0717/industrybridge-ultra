@@ -39,6 +39,13 @@ ok(card(partner, { topic: "Canary Semicon AI hackathon" }, "AI hackathon").topic
   ok(usual.problem === "PCB defects" && usual.method === "camera inspection, computer vision" && usual.near === "Melaka", "an ordinary question fills its card", JSON.stringify(usual));
   ok(card(university, { problem: "检测电路板缺陷", near: "" }, "我们工厂要检测电路板缺陷").problem === "检测电路板缺陷", "a question in Chinese does too");
   ok(card(university, { near: "the Lensa factory in Negeri Sembilan" }, "Lensa factory in Negeri Sembilan").near === "Negeri Sembilan" && !card(university, { near: "Penang" }, "PCB defects").near, "the place is a state from the question, or empty");
+  const own = card(university, { problem: "palm oil mill wastewater over the limit", near: "Johor" }, "我们在柔佛的棕榈油厂，废水处理后还是超标");
+  ok(/棕榈油厂.*废水处理后还是超标/.test(own.problem) && own.near === "Johor", "our AI translated the question: the visitor's own words go, never an empty line", JSON.stringify(own));
+  const ms = card(university, { problem: "small holes on rubber gloves" }, "Kilang kami di Perak ada masalah lubang kecil pada sarung tangan getah").problem;
+  ok(/lubang kecil pada sarung tangan getah/.test(ms), "and also when only an \"on\" would be left of it", ms);
+  ok(/Fill in Problem/.test(refusePass([{ key: "problem", label: "Problem", value: "", maxLength: 80 }, { key: "near", label: "Near", value: "Johor", maxLength: 30 }], "problem")), "without a problem the card cannot be sent");
+  const zh = fillPass(university, { near: "Johor" }, "我们在柔佛的工厂").values.find((v) => v.key === "near");
+  ok(zh.value === "Johor" && whatLeaves("我们在柔佛的工厂", [zh]).filter((p) => p.goes).map((p) => p.text).join() === "柔佛", "a state in Chinese is known, and marked as going out", JSON.stringify(zh));
   const q = "We are Lensa Sdn Bhd, 150 PCB defects a day", parts = whatLeaves(q, [{ key: "problem", type: "string", value: "PCB defects" }]);
   ok(parts.map((p) => p.text).join("") === q && parts.filter((p) => p.goes).map((p) => p.text.trim()).join() === "PCB defects", "the card marks in the question exactly what goes out", JSON.stringify(parts));
 }

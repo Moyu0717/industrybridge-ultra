@@ -143,7 +143,8 @@ export class LlmClient {
         });
         if (resp.ok) break;
         const txt = await resp.text().catch(() => "");
-        const wait = resp.status === 503 ? BUSY_WAITS_MS[attempt] : undefined;
+        // Too many people in this minute (agent_llm.ts, allPerMinute): the minute passes. A used-up day (also 429) does not.
+        const wait = resp.status === 503 ? BUSY_WAITS_MS[attempt] : resp.status === 429 && /Wait a minute/.test(txt) ? [15000, 25000][attempt] : undefined;
         if (wait === undefined) throw new Error(`LLM HTTP ${resp.status}: ${txt.slice(0, 300)}`);
         this.trace?.update(span, { waitingMs: wait });
         await pause(wait, signal);

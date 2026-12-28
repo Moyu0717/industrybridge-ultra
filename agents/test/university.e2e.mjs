@@ -94,6 +94,8 @@ async function open({ size = [1440, 860], both = false, swapped = false, verdict
   const whole = await page.locator(".ns-pass-q").textContent(); if (whole !== ASK) console.log(JSON.stringify(whole));
   ok(whole === ASK && !SECRET.test((await green()).join(" ")) && /solder voids/.test((await green()).join(" ")), "the card marks in the question what goes out", JSON.stringify(await green()));
   ok(await until(() => seen.matched > 0, 6000), "while the card is open, our own Matchmaker goes on with its search");
+  await page.fill(".ns-pass [data-key='problem']", ""); await door().click();
+  ok(/Fill in Problem/.test(await page.locator(".ns-pass-why").innerText()) && !seen.files.length, "without a problem it is not let in, and the card says why");
   await page.fill(".ns-pass [data-key='problem']", "solder voids"); await page.fill(".ns-pass [data-key='method']", "");
   ok(!/boards/.test((await green()).join(" ")), "the marks follow what the visitor changes", JSON.stringify(await green()));
   await page.waitForTimeout(SHOTS ? 1500 : 0); await shot("uni-1-door");

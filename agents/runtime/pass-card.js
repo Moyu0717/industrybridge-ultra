@@ -69,7 +69,7 @@ export const askAtDoor = (info, { trustCheck, mount, status = () => {} }) => new
     paint(); el.querySelectorAll("[data-key]").forEach((i) => i.addEventListener("input", paint));
     el.querySelector("[data-d=allow]").onclick = () => {
       const values = now();
-      const why = refusePass(values);
+      const why = refusePass(values, gate.required);
       if (why) { el.querySelector(".ns-pass-why").textContent = why; return; }
       gate.values = values;
       finish("allow", "✓ Let in once");

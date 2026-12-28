@@ -57,12 +57,17 @@ Deno.test("both services down is said plainly; nothing found is an empty list; t
   await findResearchers({ query: "solder voids" }, w.ctx); await findResearchers({ query: "Solder, voids" }, w.ctx); assertEquals(w.asked.length, 1);
 });
 
+Deno.test("different papers come before a second author of the same paper; a name in capitals is written normally", async () => {
+  const w = world({ openalex: [paper("w1", "Solder voids and solder", [author("A1", "SITI CONTOH", USM), author("A2", "Lim Contoh", USM)]), paper("w2", "Voids", [author("A3", "Ravi Contoh", USM)], { publication_year: 2017 })] });
+  assertEquals((await findResearchers({ query: "solder voids", limit: 3 }, w.ctx)).researchers.map((p) => p.name), ["Siti Contoh", "Ravi Contoh", "Lim Contoh"]);
+});
+
 Deno.test("words, universities and states", () => {
   assertEquals(topicWords("We need the PCB defects, PCB!"), ["pcb", "defects"]);
   assertEquals(fitOf(["defects", "detection"], "Defect detector for boards"), 1);
   assertEquals(fitOf(["voids", "solder"], "Avoiding noise"), 0);
   assertEquals(universityIn("Faculty X, Universiti Teknikal Malaysia Melaka (UTeM), 76100 Durian Tunggal, Melaka, Malaysia"), "Universiti Teknikal Malaysia Melaka");
   assertEquals([universityIn("Hospital Melaka, Malaysia"), universityIn("University of Leeds, UK")], [null, null]);
-  assertEquals([stateOf("Universiti Sains Malaysia"), stateOf("Universiti Sains Islam Malaysia"), stateOf("Universiti Tun Hussein Onn Malaysia"), stateOf("Some College")], ["Penang", "Negeri Sembilan", "Johor", null]);
+  assertEquals([stateOf("Universiti Sains Malaysia"), stateOf("Universiti Sains Islam Malaysia"), stateOf("Universiti Tun Hussein Onn Malaysia"), stateOf("Tunku Abdul Rahman University of Management and Technology"), stateOf("Universiti Tunku Abdul Rahman"), stateOf("Some College")], ["Penang", "Negeri Sembilan", "Johor", "Kuala Lumpur", "Perak", null]);
   assertEquals(byPerson([], {}), []);
 });
