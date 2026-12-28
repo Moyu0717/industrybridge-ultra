@@ -62,7 +62,7 @@ function pause(ms, signal) {
 }
 
 export class LlmClient {
-  static STALL_MS = 45000; // IndustryBridge change: longer than the longest wait for a busy router (25 s) and a slow first word
+  static STALL_MS = 30000; // IndustryBridge change: longer than the longest wait for a busy router (25 s) and a slow first word
   constructor({ baseUrl, apiKey, trace, mock }) {
     this.baseUrl = (baseUrl || "").replace(/\/$/, "");
     this.apiKey = apiKey || "";
@@ -149,7 +149,7 @@ export class LlmClient {
         const wait = resp.status === 503 ? BUSY_WAITS_MS[attempt] : resp.status === 429 && /Wait a minute/.test(txt) ? [15000, 25000][attempt] : undefined;
         if (wait === undefined) throw new Error(`LLM HTTP ${resp.status}: ${txt.slice(0, 300)}`);
         this.trace?.update(span, { waitingMs: wait });
-        await pause(wait, signal);
+        alive(); await pause(wait, signal);
       }
       return resp; };
 
