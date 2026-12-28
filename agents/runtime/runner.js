@@ -616,7 +616,7 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
         finalText = res.content;
         break;
       }
-      messages.push({ role: "assistant", content: res.content || null, tool_calls: res.toolCalls });
+      messages.push({ role: "assistant", content: res.content || "", tool_calls: res.toolCalls }); // IndustryBridge change: "" and not null, which one of the free models refuses
       const calls = res.toolCalls.map((tc) => {
         let args = {};
         try { args = tc.function.arguments ? JSON.parse(tc.function.arguments) : {}; }
