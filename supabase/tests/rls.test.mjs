@@ -134,6 +134,8 @@ await as('mentor', async () => {
 await as('client', async () => {
   check('client', 'sees their own draft program too', (await count(`select 1 from programs`)) === 2);
   check('client', 'can create a program they host', (await affected(`insert into programs (name, host_id) values ('New', $1) returning id`, [P.client])) === 1);
+  check('client', 'adds modules and resources to their own program', (await affected(`insert into modules (program_id, title) values ($1, 'Learn one')`, [OPEN])) === 1
+    && (await affected(`insert into program_resources (program_id, title, url, kind) values ($1, 'Data', 'https://example.org/d', 'link')`, [OPEN])) === 1);
   check('client', 'sees all bids on their challenge', (await count(`select 1 from proposals`)) === 2);
   check('client', 'can score a submission in their program', (await affected(
     `insert into scores (submission_id, judge_id, innovation, creativity, functionality) values ($1, $2, 8, 7, 8)`, [SUB, P.client])) === 1);
@@ -186,6 +188,11 @@ check('server', 'a fictional persona can still be invited', (await affected(`ins
   && (await affected(`update invitations set email_to = 'dx@uni.test' where id = $1`, [I_DEMO])) === 1);
 await db.query(`update experts set claimed_by = $1 where id = $2`, [P.s2, REAL]);
 check('server', 'once they join and claim the profile, they can be invited', (await affected(`insert into expert_contacts (expert_id, email) values ($1, 'x@uni.edu.my')`, [REAL])) === 1);
+
+await as('s1', async () => {
+  check('student', 'reads the modules and resources, but cannot change them', (await count(`select 1 from modules where title = 'Learn one'`)) === 1 && (await count(`select 1 from program_resources where title = 'Data'`)) === 1
+    && (await affected(`update modules set title = 'x'`)) === 0 && await denied(`insert into program_resources (program_id, title) values ($1, 'x')`, [OPEN]));
+});
 
 console.log(`\n${ok} passed, ${bad} failed`);
 process.exit(bad ? 1 : 0);

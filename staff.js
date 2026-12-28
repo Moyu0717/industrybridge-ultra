@@ -193,7 +193,7 @@
     const teamName = id => (teams.find(t => t.id === id) || {}).team_name || 'Team';
     const waiting = subs.filter(s => s.status === 'submitted').length;
     const opts = T.managed.map(x => `<option value="${x.id}"${x.id === p.id ? ' selected' : ''}>${esc(x.name)}${x.code ? ' · ' + esc(x.code) : ''}</option>`).join('');
-    const tabs = [['submissions', 'Submissions'], ['participants', 'Participants'], ['mentors', 'Mentors'], ['certificates', 'Certificates'], ['outreach', 'Outreach']];
+    const tabs = [['submissions', 'Submissions'], ['participants', 'Participants'], ['learning', 'Learning'], ['mentors', 'Mentors'], ['certificates', 'Certificates'], ['outreach', 'Outreach']];
     let body = '';
     if (mgTab === 'submissions') {
       body = subs.length ? `<div class="table-scroll" style="border:1px solid var(--line);border-radius:10px"><table class="stable"><thead><tr><th>Team</th><th>Project</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody>
@@ -205,6 +205,8 @@
       body = teams.length ? `<div class="st-list">${teams.map(t => { const ms = members.filter(m => m.team_id === t.id);
         return `<div class="st-row"><div><b>${esc(t.team_name)}</b><small>${ms.map(m => esc(nameOf(m.user_id)) + (m.role === 'leader' ? ' (leader)' : '')).join(', ') || 'No members'}</small></div><span class="mtag">${ms.length} member${ms.length === 1 ? '' : 's'}</span></div>`; }).join('')}</div>`
         : empty('No teams have registered yet.');
+    } else if (mgTab === 'learning') {
+      body = await learnHTML(p);
     } else if (mgTab === 'mentors') {
       const reqs = invites.filter(i => i.status === 'requested');
       body = `<div class="st-grid"><div class="st-list">${invites.length ? invites.map(i => `<div class="st-row"><div><b>${esc(nameOf(i.mentor_id))}</b><small>${i.direction === 'request' ? 'Asked to mentor' : 'Invited by you'} · ${d(i.created_at)}${i.message ? ' · ' + esc(i.message) : ''}</small></div>
@@ -234,6 +236,55 @@
       IB.poster.card(box, p.id, () => box.isConnected && !$('#modal').hidden);
     };
   }
+  // ---------- learning path and resources: what the teams find in their workspace ----------
+  const LEARN = {
+    module: { table: 'modules', order: 'order_num', one: 'module', url: 'video_url' },
+    res: { table: 'program_resources', order: 'sort_order', one: 'resource', url: 'url' }
+  };
+  let learn = { module: [], res: [] };
+  async function learnHTML(p) {
+    const get = k => soft(db().from(LEARN[k].table).select('*').eq('program_id', p.id).order(LEARN[k].order));
+    const [module, res] = await Promise.all([get('module'), get('res')]);
+    learn = { module, res };
+    const part = (k, title, text, sub) => `<div class="card panel" style="display:grid;gap:12px;align-content:start"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h3 class="panel-title">${title}</h3><button class="btn primary sm" type="button" data-learn="${k}">Add ${LEARN[k].one}</button></div>
+        ${learn[k].length ? `<div class="st-list">${learn[k].map((x, i) => `<div class="st-row"><div><b>${k === 'module' ? i + 1 + '. ' : ''}${esc(x.title)}</b><small>${esc(sub(x))}</small></div>
+          <div class="st-acts">${i ? `<button class="btn ghost sm" type="button" data-learn-up="${k}:${x.id}" aria-label="Move ${esc(x.title)} up">Up</button>` : ''}<button class="btn ghost sm" type="button" data-learn="${k}:${x.id}">Edit</button></div></div>`).join('')}</div>` : empty(text)}</div>`;
+    return `<p class="muted" style="font-size:13px;margin:0 0 12px">Teams see this in their workspace, under Learning path and Resources.</p><div class="st-grid">
+      ${part('module', 'Learning path', 'No modules yet. Add what a team should learn first.', x => [x.duration_min && x.duration_min + ' min', x.category, x.is_locked && 'Locked', !x.video_url && 'no link'].filter(Boolean).join(' · '))}
+      ${part('res', 'Resources', 'No resources yet. Add a dataset, a template or a guide.', x => x.note || x.kind || '')}</div>`;
+  }
+  function openLearn(k, id) {
+    const L = LEARN[k], x = learn[k].find(r => r.id === id) || {}, field = (n, label, attrs, v) => `<div class="field"><label for="ln-${n}">${label}</label><input class="text-input" id="ln-${n}" ${attrs} value="${esc(v ?? '')}"></div>`;
+    openModal(`<h2 id="modal-title">${id ? 'Edit' : 'Add a'} ${L.one}</h2><form id="ln-form" novalidate style="display:grid;gap:12px;margin-top:14px">
+      ${field('title', 'Title', 'maxlength="160"', x.title)}
+      ${field('url', k === 'module' ? 'Link to the video or page (optional)' : 'Link', 'type="url" placeholder="https://"', x[L.url])}
+      ${k === 'module' ? `<div class="field"><label for="ln-text">What a team learns</label><textarea class="textarea" id="ln-text" rows="3" maxlength="600">${esc(x.description || '')}</textarea></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${field('min', 'Minutes', 'type="number" min="1" max="600"', x.duration_min)}${field('cat', 'Kind, for example Technical', 'maxlength="40"', x.category)}</div>
+        <label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" id="ln-lock"${x.is_locked ? ' checked' : ''}> Locked: teams see the title but cannot open it yet</label>` : field('note', 'Short note, for example PDF, 12 pages', 'maxlength="160"', x.note)}
+      <p class="reg-note bad" id="ln-bad" role="alert" hidden></p>
+      <div class="modal-actions">${id ? '<button class="btn ghost" type="button" id="ln-del">Delete</button>' : ''}<button class="btn ghost" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Save</button></div></form>`);
+    const bad = t => { const b = $('#ln-bad'); b.textContent = t; b.hidden = false; }, val = n => $('#ln-' + n).value.trim();
+    const run = async (b, what, said) => { busy(b, true); try { await q(what, cap(L.one)); closeModal(); toast(said); renderManageDB(); } catch (err) { busy(b, false); bad(err.message); } };
+    $('#ln-form').onsubmit = e => {
+      e.preventDefault();
+      const title = val('title'), url = val('url'), min = k === 'module' ? val('min') : '';
+      if (!title) return bad('Give it a title.');
+      if (k === 'res' && !url) return bad('Add the link that teams should open.');
+      if (url && !/^https?:\/\/[^\s.]+\.\S+$/i.test(url)) return bad('The link must start with https://');
+      if (min && !(Number.isInteger(+min) && +min >= 1 && +min <= 600)) return bad('Minutes must be a whole number from 1 to 600.');
+      const row = { title, [L.url]: url || null, ...(k === 'module' ? { description: val('text') || null, duration_min: min ? +min : null, category: val('cat') || null, is_locked: $('#ln-lock').checked } : { kind: x.kind || 'link', note: val('note') || null }) };
+      const t = db().from(L.table);
+      run(e.submitter || $('#ln-form [type=submit]'), id ? t.update(row).eq('id', id) : t.insert({ ...row, program_id: T.mgCur, [L.order]: Math.max(-1, ...learn[k].map(r => r[L.order])) + 1 }), id ? 'Saved' : `${cap(L.one)} added`);
+    };
+    const del = $('#ln-del');
+    if (del) del.onclick = () => { if (del.dataset.sure) return run(del, db().from(L.table).delete().eq('id', id), `${cap(L.one)} deleted`); del.dataset.sure = 1; del.textContent = 'Yes, delete it'; };
+  }
+  async function learnUp(k, id) {
+    const L = LEARN[k], l = [...learn[k]], i = l.findIndex(r => r.id === id); if (i < 1) return;
+    [l[i - 1], l[i]] = [l[i], l[i - 1]];
+    for (const [n, r] of l.entries()) if (r[L.order] !== n) await q(db().from(L.table).update({ [L.order]: n }).eq('id', r.id), 'Order');
+  }
+
   // ---------- certificates: everyone in a team that handed something in ----------
   const AWARD = { winner: ['Winner', 'winner', 3], advanced: ['Finalist', 'finalist', 2] };
   let certList = [];
@@ -291,6 +342,9 @@
   });
   mg.parentElement.addEventListener('click', async e => {
     const t = e.target.closest('[data-mg-tab]'); if (t) { mgTab = t.dataset.mgTab; renderManageDB(); return; }
+    const ln = e.target.closest('[data-learn]'); if (ln) { openLearn(...ln.dataset.learn.split(':')); return; }
+    const up = e.target.closest('[data-learn-up]');
+    if (up) { busy(up, true); try { await learnUp(...up.dataset.learnUp.split(':')); } catch (err) { toast(err.message); } renderManageDB(); return; }
     const sc = e.target.closest('[data-mg-score]'); if (sc) { openScore(sc.dataset.mgScore); return; }
     const inv = e.target.closest('[data-mg-invite]');
     if (inv) {

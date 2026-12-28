@@ -185,6 +185,17 @@ if (LIVE) {
   ok('organiser: publishing opens the public page of the program', /UTeM, Melaka/.test(await page.textContent('#ev-hero')));
   await v.go('studio-manage', `#mg-db h1:has-text("${title}")`);
   ok('organiser: Manage programs shows it as open', /open/i.test(await page.textContent('#mg-db .title-tags')));
+  await page.click('[data-mg-tab=learning]'); await page.click('[data-learn=res]'); await page.fill('#ln-title', 'Canteen waste numbers'); await page.fill('#ln-url', 'javascript:alert(1)'); await page.click('#ln-form [type=submit]');
+  ok('organiser: a resource needs a real link', /https/.test(await page.textContent('#ln-bad')));
+  await page.fill('#ln-url', 'https://example.org/waste.csv'); await page.click('#ln-form [type=submit]'); await page.waitForSelector('#mg-db .st-row:has-text("Canteen waste numbers")');
+  await page.click('[data-learn=module]'); await page.fill('#ln-title', 'Weigh one day of leftovers'); await page.fill('#ln-min', '30'); await page.click('#ln-form [type=submit]'); await page.waitForSelector('#mg-db .st-row:has-text("Weigh one day")');
+  const mod = page.locator('#mg-db .st-row', { hasText: 'Weigh one day' }), at = () => page.$$eval('#mg-db .st-row b', l => l.findIndex(b => /Weigh one day/.test(b.textContent))), was = await at();
+  await mod.locator('[data-learn-up]').click(); await page.waitForFunction(n => [...document.querySelectorAll('#mg-db .st-row b')].findIndex(b => /Weigh one day/.test(b.textContent)) === n - 1, was, { timeout: 6000 }).catch(() => {});
+  ok('organiser: a module can be added and moved up', was > 0 && await at() === was - 1, `${was} → ${await at()}`);
+  await v.shot('learning'); await mod.locator('[data-learn]').click(); await page.click('#ln-del'); await page.click('#ln-del'); await mod.waitFor({ state: 'detached', timeout: 6000 }).catch(() => {});
+  ok('organiser: and deleted, after a second press', await mod.count() === 0);
+  await page.evaluate(() => { location.hash = 'sponsors'; }); await page.click('[data-tabs=sponsors] [data-tab=insights]'); await page.click('#sp-note a');
+  ok('organiser: "see all events" opens the past hackathons', await page.waitForSelector('#archive .arch-row', { timeout: 6000 }).then(() => true, () => false));
   await v.go('jury', '#og-ask');
   await page.locator('[data-sub]', { hasNotText: /AI \d/ }).first().click();
   await page.waitForSelector('#og-ask:has-text("Ask the AI jury"):not(:has-text("again"))');
