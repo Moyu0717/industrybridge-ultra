@@ -24,4 +24,6 @@ ok(/最接近的论文/.test(trueNames("来自大学代理\nLi, Zhiqiangcontoh; 
 const good = "## From the University Agent (demo)\n- Qin Contoh, Universiti Contoh. Paper: “Precise Detection for Dense Contoh Components” (2023). It fits because it finds small parts.\n\nFirst test: two boards.";
 ok(/It fits because/.test(trueNames(good, names, items)) && /First test/.test(trueNames(good, names, items)), "a right line stays in the model's words", trueNames(good, names, items));
 ok(/stayed outside/.test(trueNames("From the University Agent\nIt stayed outside, because you chose so.", names, null)), "a sentence about the agent stays");
+const marked = trueNames("Companies（公司）\n| 名称 | 分数 | 证据 |\n|---|---|---|\n| (demo partner) Ecocontoh Solutions | 78 | like Contoh Vision Integration |\n| (demo partner) Thermocontoh Malaysia | 72 | x |\nExperts（专家）\n| # | 姓名 | 分数 |\n|---|---|---|\n| 1 | (demo expert) Lim Wei Contoh | 80 |\n| 2 | Tan Mei Contoh (demo expert) | 74 |\n\n首次测试：分两批。", names, null, "zh");
+ok(!/Eco|Thermo|Lim Wei/.test(marked) && /Tan Mei Contoh \(demo expert\)/.test(marked) && /名称/.test(marked) && /姓名/.test(marked) && (marked.match(/都不在我们的搜索结果里/g) || []).length === 1, "a made-up name does not get in with a mark in front of it, and an empty list says so", marked);
 console.log(failed ? `${failed} failed` : "all passed"); process.exit(failed ? 1 : 0);

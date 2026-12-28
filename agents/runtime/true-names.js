@@ -45,9 +45,9 @@ export function trueName(name, names) {
 }
 const OWN = /university agent|大学代理|大学智能体|大学\s*agent|ejen universiti/i;
 const WORDS = {
-  en: { none: "No researcher was found in the public records for this problem.", near: "The closest papers in the public records. Open them to see whether they fit:", paper: "Paper" },
-  ms: { none: "Tiada penyelidik ditemui dalam rekod awam untuk masalah ini.", near: "Kertas kerja yang paling hampir dalam rekod awam. Buka untuk melihat sama ada sesuai:", paper: "Kertas kerja" },
-  zh: { none: "公开记录里没有找到研究这个问题的人。", near: "公开记录里最接近的论文，合不合适请打开看：", paper: "论文" },
+  en: { none: "No researcher was found in the public records for this problem.", near: "The closest papers in the public records. Open them to see whether they fit:", paper: "Paper", empty: "The AI named nobody here that our search returned. Please ask again in a minute." },
+  ms: { none: "Tiada penyelidik ditemui dalam rekod awam untuk masalah ini.", near: "Kertas kerja yang paling hampir dalam rekod awam. Buka untuk melihat sama ada sesuai:", paper: "Kertas kerja", empty: "AI tidak menamakan sesiapa yang ada dalam carian kami. Sila tanya sekali lagi sebentar nanti." },
+  zh: { none: "公开记录里没有找到研究这个问题的人。", near: "公开记录里最接近的论文，合不合适请打开看：", paper: "论文", empty: "AI 在这里写的名字都不在我们的搜索结果里，所以拿掉了。请过一分钟再问一次。" },
 };
 const letters = (s) => plain(s).replace(/[^\p{L}\p{N}]/gu, "");
 const isHead = (line) => /^\s*(?:#{1,6}\s|\*\*[^*]+\*\*:?\s*$)/.test(line);
@@ -70,16 +70,24 @@ function researchers(lines, items, lang) {
 /** `items`: what find_researchers returned for this question, or null when it was not called. */
 export function trueNames(text, names, items = null, lang = "en") {
   if (!names) return text;
-  const out = [], slips = new Map(), lines = String(text ?? "").split("\n"); let inside = false, gone = 0, dropping = false;
+  const out = [], slips = new Map(), lines = String(text ?? "").split("\n"); let inside = false, gone = 0, kept = 0, dropping = false;
+  const flat = [...names].map((n) => tokens(n).join(" ")).filter(Boolean);
+  // The rule is "in only with a known name", whatever the line looks like: a row or a point in a shortlist whose first
+  // part has none of the names goes, also when a model wrote "(demo partner)" before a name that it made up.
+  const known = (line) => { const start = ` ${plain(line.trim().split("|").slice(0, 3).join(" ").slice(0, 90)).replace(/[.]/g, " ").replace(/\s+/g, " ")} `; return flat.some((n) => start.includes(` ${n.replace(/[.]/g, " ").replace(/\s+/g, " ").trim()} `)); };
+  const entry = (i) => { const l = lines[i]; if (/^\s*\|/.test(l)) return !/^[\s|:-]+$/.test(l) && !/^[\s|:-]*-{2,}[\s|:-]*$/.test(lines[i + 1] || ""); return /^\s{0,1}(?:[-*•]\s+|\d{1,2}[.)]\s+)/.test(l) && !isHead(l) && !OTHER.test(l); };
+  const close = () => { if (inside && gone && !kept) out.push((WORDS[lang] || WORDS.en).empty, ""); };
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i], lead = namesIn(line)[0] || (inside && !isHead(line) ? bareName(line) : "");
-    if (!lead) {
+    if (inside && entry(i) && (!lead || !trueName(lead, names)) && !known(line)) { gone++; dropping = true; continue; }
+    if (inside && entry(i)) kept++;
+    if (!lead || (inside && known(line) && !trueName(lead, names))) {
       if (dropping && /^\s{2,}\S/.test(line)) continue;                 // the rest of a line that went
       dropping = false;
       const head = !/^\s*\|/.test(line) && line.trim().length < 90 && PEOPLE.test(line);
-      if (OTHER.test(line)) inside = false;
+      if (OTHER.test(line)) { close(); inside = false; }
       else if (head) {
-        inside = true; gone = 0;
+        close(); inside = true; gone = 0; kept = 0;
         if (items && OWN.test(line)) {                                   // to the next heading, or to the first test
           let end = i + 1; while (end < lines.length && !isHead(lines[end]) && !OTHER.test(lines[end]) && !/IndustryBridge/.test(lines[end])) end++;
           out.push(line, "", ...researchers(lines.slice(i + 1, end), items, lang), ""); inside = false; i = end - 1; continue;
@@ -93,6 +101,7 @@ export function trueNames(text, names, items = null, lang = "en") {
     if (right !== lead) slips.set(lead, right);
     out.push(gone ? line.replace(/^(\s*\|?\s*)(\d{1,2})(?=\s*[|.)])/, (_, a, n) => a + Math.max(1, n - gone)) : line);
   }
+  close();
   let done = out.join("\n");
   for (const [wrong, right] of slips) done = done.replaceAll(wrong, right);
   return done;
