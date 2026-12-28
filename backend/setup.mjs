@@ -1,7 +1,7 @@
 /* Sets up a Supabase project of our own for IndustryBridge Ultra: tables, demo data, settings, secrets, functions.
  *   SUPABASE_ACCESS_TOKEN=… node backend/setup.mjs <project reference> [--dry-run]
  * Safe to run again: each SQL file is applied once. See backend/README.md. */
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -94,18 +94,32 @@ async function main() {
   // DEMO_MODE stays on: mails and calls only reach our own inbox and phones.
   await api('POST', '/secrets', [{ name: 'WORKER_SECRET', value: row.s }, { name: 'DEMO_MODE', value: 'true' }, ...secrets.map(name => ({ name, value: process.env[name] }))]);
   console.log(`secrets: WORKER_SECRET, DEMO_MODE${secrets.map(s => ', ' + s).join('')}`);
-  await api('PATCH', '/config/auth', { site_url: SITE, uri_allow_list: `${SITE}**` });
+  // a token without write access to the project settings cannot do this one; the rest does not depend on it
+  let signIn = '';
+  await api('PATCH', '/config/auth', { site_url: SITE, uri_allow_list: `${SITE}**` }).catch(e => {
+    if (!/HTTP 403/.test(e.message)) throw e;
+    signIn = `\nBy hand, or signing in leads to the wrong page: supabase.com/dashboard/project/${ref}/auth/url-configuration\n  Site URL: ${SITE}\n  Redirect URLs: ${SITE}**`;
+  });
 
-  for (const f of names) {
-    console.log(`deploy ${f}`);
-    const r = spawnSync('npx', ['--yes', 'supabase@2', 'functions', 'deploy', f, '--use-api', '--project-ref', ref, ...(NO_JWT.includes(f) ? ['--no-verify-jwt'] : [])],
-      { cwd: root, stdio: 'inherit', shell: process.platform === 'win32' });
-    if (r.status !== 0) throw new Error(`${f} was not deployed`);
-  }
+  const cli = (...more) => new Promise(ok => {
+    const p = spawn('npx', ['--yes', 'supabase@2', ...more], { cwd: root, shell: process.platform === 'win32' });
+    let out = ''; for (const o of [p.stdout, p.stderr]) o.on('data', d => { out += d; });
+    p.on('error', e => ok([1, e.message])); p.on('close', code => ok([code, out]));
+  });
+  await cli('--version');   // fetched once, before four of them start
+  const waiting = [...names], failed = [];
+  await Promise.all([1, 2, 3, 4].map(async () => {
+    for (let f; (f = waiting.shift());) {
+      const [code, out] = await cli('functions', 'deploy', f, '--use-api', '--project-ref', ref, ...(NO_JWT.includes(f) ? ['--no-verify-jwt'] : []));
+      console.log(code ? `FAILED ${f}\n${out.slice(-1500)}` : `deployed ${f}`);
+      if (code) failed.push(f);
+    }
+  }));
+  if (failed.length) throw new Error(`Not deployed: ${failed.join(', ')}. Run this script again.`);
   await q(workerJob(ref));   // last: the worker is there now
 
   const key = (await api('GET', '/api-keys')).map(k => k.api_key).find(k => /^sb_publishable_/.test(k || ''));
-  console.log(`\nThe backend is ready. Point the website at it:\n  node backend/point-site.mjs ${ref} ${key || '<the publishable key, from Project Settings, API keys>'}`);
+  console.log(`\nThe backend is ready. Point the website at it:\n  node backend/point-site.mjs ${ref} ${key || '<the publishable key, from Project Settings, API keys>'}${signIn}`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) main().catch(e => { console.error(e.message); process.exit(1); });

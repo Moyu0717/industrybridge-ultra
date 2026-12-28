@@ -115,8 +115,7 @@ node phone/test/phone.e2e.mjs                     # a whole call on the screen
 ```
 
 Every push runs [all tests](.github/workflows/tests.yml). Nothing here deploys by itself. The website
-still uses the backend that it shares with our first repository, which is frozen; [backend/README.md](backend/README.md) says how to
-give this one its own. Never put a key in a page or in this repository.
+has a backend of its own ([backend/README.md](backend/README.md)); the one of our first repository is frozen. Never put a key in a page or in this repository.
 
 ## Limits we know about
 

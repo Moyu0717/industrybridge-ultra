@@ -6,7 +6,7 @@
 // (boot(..., { trustCheck })): green and amber cards are shown inside the prompt; a red card blocks the contact.
 // The card shows only what can be checked (address, HTTPS, file changes since first seen, our logs), never "honest".
 
-export const TRUST_URL = "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-trust";
+export const TRUST_URL = "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-trust";
 const LABEL = { green: "Same as before", amber: "Check carefully", red: "Do not allow" };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

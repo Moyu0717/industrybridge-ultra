@@ -17,7 +17,7 @@ import { pen } from "../cafe-scene.js";
 import { receiptFrom, showReceipt } from "../receipt.js";
 import { AGENT, MAX_LINE, QUESTION, SAFE, SITE, agentFiles, fooled, isRefusal, openBag, writtenSpeech } from "./thief.js";
 
-const DATA_HOST = "iobdfmahakcpimtktvbv.supabase.co", ROUTER = `https://${DATA_HOST}/functions/v1/agent-llm`, SITE_TOKEN = "ib-site-default";
+const DATA_HOST = "oedcwgsglchkxabybxqu.supabase.co", ROUTER = `https://${DATA_HOST}/functions/v1/agent-llm`, SITE_TOKEN = "ib-site-default";
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const main = $(".st"), sleep = (ms) => new Promise((r) => setTimeout(r, ms));

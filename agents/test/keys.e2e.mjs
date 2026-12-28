@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.argv[2] || "http://127.0.0.1:8099/agents/", HOME = new URL(BASE).host;
-const OURS = "iobdfmahakcpimtktvbv.supabase.co", SITE_TOKEN = "ib-site-default";
+const OURS = "oedcwgsglchkxabybxqu.supabase.co", SITE_TOKEN = "ib-site-default";
 const KNOWN = [
   ["Otari", "otk_v1_us_SECRET", "api.otari.ai"], ["Otari EU", "otk_v1_eu_SECRET", "eu.api.otari.ai"], ["OpenRouter", "sk-or-v1-SECRET", "openrouter.ai"],
   ["Groq", "gsk_SECRET", "api.groq.com"], ["OpenAI", "sk-proj-SECRET", "api.openai.com"], ["Anthropic", "sk-ant-SECRET", "api.anthropic.com"],

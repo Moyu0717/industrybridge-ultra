@@ -14,7 +14,7 @@ Nebius Token Factory: every model        Tavily: web search
 ```
 
 **State on 25 December 2026:** the container builds, starts and answers here and in our tests. It has not run on Nebius yet:
-that needs an account and the new Supabase project. The website still uses the backend that we share with our first repository.
+that needs an account and the new Supabase project. The website uses the Supabase project in [backend/README.md](../backend/README.md), whose functions run on Supabase.
 
 ## Why this split
 

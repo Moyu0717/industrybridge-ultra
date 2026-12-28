@@ -10,8 +10,8 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 
 const URL_ = process.argv[2] || "http://127.0.0.1:8099/agents/";
 const LIVE = process.env.LIVE === "1";
-const ROUTER = "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/agent-llm";
-const MCP = "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/";
+const ROUTER = "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/agent-llm";
+const MCP = "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/";
 const fails = [];
 const ok = (cond, what) => { console.log(`${cond ? "PASS" : "FAIL"} ${what}`); if (!cond) fails.push(what); };
 

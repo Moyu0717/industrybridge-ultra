@@ -3,7 +3,7 @@
  * Never put the secret / service_role key or the database password in this repo.
  * functions: where the server functions run, when that is not Supabase (nebius/README.md). */
 window.IB_SUPABASE = {
-  url: 'https://iobdfmahakcpimtktvbv.supabase.co',
-  key: 'sb_publishable_LTsjlR8bK_M3-Sp3PhnZdA_ymeDNm5i',
+  url: 'https://oedcwgsglchkxabybxqu.supabase.co',
+  key: 'sb_publishable_mP3yXoJN5Mx6eofcLSK9-A_Rs6RHgS8',
   get functions() { return this.url + '/functions/v1'; },
 };

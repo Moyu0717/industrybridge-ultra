@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.argv[2] || "http://127.0.0.1:8099/agents/";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const FN = "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/";
+const FN = "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/";
 const PEER = "https://neohxy.github.io/industrybridge-prototype/";
 // the Sponsor Scout lives on another website and brings the address of its own search, which need not be our backend
 const SCOUT_FN = JSON.parse(fs.readFileSync(path.join(ROOT, "peers/sponsor-scout/agent-manifest.json"), "utf8")).allowed_peers[0] + "/functions/v1/";

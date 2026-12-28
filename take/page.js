@@ -12,7 +12,7 @@ import { createLine, memoryRpc, nextWords, publicLlm } from '../phone/line.js';
 import { mountHandset } from '../phone/handset.js';
 import { withRules } from '../phone/rules.js';
 
-const NET = { url: 'https://iobdfmahakcpimtktvbv.supabase.co', key: 'sb_publishable_LTsjlR8bK_M3-Sp3PhnZdA_ymeDNm5i' };
+const NET = { url: 'https://oedcwgsglchkxabybxqu.supabase.co', key: 'sb_publishable_mP3yXoJN5Mx6eofcLSK9-A_Rs6RHgS8' };
 const $ = (s, r = document) => r.querySelector(s), main = $('.ot'), sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;

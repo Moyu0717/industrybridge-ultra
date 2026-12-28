@@ -15,7 +15,7 @@ import { mountAgentCafe } from "../agent-cafe.js";
 import { receiptFrom, showReceipt } from "../receipt.js";
 import { JOBS, PLAN, ROUNDS, WRITTEN, cleanSay, companyTurn, createTable, mentions, readTurn, rm } from "./table.js";
 
-const ROUTER = "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/agent-llm", SITE_TOKEN = "ib-site-default";
+const ROUTER = "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/agent-llm", SITE_TOKEN = "ib-site-default";
 const TABLE = "https://moyu0717.github.io/industrybridge-ultra/agents/talk/table"; // the name of the table; this page answers it itself
 const TAB = "https://expert-site.invalid/price-agent"; // ".invalid" can never be a real website: this tab holds the files
 const $ = (s, r = document) => r.querySelector(s), sleep = (ms) => new Promise((r) => setTimeout(r, ms));

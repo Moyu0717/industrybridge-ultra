@@ -3,9 +3,9 @@
 // with the visitor's own login, so Row Level Security and the RPC's own checks decide again whether it is allowed.
 // No action runs for a visitor who is not logged in.
 
-const SUPABASE = "https://iobdfmahakcpimtktvbv.supabase.co";
-const PUBLISHABLE = "sb_publishable_LTsjlR8bK_M3-Sp3PhnZdA_ymeDNm5i";
-const SESSION_KEY = "sb-iobdfmahakcpimtktvbv-auth-token";
+const SUPABASE = "https://oedcwgsglchkxabybxqu.supabase.co";
+const PUBLISHABLE = "sb_publishable_mP3yXoJN5Mx6eofcLSK9-A_Rs6RHgS8";
+const SESSION_KEY = "sb-oedcwgsglchkxabybxqu-auth-token";
 const UUID = "^[0-9a-fA-F-]{36}$";
 
 /** The logged-in user's session from supabase-js storage, or null. */

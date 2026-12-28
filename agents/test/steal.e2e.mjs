@@ -7,7 +7,7 @@ import { SAFE, openBag, stolen } from "../steal/thief.js";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = (process.argv[2] || "http://127.0.0.1:8099/agents/") + "steal/";
-const FN = "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/", TEAM = "https://team.example/agents/";
+const FN = "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/", TEAM = "https://team.example/agents/";
 const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*" };
 let failed = 0;
 const ok = (cond, name, detail = "") => { console.log(`${cond ? "PASS" : "FAIL"} ${name}${cond || detail === "" ? "" : `  [${String(detail).slice(0, 300)}]`}`); if (!cond) failed++; };

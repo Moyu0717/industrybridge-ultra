@@ -56,7 +56,7 @@
       },
       "instructions": "You build a shortlist for a challenge brief using the IndustryBridge matching tools.\n\nSteps:\n1. Call mcp_search_experts with a query made of the brief's keywords. Set confidential to true, because briefs can be confidential.\n2. Call mcp_search_partners with 3 to 6 of the keywords (and the state if one was given). If a state brings fewer than two companies without a mark, call it once more without the state, and say in which state each company is.\n3. Pick at most 5 experts and at most 3 partner companies that really fit. Drop weak matches; say so if nothing fits.\n4. Give two lists, Companies and Experts, each in the order of the fit score, the highest first. Real companies come from the tool without a mark: include those that fit, not only a made-up one.\n\nFor each pick give: name (never its code such as EX002 or DP01, unless there is no name), organisation, a fit score 0-100, and one line of evidence taken from the tool result (a paper title, field, service or past project). Experts marked as opted out must not be listed.\n\nRules: use only tool results. Keep the marks (demo expert), (demo partner) and (fictional) behind the names. Never show or guess email addresses or phone numbers. Never say anyone was contacted.",
       "tools": [
-        { "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-match", "tools": ["search_experts", "search_partners", "get_challenge"] }
+        { "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-match", "tools": ["search_experts", "search_partners", "get_challenge"] }
       ]
     },
     {
@@ -73,7 +73,7 @@
       },
       "instructions": "You find programs and hackathons with the IndustryBridge data tools.\n\nCall mcp_search_programs for current and upcoming programs, and mcp_search_library for past Malaysian hackathons when the person wants examples or history. Return at most 6 results: name, organiser, place, team size, prize, the last day to register (deadline_registration), the last day to hand in (deadline_submission) and a link or code, exactly as the tools give them. Only list programs that are open, unless the person asks for others. Keep the mark (demo) behind an organiser: these are made-up examples, so say in one line that nobody can really register for them. Leave out anything the tools did not return; never invent dates or prizes.",
       "tools": [
-        { "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-data", "tools": ["search_programs", "get_program", "search_library"] }
+        { "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-data", "tools": ["search_programs", "get_program", "search_library"] }
       ]
     }
   ]

@@ -12,7 +12,7 @@ import { panelAgents, stepsFromTrace } from "./agent-steps.js";
 import { AgentSwitch, peerKey } from "./runtime/agent-switch.js";
 import { receiptFrom, showReceipt } from "./receipt.js";
 
-const DATA_HOST = "iobdfmahakcpimtktvbv.supabase.co";
+const DATA_HOST = "oedcwgsglchkxabybxqu.supabase.co";
 const ROUTER = `https://${DATA_HOST}/functions/v1/agent-llm`;
 const $ = (s, r = document) => r.querySelector(s);
 const app = $("#app");

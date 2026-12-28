@@ -15,12 +15,12 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/agent-llm",
+    "base_url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/agent-llm",
     "mock": false,
     "publisher_funded": true,
     "note": "Site default router: free for visitors, rate-limited per visitor, sends only to providers that do not train on data (Groq, Cloudflare). A visitor may pick their own router and key instead; that key stays in their browser."
   },
-  "allowed_peers": ["https://iobdfmahakcpimtktvbv.supabase.co"],
+  "allowed_peers": ["https://oedcwgsglchkxabybxqu.supabase.co"],
   "peer_policy": {
     "mode": "open",
     "deny_origins": [],
@@ -29,8 +29,8 @@
   "limits": { "max_depth": 3, "max_agent_calls": 12, "max_remote_calls": 6, "max_seconds": 120 },
   "agent_mcp": {
     "servers": [
-      { "name": "ib-data", "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-data", "access": "read" },
-      { "name": "ib-match", "url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-match", "access": "read" }
+      { "name": "ib-data", "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-data", "access": "read" },
+      { "name": "ib-match", "url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-match", "access": "read" }
     ]
   },
   "actions": { "version": 1, "module": "./actions.js" },

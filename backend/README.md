@@ -3,12 +3,15 @@
 IndustryBridge Ultra gets its own Supabase project. The backend of `industrybridge-platform` and `industrybridge-prototype`
 was handed in for a competition and must not change, so both scripts here refuse to touch it.
 
-**State on 27 December 2026:** the scripts are tested on an empty database in memory. They have not run on a real Supabase
-project yet, and the website still uses the shared backend.
+**State on 28 December 2026:** the project `oedcwgsglchkxabybxqu` is set up with its tables, demo data, functions and job worker,
+and the website in this branch points at it. It has no AI key yet, so no agent can think there. These are the steps, for another
+project or a fresh start:
 
 1. Make a new, empty project at [supabase.com/dashboard](https://supabase.com/dashboard) (region Singapore). Its reference is
    the 20 letters in its address.
-2. Make an access token at [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens).
+2. Make an access token for this project alone at [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens):
+   Database, Auth config, Edge Functions and Edge function secrets "Read and write", Project settings and API keys "Read only".
+   With Project settings on "Read and write" the script also sets the sign-in addresses. Without it, it prints them for you to fill in.
 3. Put the token, and the keys you have, into the shell (never into this repository), and run:
 
    ```

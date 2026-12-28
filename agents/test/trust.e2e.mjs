@@ -7,8 +7,8 @@ import { createRequire } from "node:module";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.argv[2] || "http://127.0.0.1:8099/agents/";
-const ROUTER = "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/agent-llm";
-const TRUST = "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-trust";
+const ROUTER = "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/agent-llm";
+const TRUST = "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-trust";
 const PEER_HOST = "neohxy.github.io";
 const PEER_URL = `https://${PEER_HOST}/industrybridge-prototype/peers/sponsor-scout/sponsor_scout`; // agents/links.json
 const fails = [];

@@ -77,7 +77,7 @@ Two directions, one function. Somebody calls us: the hotline (`_shared/voice.ts`
 Set up, once:
 
 1. Migrations `20261223400100_voice_calls.sql`, `20261223400200_watch_runs.sql`, `20261223400300_ask_by_phone.sql`.
-2. Twilio number → Voice configuration → "A call comes in": Webhook, `https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/voice`, HTTP POST. ConversationRelay has to be allowed in the Twilio account; a trial account does not have it.
+2. Twilio number → Voice configuration → "A call comes in": Webhook, `https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/voice`, HTTP POST. ConversationRelay has to be allowed in the Twilio account; a trial account does not have it.
 3. Function secrets:
 
 | Secret | For |

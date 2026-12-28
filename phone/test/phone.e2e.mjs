@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { answerOf, cors, whoAsks } from "./ai.mjs";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
-const BASE = process.argv[2] || "http://127.0.0.1:8099/phone/", SB = "https://iobdfmahakcpimtktvbv.supabase.co/";
+const BASE = process.argv[2] || "http://127.0.0.1:8099/phone/", SB = "https://oedcwgsglchkxabybxqu.supabase.co/";
 const fails = [];
 const ok = (c, what, more = "") => { console.log(`${c ? "PASS" : "FAIL"} ${what}${c || !more ? "" : `  [${String(more).slice(0, 500)}]`}`); if (!c) fails.push(what); };
 const sse = (o) => [{ choices: [{ index: 0, delta: o }] }, { choices: [{ index: 0, delta: {}, finish_reason: o.tool_calls ? "tool_calls" : "stop" }] }].map((c) => `data: ${JSON.stringify(c)}\n\n`).join("") + "data: [DONE]\n\n";

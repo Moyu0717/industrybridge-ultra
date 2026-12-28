@@ -4,7 +4,7 @@ Three read-only MCP servers, each an Edge Function speaking **Streamable HTTP** 
 
 | Server | URL | Tools |
 | --- | --- | --- |
-| ib-data | `https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-data` | search_programs, get_program, get_profile, find_teammates, list_rooms, get_team, get_submission, search_library |
+| ib-data | `https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-data` | search_programs, get_program, get_profile, find_teammates, list_rooms, get_team, get_submission, search_library |
 | ib-match | `…/functions/v1/ib-match` | search_experts (pgvector, keyword fallback), search_partners, get_challenge, list_proposals, get_offers |
 | ib-research | `…/functions/v1/ib-research` | search_papers (OpenAlex), search_companies_web (Groq browser search → ILMU → Gemini), read_company_page (only sites a search returned) |
 
@@ -21,7 +21,7 @@ Three read-only MCP servers, each an Edge Function speaking **Streamable HTTP** 
 Try it:
 
 ```sh
-curl -s https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/ib-data \
+curl -s https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/ib-data \
   -H "apikey: <publishable key>" -H "content-type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_programs","arguments":{"query":"AI"}}}'
 ```

@@ -8,7 +8,7 @@ import { callPanel, follow } from './watch.js';
 import { mountHandset } from './handset.js';
 import { mountRoom } from './room.js';
 
-const NET = { url: 'https://iobdfmahakcpimtktvbv.supabase.co', key: 'sb_publishable_LTsjlR8bK_M3-Sp3PhnZdA_ymeDNm5i' };
+const NET = { url: 'https://oedcwgsglchkxabybxqu.supabase.co', key: 'sb_publishable_mP3yXoJN5Mx6eofcLSK9-A_Rs6RHgS8' };
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rm = n => `RM ${Number(n).toLocaleString('en-US')}`;

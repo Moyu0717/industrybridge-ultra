@@ -10,7 +10,7 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/agent-llm",
+    "base_url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/agent-llm",
     "mock": false,
     "publisher_funded": true
   },

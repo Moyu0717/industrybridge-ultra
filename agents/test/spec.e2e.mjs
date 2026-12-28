@@ -8,7 +8,7 @@ import { createRequire } from "node:module";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const URL_ = process.argv[2] || "http://127.0.0.1:8099/agents/", ROOT = new URL("../../", import.meta.url);
-const SB = "https://iobdfmahakcpimtktvbv.supabase.co/functions/v1/", PEER = "https://neohxy.github.io/industrybridge-prototype/", LIVE = "https://moyu0717.github.io/industrybridge-ultra/";
+const SB = "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/", PEER = "https://neohxy.github.io/industrybridge-prototype/", LIVE = "https://moyu0717.github.io/industrybridge-ultra/";
 const fails = [];
 const ok = (c, what, more = "") => { console.log(`${c ? "PASS" : "FAIL"} ${what}${c || !more ? "" : `  [${String(more).slice(0, 700)}]`}`); if (!c) fails.push(what); };
 const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*" };
