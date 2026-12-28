@@ -15,6 +15,8 @@ export function namesIn(text) {
   }
   return [...new Set(names)];
 }
+/** "(EX001)" behind a name is our own code for it and means nothing to a visitor. */
+export const withoutCodes = (text) => String(text ?? "").replace(/\s*[([](?:EX|DP|PT)\d{2,4}[)\]]/g, "").replace(/\((?:EX|DP|PT)\d{2,4},\s*/g, "(");
 /** `results`: the trace's agent_result events of this question. Returns the answer, with the lists that it left out. */
 export function withLeftOut(answer, results) {
   const said = flat(answer), missing = [];
