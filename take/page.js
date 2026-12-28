@@ -1,7 +1,9 @@
-/* IndustryBridge · from a photo to a price in one go: three agents read the photo, the public search finds experts, and an AI
- * phones one of them. Everything here is a part that the website already has, joined without a stop in between:
+/* IndustryBridge · from a photo to a price: three agents read the photo, an agent on another website finds who has published
+ * on the problem, and an AI phones an expert. Everything here is a part that the website already has. It stops twice, where a
+ * person decides: what may cross the bridge, and whether to call.
  *   the photo   readPhoto (supabase/functions/_shared/photo_brief.ts), as in the trial
- *   the expert  search_experts of the public ib-match server
+ *   the bridge  the University Agent, behind the trust check and the visitor pass (bridge.js)
+ *   the expert  its people with their papers, and search_experts of the public ib-match server
  *   the call    phone/line.js with the Brief writer, the Caller, the Checker and the Note writer of the server
  * Only a demo expert is ever called, and the phone is the one on this page: the visitor picks it up and answers. Real
  * people are listed with what they published, and nobody contacts them from here.
@@ -20,7 +22,7 @@ const STAND_IN = { name: 'Dr. Aina Rahman (demo expert)', university: 'Demo Rese
 const isDemo = x => /\(demo\b/i.test(x.name || ''), plain = n => String(n).replace(/ \(demo[^)]*\)/i, '');
 
 /* ---- the clock and the steps ---- */
-const STEPS = [['photo', 'Photo'], ['problem', 'Problem'], ['expert', 'Expert'], ['call', 'Call'], ['price', 'Price']];
+const STEPS = [['photo', 'Photo'], ['problem', 'Problem'], ['bridge', 'Bridge'], ['expert', 'Expert'], ['call', 'Call'], ['price', 'Price']];
 const clockText = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 let run = null;
 function step(name) {
@@ -61,6 +63,17 @@ function showProblem(d, final) {
 }
 
 /* ---- 2. the expert ---- */
+/** The University Agent. The visitor sees on a card what it gets, and may say no: then our own list is used alone. */
+async function crossBridge(d) {
+  const gate = $('#ot-gate'), box = $('#ot-experts'), wait = text => { gate.hidden = true; box.hidden = false; box.innerHTML = '<p class="ot-doing"></p>'; box.firstChild.textContent = text; };
+  wait('Checking the University Agent');
+  const { askUniversity } = await import('./bridge.js').catch(e => { console.warn(e); return { askUniversity: async () => ({ state: 'failed', people: [] }) }; });
+  const r = await askUniversity({ router: `${NET.url}/functions/v1/agent-llm`, token: 'ib-site-default', title: d.title, text: d.sentences.join(' '),
+    mount: el => { box.hidden = true; gate.hidden = false; if (!el.isConnected) { gate.replaceChildren(el); if (innerWidth < 941) gate.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); } $('.ns-consent-actions .main', el)?.focus({ preventScroll: true }); },
+    onIn: () => wait('The University Agent reads public records of papers') });
+  gate.hidden = true; return r;
+}
+const NO_VISIT = { declined: 'You kept the University Agent outside, so nothing was sent to it.', refused: 'The University Agent could not be checked, so nothing was sent to it.', late: 'The University Agent took too long.', failed: 'The University Agent did not answer.', in: 'The University Agent found nobody in the public records.' };
 /** Only the title goes there, and the search is by meaning, so it finds the field and not just the same words. */
 async function findExperts(d) {
   const r = await fetch(`${NET.url}/functions/v1/ib-match`, { method: 'POST', signal: AbortSignal.timeout(20000), headers: { 'content-type': 'application/json', accept: 'application/json', apikey: NET.key },
@@ -70,18 +83,33 @@ async function findExperts(d) {
   return out.structuredContent?.result ?? JSON.parse(out.content[0].text);
 }
 /** The four best, and among them the demo expert who can be called. Without one in the list a stand-in takes the call. */
-function choose(found) {
-  const top = found.slice(0, 4), callee = found.find(isDemo) || STAND_IN;
+function choose(found, papers = []) {
+  const callee = found.find(isDemo) || STAND_IN; if (papers.length) return { callee, rows: [...papers, callee] };
+  const top = found.slice(0, 4);
   return { callee, rows: top.includes(callee) ? top : [...top.slice(0, 3), callee] };
 }
-function showExperts({ callee, rows }) {
+function showExperts({ callee, rows }, note) {
   const el = $('#ot-experts'); el.hidden = false;
-  el.innerHTML = `<h2>${rows.length > 1 ? 'Who could solve it' : 'An expert for the call'}</h2><ol>${rows.map((x, i) => `<li style="--i:${i}"${x === callee ? ' class="call"' : ''}><b></b><span></span><small></small>${x === callee ? ' <em>You play this one</em>' : ''}</li>`).join('')}</ol>`;
-  rows.forEach((x, i) => { const li = $(`li:nth-child(${i + 1})`, el); $('b', li).textContent = plain(x.name); $('span', li).textContent = [...(x.fields || []).slice(0, 2)].join(', ') || 'Takes the call for this page';
+  el.innerHTML = `<h2>${rows.length > 1 ? 'Who could solve it' : 'An expert for the call'}</h2>${rows.some(x => x.papers) ? '<p class="ot-small">The University Agent found these papers. Open them to see whether they fit. Nobody contacts the authors from here.</p>' : ''}<ol>${rows.map((x, i) => `<li style="--i:${i}"${x === callee ? ' class="call"' : ''}><b></b><span></span><small></small>${x === callee ? ' <em>You play this one</em>' : ''}</li>`).join('')}</ol>`;
+  if (note) { const p = document.createElement('p'); p.className = 'ot-small'; p.textContent = note; el.append(p); }
+  rows.forEach((x, i) => { const li = $(`li:nth-child(${i + 1})`, el); $('b', li).textContent = plain(x.name);
+    if (x.papers) {
+      const p = x.papers[0], t = document.createElement(p.doi ? 'a' : 'i'); t.textContent = p.title; if (p.doi) Object.assign(t, { href: p.doi, target: '_blank', rel: 'noopener noreferrer' });
+      $('span', li).append(t, p.year ? ` (${p.year})` : ''); $('small', li).textContent = [x.university, x.state].filter(Boolean).join(', '); return;
+    }
+    $('span', li).textContent = [...(x.fields || []).slice(0, 2)].join(', ') || 'Takes the call for this page';
     $('small', li).textContent = isDemo(x) ? 'Made up, for this demo' : x.university || ''; });
 }
 
 /* ---- 3. the call ---- */
+/** Nobody is called before the visitor says so. */
+function mayCall(callee) {
+  return new Promise(done => {
+    const el = document.createElement('div'); el.className = 'ot-go ot-ask'; el.innerHTML = '<button type="button" class="main"></button><button type="button">Do not call</button>';
+    const [yes, no] = el.children; yes.textContent = `Call ${plain(callee.name)}`; const say = v => { el.remove(); ears(); done(v); };
+    yes.onclick = () => say(true); no.onclick = () => say(false); $('#ot-experts').append(el); el.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); yes.focus({ preventScroll: true });
+  });
+}
 function call(d, callee) {
   return new Promise(done => {
     let hush = () => {}, said = '', over = false;
@@ -106,32 +134,32 @@ async function start(image, hint, clip = false) {
   if (run && !run.over) return;
   ears();
   const mine = run = { took: {}, at: '', since: 0, t0: performance.now(), over: false, saved: false, rules: false };
-  $('#ot-start').hidden = true; $('#ot-film').hidden = false; $('#ot-end').replaceChildren(); $('#ot-experts').hidden = true; $('.ot-words').replaceChildren(); $('.ot-pic img').src = image; rest();
+  $('#ot-start').hidden = true; $('#ot-film').hidden = false; $('#ot-end').replaceChildren(); $('#ot-experts').hidden = $('#ot-gate').hidden = true; $('.ot-words').replaceChildren(); $('.ot-pic img').src = image; rest();
   main.classList.add('busy'); scrollTo(0, 0); step('photo');
   const tick = setInterval(() => { $('#ot-clock').textContent = clockText(performance.now() - mine.t0); }, 250); $('#ot-clock').textContent = '0:00';
   let error = '', facts = null;
   try {
     doing('Looking at the photo');
     const d = await read(image, hint, clip, p => { if (p.seen) { step('problem'); $('.ot-words').innerHTML = `<ul class="ot-seen">${p.seen.seen.map((s, i) => `<li style="--i:${i}">${esc(s)}</li>`).join('')}</ul>`; doing('Writing down the problem'); } if (p.draft) { showProblem(p.draft); doing('Comparing every line with the photo'); } });
-    showProblem(d, true); step('expert');
-    const box = $('#ot-experts'); box.hidden = false; box.innerHTML = '<p class="ot-doing">Searching the experts</p>';
-    let found = []; try { found = await findExperts(d); } catch (e) { console.warn('experts', e); }
-    const chosen = choose(found); showExperts(chosen); if (!found.length) box.insertAdjacentHTML('beforeend', '<p class="ot-small">The expert search did not answer, so a made-up expert takes the call.</p>');
-    await sleep(calm ? 0 : 2600);
-    step('call'); facts = await call(d, chosen.callee);
+    showProblem(d, true); step('bridge');
+    const ours = findExperts(d).catch(e => { console.warn('experts', e); return []; });   // our own list, asked at the same time
+    const uni = await crossBridge(d); step('expert');
+    const found = await ours, chosen = choose(found, uni.people);
+    showExperts(chosen, [!uni.people.length && NO_VISIT[uni.state], !found.length && 'The expert search did not answer, so a made-up expert takes the call.'].filter(Boolean).join(' '));
+    if (await mayCall(chosen.callee)) { step('call'); facts = await call(d, chosen.callee); } else { step('price'); facts = { status: 'off', result: {} }; }
   } catch (e) { error = e.message; }
   clearInterval(tick); const total = performance.now() - mine.t0; $('#ot-clock').textContent = clockText(total); mine.over = true; main.classList.remove('busy');
   paintEnd({ error, facts, total });
 }
 function paintEnd({ error, facts, total }) {
   const el = $('#ot-end'), r = facts?.result || {}, priced = r.outcome === 'offer' && r.price_rm;
-  const lines = facts ? resultLines(r, facts.status).slice(priced ? 1 : 0) : [];
+  const lines = facts?.status === 'off' ? ['Nobody was called'] : facts ? resultLines(r, facts.status).slice(priced ? 1 : 0) : [];
   main.dataset.now = 'end'; $('#ot-steps li[aria-current]')?.classList.replace('on', priced || r.outcome === 'referral' ? 'ok' : 'no'); doing('');
   el.innerHTML = `<div class="ot-price${priced ? '' : ' none'}"><h2></h2><p></p><ul></ul><div class="ot-go"><button type="button" class="main">Another photo</button></div></div>`;
   $('h2', el).textContent = priced ? `RM ${Number(r.price_rm).toLocaleString('en-US')}${r.weeks ? ` in about ${r.weeks} weeks` : ''}` : error ? 'It stopped here' : lines.shift() || 'No price this time';
   $('p', el).textContent = error || (priced ? `${clockText(total)} after the photo. Nothing is binding until a person accepts it.` : `${clockText(total)} after the photo.`);
   $('ul', el).innerHTML = lines.map(l => `<li>${esc(l)}</li>`).join('');
-  const how = [run.saved && 'The answers about the sample photo are saved ones. The search and the call were live.', run.rules && 'The free AI was busy during the call, so simple rules understood your answers.'].filter(Boolean).join(' ');
+  const how = [run.saved && `The answers about the sample photo are saved ones. ${facts?.status === 'off' ? 'The search was' : 'The search and the call were'} live.`, run.rules && 'The free AI was busy during the call, so simple rules understood your answers.'].filter(Boolean).join(' ');
   if (how) $('ul', el).insertAdjacentHTML('afterend', `<p class="ot-small">${how}</p>`);
   // the last step is a person's: nothing goes on without this press
   if (priced || r.outcome === 'referral') {

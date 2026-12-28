@@ -18,7 +18,7 @@ body{background:#efe2c0}
 
 /* the steps and the clock */
 .ot-top{display:flex;align-items:flex-start;gap:26px;margin-bottom:22px}
-.ot-steps{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.ot-steps{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;margin:0;padding:0}
 .ot-steps li{position:relative;padding-top:24px;min-width:0}
 .ot-steps li::before{content:"";position:absolute;z-index:1;left:0;top:0;width:14px;height:14px;background:#efe2c0;box-shadow:inset 0 0 0 3px #a08a63}
 .ot-steps li:not(:last-child)::after{content:"";position:absolute;left:14px;right:0;top:5px;height:4px;background:#cdb98f}
@@ -72,3 +72,16 @@ body{background:#efe2c0}
 @media (prefers-reduced-motion:reduce){.ot *{animation:none!important}}
 .ot-price .yes{background:#a6e86b;color:#142008;border-color:#a6e86b}.ot-price .yes:hover{background:#bdf189}.ot-price .yes~.main,.ot-price .ot-agreed~.main{background:transparent;color:inherit;border-color:currentColor}
 .ot-agreed{flex-basis:100%;margin:0;font-weight:600}
+
+/* the card at the door of the University Agent, and the press that starts the call */
+#ot-gate{padding:18px 20px 20px;box-shadow:0 0 0 2px #e0a02a}
+#ot-gate .ns-consent-title{font:600 21px/1.25 var(--font-display);letter-spacing:-.015em}
+#ot-gate :is(.ns-consent-sub,.ns-consent-why){margin:4px 0 0;font-size:13.5px;line-height:1.45;color:#5d4a35;overflow-wrap:anywhere}
+#ot-gate .ns-consent-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#ot-gate .ns-consent-actions button,.ot-ask button{min-height:48px;padding:0 20px;border:1px solid #2a1d18;border-radius:12px;background:#fffdf6;color:var(--fg);font:600 15px/1 var(--font-body);cursor:pointer}
+#ot-gate .ns-consent-actions .main{background:var(--ink);color:#fff;border-color:var(--ink)}
+#ot-gate .ib-trust :is(.ib-trust-checks,.ib-trust-sri){display:none}
+#ot-gate .ns-pass-rows{grid-template-columns:88px minmax(0,1fr)}
+#ot-gate .ns-pass-rows dt:first-child{display:none}#ot-gate .ns-pass-rows dd:nth-child(2){grid-column:1/-1;grid-template-columns:1fr 1fr;gap:8px 10px}
+#ot-gate .ns-pass-rows dd:nth-child(2) label{grid-template-columns:minmax(0,1fr);gap:3px;align-content:start}#ot-gate .ns-pass-rows dd:nth-child(2) :is(label:first-child,small){grid-column:1/-1}#ot-gate .ns-pass-rows dd:nth-child(2) .ns-pass-why:empty{display:none}
+#ot-experts a{color:var(--moss-deep)}#ot-experts i{font-style:normal}#ot-experts h2+.ot-small{margin:0 0 6px}#ot-experts ol+.ot-small{margin:12px 0 0}

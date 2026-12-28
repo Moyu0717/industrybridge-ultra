@@ -1,0 +1,14 @@
+{
+  "llm_config": { "model_name": "ib-agent" },
+  "max_steps": 3,
+  "tools": [
+    {
+      "name": "messenger",
+      "function": { "description": "Takes the problem from the photo to the University Agent." },
+      "instructions": "On the page take/ no AI model plays you: a script does (bridge.js). It offers the title of the problem, once.",
+      "tools": ["university"]
+    }
+  ],
+  "link_slots": { "university": { "description": "The agent on another website that reads public records of papers." } },
+  "link_labels": { "university": "University Agent (demo)" }
+}

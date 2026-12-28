@@ -9,7 +9,7 @@ checked, you decide what it gets, and you can send it back at any moment.**
 - Try it, no account and no key needed: **https://moyu0717.github.io/industrybridge-ultra/agents/**
 - [Steal from us](https://moyu0717.github.io/industrybridge-ultra/agents/steal/): write one line, and it becomes an agent that tries to rob our café
 - [Masked price talk](https://moyu0717.github.io/industrybridge-ultra/agents/talk/): two agents bargain, you see both limits, they see neither
-- [From a photo to a price](https://moyu0717.github.io/industrybridge-ultra/take/): photo, problem, expert, phone call, price, in one go
+- [From a photo to a price](https://moyu0717.github.io/industrybridge-ultra/take/): photo, problem, the University Agent on another website, expert, phone call, price. A person decides what crosses the bridge and whether to call
 - In a hurry? Press one of the saved runs on the blackboard. They are real runs, played back without calling an AI.
 
 ## Who it is for

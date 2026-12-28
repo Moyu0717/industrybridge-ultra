@@ -10,8 +10,9 @@ it after a clear yes. The factory watches every step and can end the call with o
   Press "Let it ring", pick up, and be the expert. Speak or type.
 - **As the company:** https://moyu0717.github.io/industrybridge-ultra/index.html?trial=company#offers, then "Ask by phone".
 
-- **From a photo to a price:** https://moyu0717.github.io/industrybridge-ultra/take/ joins the photo, the expert search and
-  this call without a stop. Only a made-up expert is called there.
+- **From a photo to a price:** https://moyu0717.github.io/industrybridge-ultra/take/ joins the photo, the University
+  Agent on another website, the expert search and this call. A person decides what crosses the bridge and whether to call.
+  Only a made-up expert is called there.
 
 When the free AI is used up during a call on the screen, simple rules (`rules.js`) understand prices, times, a yes and a no,
 and the phone says so.

@@ -26,7 +26,7 @@
     <div class="ot-left">
       <section id="ot-start">
         <h1>From a photo to a price</h1>
-        <p class="ot-lead">Show what goes wrong at work. AI agents write down the problem, find an expert and phone them for a price.</p>
+        <p class="ot-lead">Show what goes wrong at work. AI agents write down the problem, ask an agent at a university website who knows about it, and phone an expert for a price.</p>
         <form id="ot-form">
           <label for="ot-hint">What goes wrong? <span>One sentence, optional</span></label>
           <input id="ot-hint" maxlength="300" autocomplete="off" placeholder="We only find out at the final test">
@@ -35,13 +35,14 @@
             <input type="file" id="ot-file" accept="image/*,video/*" capture="environment"><label for="ot-file" class="ot-file">Take a photo</label>
           </div>
         </form>
-        <p class="ot-note">Leave out faces and names. AI models read your photo and what you say on the phone, and we keep neither. The phone is the one on this page, no real one rings.</p>
+        <p class="ot-note">Leave out faces and names. AI models read your photo and what you say on the phone, and we keep neither. You decide what goes to the other website and whether to call. The phone is the one on this page, no real one rings.</p>
       </section>
       <section id="ot-film" hidden aria-live="polite">
         <div class="ot-top"><ol id="ot-steps" class="ot-steps"></ol><div id="ot-clock" class="ot-clock" role="timer">0:00</div></div>
         <div id="ot-end"></div>
         <div class="ot-cards">
           <article class="ot-card" id="ot-problem"><div class="ot-pic"><img alt="The photo"><i></i></div><div class="ot-words"></div></article>
+          <article class="ot-card" id="ot-gate" hidden></article>
           <article class="ot-card" id="ot-experts" hidden></article>
         </div>
       </section>

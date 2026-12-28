@@ -1,0 +1,21 @@
+{
+  "brand": "IndustryBridge photo to price",
+  "networks": [
+    {
+      "name": "photo_bridge",
+      "front_man": "messenger",
+      "hocon": "./bridge.network.json",
+      "description": "The bridge of take/: the problem from a photo goes to the University Agent on another website, after the visitor agrees.",
+      "tags": ["research", "university"]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://oedcwgsglchkxabybxqu.supabase.co/functions/v1/agent-llm",
+    "mock": false,
+    "publisher_funded": true
+  },
+  "allowed_peers": ["https://ib-university-demo.github.io"],
+  "peer_policy": { "mode": "allowlist", "deny_origins": [], "note": "Only the University Agent. It passes the trust check, gets the lines on its visitor pass and is let in by the visitor." },
+  "limits": { "max_depth": 2, "max_agent_calls": 4, "max_remote_calls": 1, "max_seconds": 180 },
+  "deployment": { "mode": "static", "self_contained_runtime": true }
+}
