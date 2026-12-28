@@ -3894,7 +3894,7 @@ function openPhotos(ev){
   const caps=['Opening talk','Teams at work','Mentor rounds','Late-night build','Final demos','Awards'];
   openModal(`<div><span class="eyebrow">Event photos</span><h2 id="modal-title">${esc(ev.title)}</h2><p class="muted" style="font-size:13px;margin:2px 0 0">${fmtDate(new Date(ev.date))} · ${esc(ev.organiser)}</p></div>
     <div class="ph-grid">${caps.map((c,i)=>`<figure>${sceneSVG({...fake,id:ev.id+i})}<figcaption>${c}</figcaption></figure>`).join('')}</div>
-    <p class="muted" style="font-size:12.5px;margin:0">${ready?'The full album is in a shared Google Drive folder.':'Drive folder link not set yet. Put it in EVENT_PHOTOS_URL at the top of the script.'}</p>
+    <p class="muted" style="font-size:12.5px;margin:0">${ready?'The full album is in a shared Google Drive folder.':'The organiser has not shared an album yet.'}</p>
     <div class="modal-actions"><button class="btn ghost" type="button" data-close>Close</button>${ready?`<a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">Open in Google Drive ${I('external','sm')}</a>`:`<button class="btn primary" type="button" disabled>Open in Google Drive</button>`}</div>`,true);
 }
 /* The signed-in student's own record on IndustryBridge (certificates and photos come from here, not from the real archive) */
@@ -4553,8 +4553,8 @@ $$('.step').forEach(s=>s.addEventListener('click',()=>{const n=+s.dataset.step;i
 const SP_NOW=new Date();
 const spRM=n=>'RM'+n.toLocaleString('en-MY');
 const spList=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0]||'';
-const spTopicWord=t=>t==='AI'||t==='GovTech'?t:t.toLowerCase();
-const SP_TOPICS=['All',...[...new Set(HACKATHON_ARCHIVE.map(a=>a.topic))].sort()];
+const spTopicWord=t=>/^(AI|GovTech|IoT|Web3)$/.test(t)?t:t.toLowerCase();
+const spTopics=()=>['All',...[...new Set(HACKATHON_ARCHIVE.map(a=>a.topic))].sort()];   // the rows of the database come in later
 const spEvents=(name,topic)=>HACKATHON_ARCHIVE.filter(a=>(!name||a.sponsors.includes(name))&&(!topic||topic==='All'||a.topic===topic)&&a.sponsors.length);
 function spAll(topic){
   const by={};spEvents(null,topic).forEach(a=>a.sponsors.forEach(n=>{(by[n]=by[n]||{n,ev:[]}).ev.push(a)}));
@@ -4578,33 +4578,37 @@ function spScore(s,topics){
   const loyal=s.back?10:0;
   return {s,topics,inTopic,total:topic+record+timing+loyal,parts:[['Topic fit',topic,50],['Track record',record,25],['Timing',timing,15],['Came back',loyal,10]]};
 }
-function spSuggest(track){return spAll('All').map(s=>spScore(s,TRACK_TOPICS[track]||['AI'])).filter(Boolean).sort((a,b)=>b.total-a.total).slice(0,4)}
+function spSuggest(topics){return spAll('All').map(s=>spScore(s,topics)).filter(Boolean).sort((a,b)=>b.total-a.total).slice(0,4)}
+/* The topics of a plan that the agents wrote, from its own words: the special ones first, AI last because nearly every plan has it */
+const TOPIC_WORDS=[['Cybersecurity',/cyber|phishing/],['Fintech',/fintech|financ|bank|payment/],['Semiconductor',/semicon|\bchips?\b|circuit|solder/],['Web3',/web3|blockchain/],['Agriculture',/agri|farm|crop|palm oil/],['Sustainability',/sustainab|waste|recycl|carbon|energy|green/],['Climate',/climate|flood/],['Water & utilities',/water|utilit/],['Health',/health|hospital|clinic/],['Education',/educat|school|teaching/],['Smart city',/smart cit|traffic|transport|urban/],['Tourism',/touris|heritage/],['Industry 4.0',/factor|manufactur|industry 4/],['Manufacturing',/factor|manufactur/],['IoT',/\biot\b|sensor/],['GovTech',/government|public service/],['Data science',/data ?thon|data science/],['AI',/\bai\b|machine learning|computer vision|agentic/],['Software',/software|\bapps?\b|web/]];
+function planTopics(text){const t=String(text||'').toLowerCase(),hit=TOPIC_WORDS.filter(([,re])=>re.test(t)).map(([n])=>n);return hit.length?hit.slice(0,3):['Software','AI']}
+let spPlan=null;   // {topics, ready}: the plan that is open in Program plan. ready: it is a program, so a sponsor can be kept for it
 const TRACK_TOPICS={'Logistics + Sustainability':['Climate','Water & utilities'],'AI + Manufacturing':['AI','Software'],'Climate + Sustainability':['Climate','Water & utilities'],'Finance + No-code':['Fintech'],'Health + AI':['AI'],'Cybersecurity + AI':['Cybersecurity','AI'],'Data Science + Public sector':['GovTech','AI']};
 function spReason(x){
   const s=x.s,last=s.last;
   return [x.inTopic?`Backed ${x.inTopic} ${spList(x.topics.filter(t=>s.all.some(a=>a.topic===t)).map(spTopicWord))} event${x.inTopic>1?'s':''} since 2024`:`Backs ${spList(s.topics.map(spTopicWord))}`,
-    `latest: ${last.title}`,s.back?`backed events in ${s.years.join(' and ')}`:''].filter(Boolean).join(' · ');
+    `latest: ${last.title}`,s.back?`backed events in ${spList(s.years)}`:''].filter(Boolean).join(' · ');
 }
 function spSuggestHTML(){
-  const track=$('#b-track').value,list=spSuggest(track);
+  const topics=spPlan?spPlan.topics:TRACK_TOPICS[$('#b-track').value]||['AI'],list=spSuggest(topics);
   return `<div class="sp-sug" id="sp-sug">
-    <div class="sp-sug-head"><span class="rsec-ico">${I('coin')}</span><div><b>Suggested sponsors</b><small>From real Malaysian hackathons, 2024–2026 · ranked for ${track}</small></div><button class="link-btn" type="button" data-sp-all="${(TRACK_TOPICS[track]||['All'])[0]}">All sponsors ${I('arrow','sm')}</button></div>
+    <div class="sp-sug-head"><span class="rsec-ico">${I('coin')}</span><div><b>Suggested sponsors</b><small>From real Malaysian hackathons, 2024–2026 · ranked for ${esc(spList(topics.map(spTopicWord)))}</small></div><button class="link-btn" type="button" data-sp-all="${esc(topics[0])}">All sponsors ${I('arrow','sm')}</button></div>
     <div class="sp-list">${list.map(spSugRow).join('')||'<p class="sp-empty">No sponsor in the 2024–2026 records has backed this topic yet.</p>'}</div>
-    <p class="sp-fine">Match score: topic fit, track record, timing and whether they came back, all from the events they publicly backed. How much each sponsor gave isn't published, so it isn't part of the score.</p>
+    <p class="sp-fine">Match score: topic fit, track record, timing and whether they came back, all from the events they publicly backed. How much each sponsor gave isn't published, so it isn't part of the score.${spPlan&&!spPlan.ready?' Create the draft program to keep a sponsor on your board.':''}</p>
   </div>`;
 }
 function spSugRow(x){
-  const k=spSlug(x.s.n),rec=OUTREACH.find(r=>r.sp===x.s.n&&r.ev===draft.title),sent=!!rec;
+  const k=spSlug(x.s.n),rec=OUTREACH.find(r=>r.sp===x.s.n&&r.ev===(spProgram()?.name||draft.title)),sent=!!rec;
   return `<div class="sp-item">
     <div class="sp-item-main">${spMark(x.s.n,36)}<div class="sp-item-txt"><b>${esc(x.s.n)}</b><span>${esc(spReason(x))}</span></div>
       <div class="sp-score" title="Match score out of 100"><b>${x.total}</b><small>match</small></div></div>
     <div class="sp-item-foot"><span class="mtag accent">${x.s.all.length} event${x.s.all.length>1?'s':''} backed</span>${x.s.topics.map(t=>`<span class="mtag">${t}</span>`).join('')}
       <span class="sp-actions"><button class="link-btn" type="button" data-sp-why aria-expanded="false">Why this match</button><button class="link-btn" type="button" data-sp-open="${k}">Profile</button>
-      <button class="btn sm ${sent?'ghost':'primary'}" type="button" data-sp-intro="${k}"${sent?' disabled':''}>${sent?`${I('check','sm')}${SP_STAGES.find(st=>st[0]===rec.stage)[1]}`:'Add to outreach'}</button></span></div>
+      ${spPlan&&!spPlan.ready?'':`<button class="btn sm ${sent?'ghost':'primary'}" type="button" data-sp-intro="${k}"${sent?' disabled':''}>${sent?`${I('check','sm')}${SP_STAGES.find(st=>st[0]===rec.stage)[1]}`:'Add to outreach'}</button>`}</span></div>
     <div class="sp-why" hidden>${x.parts.map(([l,v,m])=>`<div><span>${l}</span><span class="sp-why-bar"><i style="width:${Math.round(v/m*100)}%"></i></span><b>${v}/${m}</b></div>`).join('')}</div>
   </div>`;
 }
-function spRefreshSuggest(){const el=$('#sp-sug');if(el)el.outerHTML=spSuggestHTML()}
+function spRefreshSuggest(){const el=$('#og-sponsors .sp-sug')||$('#sp-sug');if(el)el.outerHTML=spSuggestHTML()}
 const SP_STAGES=[['todo','To contact'],['intro','Intro sent'],['talks','In talks'],['committed','Committed'],['later','Not now']];
 const OUTREACH=[];// filled in by the organiser
 const spState={topic:'All',view:{rank:'chart',months:'chart'}};
@@ -4616,30 +4620,37 @@ function openSponsor(k){
     <div class="facts"><div><small>Events backed</small><b>${s.all.length}</b></div><div><small>Years</small><b>${s.years.join(', ')}</b></div><div><small>Came back</small><b>${s.back?'Yes':'Not yet'}</b></div><div><small>Topics</small><b>${s.topics.join(', ')}</b></div></div>
     <div><small class="sp-lbl">Events in 2024–2026</small><ul class="sp-hist">${ev.map(a=>`<li><span>${arWhen(a)}</span><b>${esc(a.title)}</b><span class="mtag">${a.topic}</span><span class="num">${a.prize?esc(a.prize):'Prize not published'}</span><span>${spSrc(a)}</span></li>`).join('')}</ul></div>
     <p class="sp-fine">How much ${esc(s.n)} gave to each event, and who to contact, aren't public. Add the contact you were given when you put them on your outreach board.</p>
-    <div class="modal-actions"><button class="btn ghost" type="button" data-close>Close</button><button class="btn primary" type="button" data-sp-intro="${k}">Add to outreach for ${esc(draft.title)} ${I('arrow','sm')}</button></div>`,true);
+    <div class="modal-actions"><button class="btn ghost" type="button" data-close>Close</button><button class="btn primary" type="button" data-sp-intro="${k}">Add to outreach ${I('arrow','sm')}</button></div>`,true);
 }
 /* Add a sponsor to your outreach board. You type the contact; a draft message is ready to copy. */
-function openIntro(k){
-  const s=spByKey(k);if(!s)return;const title=draft.title,track=$('#b-track').value,weeks=parseInt($('#b-duration').value),aud=$('#b-audience').value.toLowerCase(),fmt=$('#b-format').value.toLowerCase();
+const spProgram=()=>{const t=window.IB&&IB.staff;return t&&t.managed.find(p=>p.id===t.mgCur)||null};   // the program of the organiser that this is about
+async function openIntro(k,contact=''){
+  const s=spByKey(k);if(!s)return;
+  if(ME&&IB.staff)await IB.staff.loadManaged();
+  const prog=spProgram(),mine=prog?IB.staff.managed:[];
+  if(ME&&!prog){closeModal();toast('Create a program first: a sponsor is kept for one of your programs.');go('studio-plan');return}
+  const title=prog?prog.name:draft.title,what=({online:'an online',physical:'an in-person',hybrid:'a hybrid'}[prog&&prog.format]||'a')+' '+String(prog&&prog.kind||'hackathon').toLowerCase();
   const recent=[...s.all].sort((a,b)=>b.sortKey.localeCompare(a.sortKey)).slice(0,2).map(a=>a.title);
   const body=`Subject: Sponsorship invitation: ${title}
 
 Hello ${s.n} team,
 
-I'm writing from the ${PEOPLE.organizer.name}. We're running ${title}, a ${weeks}-week ${fmt} challenge for ${aud}. ${TRACKS[track]?.tag||''}
+This is ${myName()}. We are organising ${title}, ${what} for students in Malaysia.
 
-Why we thought of you: you've backed student hackathons such as ${spList(recent)}, and this program is in the same space.
+Why we thought of you: you have backed events such as ${spList(recent)}.
 
-Our ask: [amount and partner tier]. That includes your logo on the program page and posters, a seat on the final judging panel, and access to finalists' profiles.
+Our ask: [amount]. In return: [what you can offer, for example your logo on the poster or a seat on the judging panel].
 
 Could we find 20 minutes next week to talk it through?
 
 Best regards,
-${PEOPLE.organizer.name}`;
+${myName()}`;
   openModal(`<div><span class="eyebrow">Add to outreach</span><h2 id="modal-title">${esc(s.n)}</h2></div>
-    <div class="field"><label for="sp-contact">Contact <span class="muted" style="font-weight:400">· the team inbox or person they gave you</span></label><input class="text-input" id="sp-contact" placeholder="e.g. sponsorship inbox from their website" autocomplete="off"></div>
+    ${mine.length>1?`<div class="field"><label for="sp-prog">For your program</label><select class="field-select" id="sp-prog">${mine.map(p=>`<option value="${p.id}"${p.id===prog.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select></div>`:''}
+    <div class="field"><label for="sp-contact">Contact <span class="muted" style="font-weight:400">· the team inbox or person they gave you</span></label><input class="text-input" id="sp-contact" placeholder="e.g. sponsorship inbox from their website" autocomplete="off" value="${esc(contact)}"></div>
     <div class="field"><label for="sp-msg">Message <span class="badge accent round">Draft · edit freely</span></label><textarea id="sp-msg" class="textarea sp-msg" rows="12">${esc(body)}</textarea></div>
     <div class="modal-actions"><button class="btn ghost" type="button" id="sp-copy">${I('file','sm')}Copy text</button><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn primary" type="button" id="sp-send" data-k="${k}">Add to board ${I('arrow','sm')}</button></div>`,true);
+  const pick=$('#sp-prog');if(pick)pick.onchange=()=>{IB.staff.mgCur=pick.value;openIntro(k,$('#sp-contact').value)};
 }
 
 /* Insights page */
@@ -4704,7 +4715,7 @@ function spStackHTML(){
 function renderSponsors(){
   if(!$('#sp-topics'))return;
   const topic=spState.topic,list=spAll(topic),label=topic==='All'?'all topics':topic,evs=HACKATHON_ARCHIVE.filter(a=>topic==='All'||a.topic===topic);
-  $('#sp-topics').innerHTML=SP_TOPICS.filter(t=>t==='All'||t===topic||HACKATHON_ARCHIVE.some(a=>a.topic===t)).map(t=>`<button type="button" data-sp-topic="${t}" class="${t===topic?'on':''}" aria-pressed="${t===topic}">${t==='All'?'All topics':t}<small>${HACKATHON_ARCHIVE.filter(a=>t==='All'||a.topic===t).length}</small></button>`).join('');
+  $('#sp-topics').innerHTML=spTopics().filter(t=>t==='All'||t===topic||HACKATHON_ARCHIVE.some(a=>a.topic===t)).map(t=>`<button type="button" data-sp-topic="${t}" class="${t===topic?'on':''}" aria-pressed="${t===topic}">${t==='All'?'All topics':t}<small>${HACKATHON_ARCHIVE.filter(a=>t==='All'||a.topic===t).length}</small></button>`).join('');
   const named=evs.filter(a=>a.sponsors.length).length,prized=evs.filter(a=>a.prize).length,back=list.filter(s=>s.back).length;
   $('#sp-stats').innerHTML=`<div class="stat-c"><b>${evs.length}</b><span>Hackathons · 2024–2026</span></div><div class="stat-c"><b>${list.length}</b><span>Named sponsors</span></div><div class="stat-c"><b>${named}<small>/ ${evs.length}</small></b><span>Name a sponsor</span></div><div class="stat-c"><b>${back}</b><span>Came back another year</span></div>`;
   $('#sp-note').innerHTML=`Real events from public sources · ${prized} of ${evs.length} published a prize · <a href="#archive">see all events</a>`;
@@ -4746,11 +4757,11 @@ $('#view-sponsors').addEventListener('click',e=>{
 });
 $('#view-sponsors').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-sp-open]')){e.preventDefault();openSponsor(e.target.dataset.spOpen)}});
 $('#view-sponsors').addEventListener('change',e=>{const sel=e.target.closest('[data-sp-stage]');if(!sel)return;const o=OUTREACH[+sel.dataset.spStage];o.stage=sel.value;renderOutreach();toast(`${o.sp} moved to ${SP_STAGES.find(x=>x[0]===sel.value)[1]}`)});
-$('#rec').addEventListener('click',e=>{
+$('#view-studio-plan').addEventListener('click',e=>{
   const w=e.target.closest('[data-sp-why]');if(w){const box=w.closest('.sp-item').querySelector('.sp-why');box.hidden=!box.hidden;w.setAttribute('aria-expanded',!box.hidden);w.textContent=box.hidden?'Why this match':'Hide breakdown';return}
   const op=e.target.closest('[data-sp-open]');if(op){openSponsor(op.dataset.spOpen);return}
   const it=e.target.closest('[data-sp-intro]');if(it){openIntro(it.dataset.spIntro);return}
-  const all=e.target.closest('[data-sp-all]');if(all){spState.topic=SP_TOPICS.includes(all.dataset.spAll)?all.dataset.spAll:'All';renderSponsors();go('sponsors')}
+  const all=e.target.closest('[data-sp-all]');if(all){spState.topic=spTopics().includes(all.dataset.spAll)?all.dataset.spAll:'All';renderSponsors();go('sponsors')}
 });
 $('#modal-body').addEventListener('click',e=>{
   const send=e.target.closest('#sp-send');

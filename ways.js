@@ -14,16 +14,16 @@
       note: 'No account needed. The expert is made up, and the phone rings on the page.', steps: [
         ['Photo', 'Show what goes wrong, or use ours.'], ['Problem', 'AI writes it down in plain words.'], ['Experts', 'You decide what a university agent may see.'],
         ['Call', 'You say yes, then an AI phones the expert.'], ['Price', 'You read the answer and decide.'] ],
-      head: 'Or try one part', parts: [['Find experts', 'Ask our agents about a problem of your own.', 'agents/'], CALL, TALK, ['Compare bids', 'Choose a solution and start a project.', '#challenges']] },
+      head: 'Or try one part', parts: [['Find experts', 'Ask our agents about a problem of your own.', 'agents/'], CALL, TALK, ['Compare bids', 'Choose a solution, start a project, look for a grant.', '#challenges'], ['Jira bridge', 'Add one label in Jira. The answers come back there.', '#jira']] },
     expert: { who: 'Expert', say: 'I can solve problems', title: 'From an invitation to a project', go: ['Try it as an expert', ''], steps: [
         ['Invitation', 'What the company needs, and why you fit.'], ['Bid', 'Your price and how long you need.'], ['Counter-offer', 'The company answers. Take it or change your bid.'], ['Project', 'Deliver in parts and rate each other.'] ],
       head: 'Or try one part', parts: [CALL, TALK] },
     student: { who: 'Student', say: 'I want to join an event', title: 'From an event to your scores', go: ['Try it as a student', ''], steps: [
         ['Event', 'Pick a hackathon or a real factory problem.'], ['Team', 'Find people in the Meetup Hall.'], ['Plan', 'Keep tasks and deadlines in one place.'], ['Entry', 'Hand it in and read what the judges say.'] ],
-      head: 'Or go straight to a page', parts: [['Events', 'What you can join now.', '#discover'], ['Meetup Hall', 'Walk around and meet other students.', '#hall'], ['Planner', 'Your tasks and deadlines.', '#planner']] },
+      head: 'Or go straight to a page', parts: [['Events', 'What you can join now.', '#discover'], ['Meetup Hall', 'Walk around and meet other students.', '#hall'], ['Planner', 'Your tasks and deadlines.', '#planner'], ['Past hackathons', 'Who won what, and who paid for it.', '#archive']] },
     organiser: { who: 'Organiser', say: 'I run a hackathon', title: 'From one line to a hackathon', go: ['Try it as an organiser', ''], steps: [
         ['Idea', 'Write one line. AI plans the program.'], ['Design', 'Change it, add the dates, make a poster.'], ['Publish', 'Open it to students.'], ['Judging', 'Five AI judges debate. The last word is yours.'] ],
-      head: 'Or try one part', parts: [['Find sponsors', 'Agents name companies that fit, and say why.', 'agents/'], ['Jury panel', 'Ask the AI judges about an entry.', '#jury']] },
+      head: 'Or try one part', parts: [['Find sponsors', 'Who backed which event, and a board for your talks.', '#sponsors'], ['Ask the agents', 'Tell them your event. They name sponsors that fit.', 'agents/?replay=sponsors'], ['Jury panel', 'Ask the AI judges about an entry.', '#jury']] },
   };
   const css = `
   .ways-tabs button{border:1px solid var(--line-2);background:var(--surface);color:var(--fg);font:600 14.5px/1 var(--font-body);cursor:pointer}
@@ -50,7 +50,7 @@
   .ways-in p{margin-top:13px;font-size:13.5px;line-height:1.5;color:#c6cfbd}
   .ways-in p button{padding:0;border:0;background:none;font:inherit;color:#fff8e6;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .ways h4{margin:32px 0 12px;font-size:18px}
-  .ways-parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .ways-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
   .ways-parts a{display:block;padding:16px 18px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);transition:border-color .15s}
   .ways-parts a:hover{border-color:var(--ink)}
   .ways-parts b{font:600 16px/1.3 var(--font-display)}.ways-parts span{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--muted)}

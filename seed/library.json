@@ -1,5 +1,5 @@
 {
-  "_about": "Past hackathons in Malaysia, 2023-2026, from public sources (every real row has source_url; facts paraphrased; null = the source does not say). H013 is the FICTIONAL demo program P006 archived into the library. Sponsors are only those the sources name; MDEC is listed as co-organiser of H010. brand_color is left null on purpose (no guessing).",
+  "_about": "Past hackathons in Malaysia, 2023-2026, from public sources (H014 on: the archive that was typed into index.html, moved here so that every page and agent reads one list) (every real row has source_url; facts paraphrased; null = the source does not say). H013 is the FICTIONAL demo program P006 archived into the library. Sponsors are only those the sources name; MDEC is listed as co-organiser of H010. brand_color is left null on purpose (no guessing).",
   "hackathon_library": [
     {
       "code": "H001",
@@ -21,7 +21,7 @@
     {
       "code": "H002",
       "title": "MYHackathon 2024 Cohort 1",
-      "held_on": null,
+      "held_on": "2024-10-14",
       "date_label": "Sep-Oct 2024",
       "organiser": "MOSTI and Cradle Fund",
       "city": "Kuala Lumpur",
@@ -223,6 +223,2046 @@
       "program_code": "P006",
       "is_demo": true,
       "_fictional": true
+    },
+    {
+      "code": "H014",
+      "title": "HackCorruption Malaysia",
+      "held_on": "2024-02-22",
+      "date_label": "Feb 2024",
+      "organiser": "Accountability Lab",
+      "city": "Kuala Lumpur",
+      "type": "Hackathon",
+      "topic": "Governance",
+      "sponsors_text": null,
+      "participants": "Teams from Indonesia, Malaysia and Thailand",
+      "prize": null,
+      "winner": "OpenBO, Voices4Budget, Carbonitor, Integrity Eyes, Land Looters",
+      "source_url": "https://accountabilitylab.org/hackcorruption-malaysia-our-most-feasible-ideas/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H015",
+      "title": "Varsity Hackathon (V HACK) 2024",
+      "held_on": "2024-04-20",
+      "date_label": "Apr 2024",
+      "organiser": "Universiti Sains Malaysia (School of Computer Sciences)",
+      "city": "Penang",
+      "type": "Hackathon",
+      "topic": "Fintech",
+      "sponsors_text": null,
+      "participants": "200+ teams",
+      "prize": "RM15,000 to the champion",
+      "winner": "roadto15k (APU)",
+      "source_url": "https://afterschool.my/find-university-in-malaysia/apu-team-roadto15k-emerges-as-champions-at-varsity-hackathon-2024",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H016",
+      "title": "WPH Digital Hackathon: Next Gen Revolution 2024",
+      "held_on": "2024-05-17",
+      "date_label": "May 2024",
+      "organiser": "WPH Digital",
+      "city": "Regional (Malaysia, Singapore, Philippines)",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": "Teams from Malaysia, Singapore and the Philippines",
+      "prize": null,
+      "winner": "HireMe (APU)",
+      "source_url": "https://apu.edu.my/node/1573",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H017",
+      "title": "Air Selangor Data & Digital Hackathon 2024",
+      "held_on": null,
+      "date_label": "Jun 2024",
+      "organiser": "Air Selangor",
+      "city": "Petaling Jaya",
+      "type": "Hackathon",
+      "topic": "Water & utilities",
+      "sponsors_text": null,
+      "participants": "149 registrations, 10 finalist teams",
+      "prize": "RM10,000 first place (RM20,000 in prizes)",
+      "winner": "Fresh Air (Universiti Malaya)",
+      "source_url": "https://www5.airselangor.com/?p=112923",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H018",
+      "title": "PayNet x APU Hackathon 2024 (X2 Hackathon by Akar)",
+      "held_on": "2024-06-30",
+      "date_label": "Jun 2024",
+      "organiser": "PayNet and Asia Pacific University",
+      "city": "Kuala Lumpur",
+      "type": "Hackathon",
+      "topic": "Fintech",
+      "sponsors_text": null,
+      "participants": "37 teams registered, 10 selected",
+      "prize": "RM5,000 to the Platinum winner",
+      "winner": "Pay-Jaja",
+      "source_url": "https://apu.edu.my/node/2636",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H019",
+      "title": "Siber Siaga 2024 x iHack 2024",
+      "held_on": null,
+      "date_label": "Oct 2024",
+      "organiser": "UiTM College of Computing, Informatics and Mathematics",
+      "city": null,
+      "type": "CTF",
+      "topic": "Cybersecurity",
+      "sponsors_text": null,
+      "participants": "103 teams in the qualifier",
+      "prize": "Trip to the ASEAN Cyber SEA Games 2024",
+      "winner": "UPNM",
+      "source_url": "https://news.uitm.edu.my/?p=66097",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H020",
+      "title": "UST D3CODE 2024 (Malaysia)",
+      "held_on": "2024-10-17",
+      "date_label": "Oct 2024",
+      "organiser": "UST",
+      "city": null,
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": "Multimedia University team (Sentinel AI)",
+      "source_url": "https://www.prnewswire.com/apac/news-releases/ust-announces-the-global-winners-of-d3code-hackathon-2024-302278206.html",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H021",
+      "title": "MY Universities Hackathon 2024",
+      "held_on": "2024-11-09",
+      "date_label": "Nov 2024",
+      "organiser": "HackQuest with USM and UTM",
+      "city": "Penang",
+      "type": "Hackathon",
+      "topic": "Web3",
+      "sponsors_text": null,
+      "participants": "Top 10 teams at demo day",
+      "prize": "RM10,000 prize pool",
+      "winner": "Smart X (USM), Ethereum track",
+      "source_url": "https://cs.usm.my/index.php/news/news-cs/830-usm-hosted-my-universities-hackathon-2024-and-won-biggest-prize-pool-in-ethereum-track",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H022",
+      "title": "PayHack 2024 · Open Finance Hackathon",
+      "held_on": "2024-11-23",
+      "date_label": "Nov 2024",
+      "organiser": "PayNet",
+      "city": "Online, finals in Kuala Lumpur",
+      "type": "Hackathon",
+      "topic": "Fintech",
+      "sponsors_text": null,
+      "participants": "32 teams in the finals",
+      "prize": null,
+      "winner": null,
+      "source_url": "https://pay-net.atlassian.net/wiki/spaces/OF/pages/746553571/5.2+PayHack+2024-Open+Finance+Hackathon",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H023",
+      "title": "HackWknd Kota Samarahan 2024",
+      "held_on": "2024-12-06",
+      "date_label": "Dec 2024",
+      "organiser": "SDEC, Borneo Digital and UNIMAS",
+      "city": "Kota Samarahan",
+      "type": "Hackathon",
+      "topic": "Education",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "RM3,000 AI Innovation Award",
+      "winner": "Team Ballin",
+      "source_url": "https://sdec.com.my/web/2024/12/13/hackwknd-kota-samarahan-2024-pioneering-ai-innovations-in-education/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H024",
+      "title": "MYHackathon 2024 · Cohort 2",
+      "held_on": "2024-12-10",
+      "date_label": "Dec 2024",
+      "organiser": "MOSTI and Cradle Fund",
+      "city": "Kuala Lumpur",
+      "type": "Challenge",
+      "topic": "GovTech",
+      "sponsors_text": null,
+      "participants": "Malaysian companies",
+      "prize": "Conditional grants up to RM250,000 per winner",
+      "winner": "AERIAL WORKS, BeyondVISIBLE, Leogics Solution, Electserve, VL JEJAK",
+      "source_url": "https://cj.my/?p=150924",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H025",
+      "title": "Curtin Malaysia CTF Hackathon 2.0",
+      "held_on": null,
+      "date_label": "2024",
+      "organiser": "Curtin University Malaysia (Electrical and Computer Engineering)",
+      "city": "Online",
+      "type": "CTF",
+      "topic": "Cybersecurity",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "RM7,500 prize pool",
+      "winner": null,
+      "source_url": "https://apu.edu.my/node/1309",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H026",
+      "title": "MASA x TUASC Hackathon 2024",
+      "held_on": "2024-06-01",
+      "date_label": "Jun 2024",
+      "organiser": "Malaysian Actuarial Student Association and Taylor's University Actuarial Science Club",
+      "city": "Subang Jaya (Taylor's University)",
+      "type": "Hackathon",
+      "topic": "Data science",
+      "sponsors_text": null,
+      "participants": "52 teams",
+      "prize": "RM3,000 to the champion",
+      "winner": "Heng Ong Huat (UTAR)",
+      "source_url": "https://www.thestar.com.my/news/education/2024/08/11/utar-team-tops-hackathon",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H027",
+      "title": "Bridg3 Hackathon 2024",
+      "held_on": "2024-07-27",
+      "date_label": "Jul 2024",
+      "organiser": "GrowthCharger",
+      "city": "Kuala Lumpur (World Trade Centre)",
+      "type": "Hackathon",
+      "topic": "Web3",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "US$2,500 MasChain track champion",
+      "winner": "UTAR team (MasChain track)",
+      "source_url": "https://news.utar.edu.my/awards/2024/Aug/15/03/03.html",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H028",
+      "title": "Western Digital x MUMTEC 36-Hour Hackathon",
+      "held_on": "2024-09-28",
+      "date_label": "Sep 2024",
+      "organiser": "Monash University Malaysia Tech Club (MUMTEC)",
+      "city": "Subang Jaya (Monash University Malaysia)",
+      "type": "Hackathon",
+      "topic": "Software",
+      "sponsors_text": null,
+      "participants": "90 participants",
+      "prize": "RM3,000 to first place",
+      "winner": null,
+      "source_url": "https://www.monash.edu.my/IT/news-and-events/articles/2024/36h-hackathon-with-western-digital",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H029",
+      "title": "ETHKL 2024 Hackathon",
+      "held_on": "2024-10-04",
+      "date_label": "Oct 2024",
+      "organiser": "ETHKL",
+      "city": "Kuala Lumpur",
+      "type": "Hackathon",
+      "topic": "Web3",
+      "sponsors_text": null,
+      "participants": "250+ participants from 20 countries",
+      "prize": null,
+      "winner": null,
+      "source_url": "https://ethkl-24.devfolio.co/overview",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H030",
+      "title": "HackathonX 2024 · Mission SDG: Code for Change",
+      "held_on": "2024-11-20",
+      "date_label": "Nov 2024",
+      "organiser": "PETAKOM, Universiti Malaysia Pahang Al-Sultan Abdullah",
+      "city": "Pekan",
+      "type": "Hackathon",
+      "topic": "Sustainability",
+      "sponsors_text": null,
+      "participants": "About 120 teams, 250+ students",
+      "prize": "RM40,000 prize pool",
+      "winner": "Tiramissu (Multimedia University)",
+      "source_url": "https://news.umpsa.edu.my/general/hackathonx-2024-innovation-platform-petakom-umpsa",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H031",
+      "title": "Huawei ICT Competition Malaysia 2024-2025",
+      "held_on": "2024-12-12",
+      "date_label": "Dec 2024",
+      "organiser": "Ministry of Higher Education, Universiti Malaysia Sabah and Huawei Malaysia",
+      "city": "Putrajaya",
+      "type": "Challenge",
+      "topic": "Cloud & networking",
+      "sponsors_text": null,
+      "participants": "1,200+ from 40 universities",
+      "prize": null,
+      "winner": "USM (Innovation), UM (Cloud), UPM (Network), UTAR (Computing)",
+      "source_url": "https://www.huawei.com/my/news/2024/huawei-ict-competition-malaysia-2024-2025",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H032",
+      "title": "Cisco AI Hackathon 2024",
+      "held_on": "2024-12-18",
+      "date_label": "Dec 2024",
+      "organiser": "Cisco, Universiti Teknologi Malaysia and MDEC",
+      "city": "Online, results in Kuala Lumpur",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": "55 teams",
+      "prize": "RM3,000 to the champion",
+      "winner": "Alcademy",
+      "source_url": "https://news.utar.edu.my/awards/2025/Jan/02/01/01.html",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H033",
+      "title": "KitaHack 2025",
+      "held_on": "2025-05-04",
+      "date_label": "May 2025",
+      "organiser": "Google Developer Groups on Campus Malaysia",
+      "city": "Subang Jaya (Monash University Malaysia)",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": "Top 10 finalists from 100+ ideas",
+      "prize": null,
+      "winner": null,
+      "source_url": "https://gdg.community.dev/events/details/google-gdg-on-campus-universiti-malaya-kuala-lumpur-malaysia-presents-kitahack-2025-demo-day/cohost-gdg-on-campus-monash-university-malaysia-selangor-malaysia",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H034",
+      "title": "UNIMAS AI Hackathon 2025",
+      "held_on": null,
+      "date_label": "Jul 2025",
+      "organiser": "SDEC, Borneo Digital and UNIMAS",
+      "city": "Kota Samarahan",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://gazette.unimas.my/?p=5795",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H035",
+      "title": "PayHack 2025",
+      "held_on": "2025-08-02",
+      "date_label": "Aug 2025",
+      "organiser": "PayNet (PayNet Akar) with Ant International and Asia Pacific University",
+      "city": "Kuala Lumpur (KL Eco City)",
+      "type": "Hackathon",
+      "topic": "Fintech",
+      "sponsors_text": null,
+      "participants": "400+ students from 21 universities, 17 finalist teams",
+      "prize": "RM55,000 prize pool, RM20,000 to the champion",
+      "winner": "RoadTo20K (Universiti Malaya)",
+      "source_url": "https://www.thestar.com.my/news/education/2025/09/21/um-team-hacks-their-way-to-rm20k",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H036",
+      "title": "SC COFAR Challenge 2025",
+      "held_on": null,
+      "date_label": "2025",
+      "organiser": "Securities Commission Malaysia",
+      "city": null,
+      "type": "Challenge",
+      "topic": "Climate",
+      "sponsors_text": null,
+      "participants": "University students",
+      "prize": "RM50,000 in cash prizes",
+      "winner": null,
+      "source_url": "https://www.sc.com.my/resources/media/media-release/university-students-win-rm50000-in-scs-cofar-challenge",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H037",
+      "title": "UST D3CODE 2025 (Malaysia)",
+      "held_on": null,
+      "date_label": "2025",
+      "organiser": "UST",
+      "city": "Cyberjaya",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://newinti.edu.my/inti-students-win-awards-in-space-robotics-and-global-hackathon/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H038",
+      "title": "MATLAB AI Hackathon 2025",
+      "held_on": null,
+      "date_label": "2025",
+      "organiser": "TechSource Systems",
+      "city": null,
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": "Malaysian students",
+      "prize": null,
+      "winner": null,
+      "source_url": "https://www.techsource-asia.com/matlab-ai-hackathon-2025-ignites-innovation-collaboration-and-creativity-among-malaysian-students/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H039",
+      "title": "Curtin Malaysia CTF Hackathon 3.0",
+      "held_on": null,
+      "date_label": "2025",
+      "organiser": "Curtin University Malaysia (Electrical and Computer Engineering)",
+      "city": "Online",
+      "type": "CTF",
+      "topic": "Cybersecurity",
+      "sponsors_text": null,
+      "participants": "75 teams",
+      "prize": "RM2,500 grand prize",
+      "winner": "Flag/Abuser (UniKL MIIT)",
+      "source_url": "https://www.apu.edu.my/news/apu-claims-1st-and-2nd-runner-curtin-malaysias-national-ctf-hackathon-2025",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H040",
+      "title": "GirlsCode Challenge 2025 · National Final",
+      "held_on": null,
+      "date_label": "Nov 2025",
+      "organiser": "SDEC",
+      "city": null,
+      "type": "Challenge",
+      "topic": "Education",
+      "sponsors_text": null,
+      "participants": "Primary and secondary school girls",
+      "prize": null,
+      "winner": "Guardian Angels (junior), Digital Divas (senior)",
+      "source_url": "https://sdec.com.my/web/2025/12/03/malaysias-young-female-tech-innovators-shine-at-girlscode-challenge-5th-anniversary-finals/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H041",
+      "title": "Maybank Hackathon 2025 (GTD 2025)",
+      "held_on": "2025-11-22",
+      "date_label": "Nov 2025",
+      "organiser": "Maybank, hosted by Asia Pacific University",
+      "city": "Kuala Lumpur",
+      "type": "Hackathon",
+      "topic": "Cybersecurity",
+      "sponsors_text": null,
+      "participants": "12 finalist teams",
+      "prize": null,
+      "winner": "Byte-Sized (APU)",
+      "source_url": "https://apu.edu.my/news/apu-students-excel-maybank-hackathon-2025",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H042",
+      "title": "Cursor x Anthropic Hackathon Malaysia",
+      "held_on": null,
+      "date_label": "Dec 2025",
+      "organiser": "Community organisers at Monash University Malaysia",
+      "city": "Subang Jaya (Monash University Malaysia)",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": "684 builders, 140 projects",
+      "prize": "Up to US$5,000 Cursor credits, US$1,000 Claude API credits",
+      "winner": null,
+      "source_url": "https://www.therakyatpost.com/tech/2025/12/17/684-tech-builders-came-together-for-malaysias-largest-24-hour-ai-hackathon-at-monash-university/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H043",
+      "title": "GodamLah! Hackathon 2024 · Grand Final",
+      "held_on": "2025-01-11",
+      "date_label": "Jan 2025",
+      "organiser": "DataSonic Group and UniLah",
+      "city": "Petaling Jaya",
+      "type": "Hackathon",
+      "topic": "Cybersecurity",
+      "sponsors_text": null,
+      "participants": "557 entrants, 10 finalist teams",
+      "prize": "RM5,000 to the champion",
+      "winner": "Yeslah (APU)",
+      "source_url": "https://www.easyuni.my/malaysia/asia-pacific-university-of-technology-and-innovation-apu-8/news/1276/apu-students-triumph-at-godamlah-hackathon-2024-with-securelah-anti-phishing-app/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H044",
+      "title": "CIMB Gen AI Hackathon (Hack-to-Hire)",
+      "held_on": "2025-04-19",
+      "date_label": "Apr 2025",
+      "organiser": "CIMB",
+      "city": "Kuala Lumpur (AWS Malaysia office)",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": "88 shortlisted from 570+ registrants",
+      "prize": null,
+      "winner": null,
+      "source_url": "https://fintechnews.my/51198/ai/cimb-gen-ai-hackathon-new-approach-to-talent-engagement/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H045",
+      "title": "Alibaba Cloud Malaysia AI Hackathon 2025",
+      "held_on": "2025-05-17",
+      "date_label": "May 2025",
+      "organiser": "Alibaba Cloud with AGMO",
+      "city": "Kuala Lumpur",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "US$12,000 total, RM10,000 to first place",
+      "winner": null,
+      "source_url": "https://www.alibabacloud.com/en/developer/malaysia-ai-hackathon",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H046",
+      "title": "ASB x AITKL Hackathon",
+      "held_on": "2025-06-08",
+      "date_label": "Jun 2025",
+      "organiser": "AI Tinkerers Kuala Lumpur",
+      "city": "Kuala Lumpur",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "RM2,500 to first place",
+      "winner": null,
+      "source_url": "https://kuala-lumpur.aitinkerers.org/hackathons/h_ItaQ3ebCuYs/results",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H047",
+      "title": "ImagineHack 2025: Reimagine Malaysia",
+      "held_on": "2025-06-20",
+      "date_label": "Jun 2025",
+      "organiser": "Agents of Tech club, Taylor's University",
+      "city": "Subang Jaya (Taylor's University)",
+      "type": "Hackathon",
+      "topic": "Software",
+      "sponsors_text": null,
+      "participants": "14 teams in the final round",
+      "prize": null,
+      "winner": "TT",
+      "source_url": "https://etctaylors.blogspot.com/2025/07/imaginehack-2025-reimagine-malaysia-by.html",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H048",
+      "title": "BugCrusher Junior Coding Hackathon 2025",
+      "held_on": "2025-07-05",
+      "date_label": "Jul 2025",
+      "organiser": "SDEC and Realfun Learning Centre",
+      "city": "Kuching",
+      "type": "Hackathon",
+      "topic": "Education",
+      "sponsors_text": null,
+      "participants": "954 students and 318 teachers",
+      "prize": null,
+      "winner": null,
+      "source_url": "https://www.sarawaktribune.com/?p=486886",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H049",
+      "title": "Sarawak x Singapore Friendship AI Design Hackathon 2025",
+      "held_on": "2025-09-06",
+      "date_label": "Sep 2025",
+      "organiser": "AI Gents of Change and AZAM Sarawak",
+      "city": "Kuching",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": "40 participants",
+      "prize": null,
+      "winner": null,
+      "source_url": "https://www.sarawaktribune.com/?p=506841",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H050",
+      "title": "Sarawak Space Challenge 2025",
+      "held_on": "2025-10-04",
+      "date_label": "Oct 2025",
+      "organiser": "Not published",
+      "city": "Kuching, Sibu and Miri",
+      "type": "Hackathon",
+      "topic": "Space",
+      "sponsors_text": null,
+      "participants": "6,150 participants statewide",
+      "prize": "RM7,000 to the senior champion",
+      "winner": "CosmicNova (UNIMAS), senior",
+      "source_url": "https://www.sarawaktribune.com/?p=516955",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H051",
+      "title": "Ocean Hackathon Kuala Lumpur 2025",
+      "held_on": "2025-10-17",
+      "date_label": "Oct 2025",
+      "organiser": "Universiti Malaysia Terengganu and Universiti Sains Malaysia",
+      "city": "Kuala Lumpur",
+      "type": "Hackathon",
+      "topic": "Ocean",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "Place at the Grand Finale in Brest, France",
+      "winner": "Feedright (APU and USM)",
+      "source_url": "https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/feedright-juara-ocean-hackathon-kl-mara-ke-grand-finale-di-perancis/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H052",
+      "title": "MOHE Gemini No-Code Hackathon 2025",
+      "held_on": "2025-10-21",
+      "date_label": "Oct 2025",
+      "organiser": "Ministry of Higher Education",
+      "city": null,
+      "type": "Hackathon",
+      "topic": "No-code",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://juku.um.edu.my/index.php/komputika/article/view/71528",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H053",
+      "title": "MIFC Global Impact Challenge 2025",
+      "held_on": null,
+      "date_label": "Oct 2025",
+      "organiser": "Bank Negara Malaysia and the MIFC Leadership Council",
+      "city": "Kuala Lumpur",
+      "type": "Challenge",
+      "topic": "Islamic finance",
+      "sponsors_text": null,
+      "participants": "50+ submissions from 10 countries, 10 finalists",
+      "prize": "Cash prizes and 12 months of support",
+      "winner": "e-Wakalah, Gobarakah, Koha Islamic Digital, Bagh-e",
+      "source_url": "https://www.businesstoday.com.my/2025/10/13/innovators-redefine-islamic-finance-at-malaysias-mifc-global-impact-challenge/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H054",
+      "title": "Huawei AppGallery Hackathon 2025",
+      "held_on": "2025-11-19",
+      "date_label": "Nov 2025",
+      "organiser": "Huawei and MDEC",
+      "city": "Pekan (UMPSA)",
+      "type": "Hackathon",
+      "topic": "Mobile apps",
+      "sponsors_text": null,
+      "participants": "120+ participants, 10 finalist teams",
+      "prize": null,
+      "winner": "Samin Sarwat (UTM), Track B",
+      "source_url": "https://comp.utm.my/2025/11/25/utm-student-crowned-champion-at-huawei-appgallery-hackathon-2025/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H055",
+      "title": "KitaHack 2026",
+      "held_on": null,
+      "date_label": "2026",
+      "organiser": "Google Developer Groups on Campus Malaysia",
+      "city": null,
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://kitahack2026.my/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H056",
+      "title": "Varsity Hackathon (V HACK) 2026",
+      "held_on": "2026-04-25",
+      "date_label": "Apr 2026",
+      "organiser": "Universiti Sains Malaysia (School of Computer Sciences)",
+      "city": "Penang",
+      "type": "Hackathon",
+      "topic": "Software",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://cs.usm.my/index.php/news/announcement/868-varsity-hackathon-2026",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H057",
+      "title": "UMHackathon 2026",
+      "held_on": "2026-05-02",
+      "date_label": "May 2026",
+      "organiser": "PEKOM and FSKTM, Universiti Malaya",
+      "city": "Kuala Lumpur",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": "272 teams, 1,103 participants (preliminary)",
+      "prize": null,
+      "winner": null,
+      "source_url": "https://apu.edu.my/node/3120",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H058",
+      "title": "BorNEO HackWknd 2026",
+      "held_on": null,
+      "date_label": "May 2026",
+      "organiser": "SDEC and partners",
+      "city": null,
+      "type": "Hackathon",
+      "topic": "Software",
+      "sponsors_text": null,
+      "participants": "450+ participants from ASEAN",
+      "prize": null,
+      "winner": null,
+      "source_url": "https://www.theborneopost.com/2026/05/11/borneo-hackwknd-boosts-sarawaks-digital-ecosystem-says-sdec-ceo/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H059",
+      "title": "UTMxHackathon 2026",
+      "held_on": "2026-05-23",
+      "date_label": "May 2026",
+      "organiser": "Universiti Teknologi Malaysia (Faculty of Computing students)",
+      "city": "Johor Bahru",
+      "type": "Hackathon",
+      "topic": "Software",
+      "sponsors_text": null,
+      "participants": "399 participants from 24 universities",
+      "prize": null,
+      "winner": "Protect Liver",
+      "source_url": "https://news.utm.my/2026/06/utmxhackathon-2026-empowering-nearly-400-young-tech-innovators-across-malaysia-to-solve-real-world-challenges/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H060",
+      "title": "AI Hackathon for the Public Sector 2026",
+      "held_on": null,
+      "date_label": "Jul 2026",
+      "organiser": "Digital Penang",
+      "city": "Penang",
+      "type": "Hackathon",
+      "topic": "GovTech",
+      "sponsors_text": null,
+      "participants": "Penang public officers",
+      "prize": "RM2,000 top prize",
+      "winner": "GovSTRA (Penang Convention and Exhibition Bureau)",
+      "source_url": "https://www.thestar.com.my/metro/metro-news/2026/07/13/real-time-monitoring-of-short-term-stays-in-penang-wins-hackathon",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H061",
+      "title": "Codex Community Hackathon Kuala Lumpur 2026",
+      "held_on": "2026-07-18",
+      "date_label": "Jul 2026",
+      "organiser": "Codex Community Malaysia",
+      "city": "Subang Jaya (Sunway University)",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": "Up to 150 selected participants",
+      "prize": "US$15,000 in Codex credits for 1st place",
+      "winner": null,
+      "source_url": "https://luma.com/rgk6ln4e",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H062",
+      "title": "SC RIFAR University Challenge 2026",
+      "held_on": "2026-07-30",
+      "date_label": "Jul 2026",
+      "organiser": "Securities Commission Malaysia",
+      "city": "Kuala Lumpur",
+      "type": "Challenge",
+      "topic": "Climate",
+      "sponsors_text": null,
+      "participants": "About 400 students from 46 universities",
+      "prize": "RM57,000 in prizes",
+      "winner": "Team BDR (Monash University Malaysia and Universiti Malaya)",
+      "source_url": "https://www.sc.com.my/resources/media/media-release/scs-rifar-showcase-awards-youth-driven-innovative-solutions-for-climate-resilience",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H063",
+      "title": "AI Muda@NADI Hackathon 2026",
+      "held_on": null,
+      "date_label": "Oct 2026",
+      "organiser": "MCMC and CelcomDigi",
+      "city": null,
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": "9,000+ secondary school students, 26 finalist teams",
+      "prize": "RM5,000 to the champion",
+      "winner": "INNOVIQ (Kolej Vokasional Perdagangan Johor Bahru)",
+      "source_url": "https://soyacincau.com/2026/10/27/malaysian-students-ai-smart-farming/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H064",
+      "title": "Sea x OpenAI Regional Codex Hackathon · Kuala Lumpur",
+      "held_on": "2026-12-05",
+      "date_label": "Dec 2026",
+      "organiser": "Sea and OpenAI",
+      "city": "Kuala Lumpur (Mandarin Oriental)",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": "About 40 teams",
+      "prize": "US$50,000 in OpenAI API credits",
+      "winner": null,
+      "source_url": "https://www.malaymail.com/news/money/mediaoutreach/2026/10/12/sea-and-openai-bring-regional-codex-hackathon-series-to-malaysia/493348",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H065",
+      "title": "TNG Digital FINHACK 2026",
+      "held_on": "2026-04-25",
+      "date_label": "Apr 2026",
+      "organiser": "TNG Digital",
+      "city": "Kuala Lumpur (Bangsar South)",
+      "type": "Hackathon",
+      "topic": "Fintech",
+      "sponsors_text": null,
+      "participants": "300+ participants",
+      "prize": "RM100,000 in cash and prizes",
+      "winner": "0110_0111 (Project Fatimah)",
+      "source_url": "https://fintechnews.my/58139/e-wallets-malaysia/tng-hackathon/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H066",
+      "title": "Build With AI 2026 KL · MyHack",
+      "held_on": "2026-05-16",
+      "date_label": "May 2026",
+      "organiser": "GDG Kuala Lumpur",
+      "city": "Petaling Jaya (Sunway University)",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "Consultation session with Cradle Fund",
+      "winner": null,
+      "source_url": "https://gdg.community.dev/events/details/google-gdg-kuala-lumpur-presents-build-with-ai-2026-kl-myhack/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H067",
+      "title": "Hackathon X: Fintech Forward 2026",
+      "held_on": "2026-06-11",
+      "date_label": "Jun 2026",
+      "organiser": "Universiti Malaysia Pahang Al-Sultan Abdullah (host)",
+      "city": "Pekan (UMPSA)",
+      "type": "Hackathon",
+      "topic": "Fintech",
+      "sponsors_text": null,
+      "participants": "10 finalist teams",
+      "prize": null,
+      "winner": "XM3 (Multimedia University)",
+      "source_url": "https://www.mmu.edu.my/2026/06/fci-students-emerge-champions-at-national-hackathon-x-fintech-forward-2026/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H068",
+      "title": "ChainHack 2026 · NeuralLedger 5.0",
+      "held_on": "2026-08-08",
+      "date_label": "Aug 2026",
+      "organiser": "CCACC",
+      "city": "Kuala Lumpur (Old Klang Road)",
+      "type": "Hackathon",
+      "topic": "Web3",
+      "sponsors_text": null,
+      "participants": "79+ participants",
+      "prize": "US$4,000 in credits",
+      "winner": null,
+      "source_url": "https://www.hackquest.io/hackathons/ChainHack",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H069",
+      "title": "AI CAN DO IT · Tencent Cloud x UTM AI Hackathon 2026",
+      "held_on": "2026-08-13",
+      "date_label": "Aug 2026",
+      "organiser": "Tencent Cloud and Universiti Teknologi Malaysia",
+      "city": "Kuala Lumpur (UTM KL)",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": "UTM students",
+      "prize": "Place at the Tencent Cloud Hackathon Global Finals",
+      "winner": "Sleep_Well (AI Agent track), Untitled (Game track)",
+      "source_url": "https://finance.yahoo.com/technology/ai/articles/tencent-cloud-utm-connect-malaysias-054300788.html",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H070",
+      "title": "Sime Darby Property University Hackathon 2026",
+      "held_on": "2026-11-14",
+      "date_label": "Nov 2026",
+      "organiser": "Sime Darby Property with Kolaxus",
+      "city": "Nationwide",
+      "type": "Hackathon",
+      "topic": "Sustainability",
+      "sponsors_text": null,
+      "participants": "1,000+ students expected",
+      "prize": "RM14,000 prize pool, RM6,000 to the champion",
+      "winner": null,
+      "source_url": "https://www.thestar.com.my/business/business-news/2026/09/20/sime-darby-property-launches-nationwide-university-hackathon",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H071",
+      "title": "UTMxHACKATHON 2024 (UTMxHackathon'24)",
+      "held_on": "2024-03-30",
+      "date_label": "Mar 2024",
+      "organiser": "Persatuan Mahasiswa Sains Komputer (PERSAKA) UTM and Faculty of Computing, Universiti Teknologi Malaysia",
+      "city": "Johor Bahru, Johor",
+      "type": "Hackathon",
+      "topic": "Education",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://news.utm.my/2024/04/utmxhackthon-24-inspiring-tomorrows-innovators/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H072",
+      "title": "Safety Tech Hackathon 2024",
+      "held_on": "2024-05-20",
+      "date_label": "May 2024",
+      "organiser": "Sime Darby Plantation",
+      "city": null,
+      "type": "Hackathon",
+      "topic": "Agriculture",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://apu.edu.my/node/742",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H073",
+      "title": "Taylor's University Imagine Hack 2024",
+      "held_on": "2024-06-09",
+      "date_label": "Jun 2024",
+      "organiser": "Taylor's University",
+      "city": "Subang Jaya, Selangor",
+      "type": "Hackathon",
+      "topic": "Software",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://deriv.com/ae/derivtech/feed/taylors-university-imagine-hack-event",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H074",
+      "title": "Microsoft ASEAN AI for Accessibility Hackathon 2024 (UTM Faculty of Computing final)",
+      "held_on": "2024-06-11",
+      "date_label": "Jun 2024",
+      "organiser": "Faculty of Computing, Universiti Teknologi Malaysia (UTM) and Microsoft Malaysia",
+      "city": "Johor Bahru, Johor",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://news.utm.my/2024/06/microsoft-asean-ai-for-accessibility-hackathon-2024/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H075",
+      "title": "E3S2 Hackathon 2024",
+      "held_on": "2024-07-07",
+      "date_label": "Jul 2024",
+      "organiser": "Electrical and Electronics Engineering Student Society (E3S2), Universiti Teknologi PETRONAS",
+      "city": "Seri Iskandar, Perak",
+      "type": "Hackathon",
+      "topic": "Software",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "Up to RM3,000",
+      "winner": null,
+      "source_url": "https://industry.um.edu.my/news/e3s2-hackathon-by-universiti-teknologi-petronas-utp",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H076",
+      "title": "HackINSAN 2024",
+      "held_on": "2024-07-07",
+      "date_label": "Jul 2024",
+      "organiser": "Kolej PERMATA Insan students",
+      "city": "Nilai, Negeri Sembilan",
+      "type": "Hackathon",
+      "topic": "Education",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://mrem.bernama.com/viewsm.php?idm=48988",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H077",
+      "title": "Devmatch 2024",
+      "held_on": "2024-08-18",
+      "date_label": "Aug 2024",
+      "organiser": "Asia Pacific University Blockchain & Cryptocurrency Club (APUBCC)",
+      "city": "Kuala Lumpur",
+      "type": "Challenge",
+      "topic": "Web3",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "USD 14,200",
+      "winner": null,
+      "source_url": "https://devmatch.devfolio.co",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H078",
+      "title": "Monash Blockchain x Solana Hackfest (Monash Hackfest 2024)",
+      "held_on": "2024-08-25",
+      "date_label": "Aug 2024",
+      "organiser": "Monash Blockchain Club (MUM Blockchain Club) and Solana Superteam Malaysia",
+      "city": "Subang Jaya, Selangor",
+      "type": "Hackathon",
+      "topic": "Web3",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "USD 4,700",
+      "winner": null,
+      "source_url": "https://monash-hackfest.devfolio.co/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H079",
+      "title": "Grand Robotics Engineering and Technology (GREAT) Challenge Hackathon 2024",
+      "held_on": "2024-09-15",
+      "date_label": "Sep 2024",
+      "organiser": "School of Engineering, Asia Pacific University of Technology & Innovation (APU)",
+      "city": null,
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://apu.edu.my/node/1458",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H080",
+      "title": "The GREAT Challenge Hackathon @UTHM (2024)",
+      "held_on": "2024-10-06",
+      "date_label": "Oct 2024",
+      "organiser": "Universiti Tun Hussein Onn Malaysia (UTHM)",
+      "city": "Johor",
+      "type": "Hackathon",
+      "topic": "Manufacturing",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://fast.uthm.edu.my/?p=15821",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H081",
+      "title": "NASA Space Apps Sarawak 2024",
+      "held_on": "2024-10-06",
+      "date_label": "Oct 2024",
+      "organiser": "Sarawak Ministry of Education, Innovation and Talent Development (MEITD)",
+      "city": "Sibu, Sarawak",
+      "type": "Challenge",
+      "topic": "Space",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://premierdept.sarawak.gov.my/web/subpage/news_view/7944",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H082",
+      "title": "Experian Malaysia AI Hackathon 2.0",
+      "held_on": "2024-10-16",
+      "date_label": "Oct 2024",
+      "organiser": "Experian Global Delivery Centre - Malaysia",
+      "city": "Cyberjaya, Selangor",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://www.mmu.edu.my/fist/experian-malaysia-ai-hackathon-2-0/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H083",
+      "title": "AI Tinkerers KL October Hackathon 2024",
+      "held_on": "2024-10-24",
+      "date_label": "Oct 2024",
+      "organiser": "AI Tinkerers - Kuala Lumpur",
+      "city": "Kuala Lumpur",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://kuala-lumpur.aitinkerers.org/p/ai-tinkerers-kl-4-kicking-off-our-october-hackathon",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H084",
+      "title": "Deriv AI Hackathon 2024 (Deriv's first AI Hackathon)",
+      "held_on": null,
+      "date_label": "Nov 2024",
+      "organiser": "Deriv and JomHack Labs",
+      "city": "Cyberjaya, Selangor",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "RM40,000",
+      "winner": null,
+      "source_url": "https://deriv.com/ae/derivtech/feed/deriv-first-ai-hackathon-innovation-meets-impact",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H085",
+      "title": "SMD IC Design Make-A-Thon 2024",
+      "held_on": "2024-11-03",
+      "date_label": "Nov 2024",
+      "organiser": "SMD Semiconductor",
+      "city": "Kuching, Sarawak",
+      "type": "Challenge",
+      "topic": "Semiconductor",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://smdsemiconductor.com/make-a-thon-out-to-nurture-sarawaks-future-stem-talents",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H086",
+      "title": "Joget NextGenHack 2024",
+      "held_on": null,
+      "date_label": "Dec 2024",
+      "organiser": "Joget, Inc. and Asia Pacific University of Technology and Innovation (APU/APIIT)",
+      "city": null,
+      "type": "Hackathon",
+      "topic": "Sustainability",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://joget.com/from-classroom-to-industry-joget-nextgenhack-2024-sparks-real-world-innovations-for-tomorrows-leaders/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H087",
+      "title": "REKATHON 2024",
+      "held_on": "2024-12-05",
+      "date_label": "Dec 2024",
+      "organiser": "Universiti Malaysia Sarawak (UNIMAS)",
+      "city": "Sarawak",
+      "type": "Challenge",
+      "topic": "No-code",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://tahodc.unimas.my/images/2024/Rekathon/REKATHON24_Booklet_1510.pdf",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H088",
+      "title": "Setel Hackathon 2024",
+      "held_on": "2024-12-07",
+      "date_label": "Dec 2024",
+      "organiser": "Setel",
+      "city": "Kuala Lumpur",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://setel.com/hackathon-2024",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H089",
+      "title": "Deriv AI Hackathon 2025 (second edition)",
+      "held_on": null,
+      "date_label": "2025",
+      "organiser": "JomHack and Deriv",
+      "city": "Cyberjaya, Selangor (Deriv headquarters)",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "RM40,000",
+      "winner": null,
+      "source_url": "https://deriv.com/ae/ar/derivtech/feed/artificial-intelligence-hackathon-returns",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H090",
+      "title": "ETH Uprising Hackathon",
+      "held_on": "2025-03-08",
+      "date_label": "Mar 2025",
+      "organiser": "APU Hackthletes and APUBCC",
+      "city": "Kuala Lumpur (Asia Pacific University)",
+      "type": "Hackathon",
+      "topic": "Web3",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "USD 2,000",
+      "winner": null,
+      "source_url": "https://eth-uprising-hackathon.devfolio.co/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H091",
+      "title": "MadHackers 2025 – Hack the Future",
+      "held_on": "2025-05-09",
+      "date_label": "May 2025",
+      "organiser": "UTAR Actuarial Science Society and UTAR Mathematics Society",
+      "city": "Kuala Lumpur (Menara Great Eastern Malaysia)",
+      "type": "Hackathon",
+      "topic": "Data science",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://news.utar.edu.my/awards/2025/May/22/02/02.html",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H092",
+      "title": "UMPSA Hackathon X: Pekan Smart City 2025",
+      "held_on": "2025-05-28",
+      "date_label": "May 2025",
+      "organiser": "Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA) and Persatuan Mahasiswa Teknologi Komputer (PETAKOM UMPSA)",
+      "city": "Pekan, Pahang (UMPSA)",
+      "type": "Hackathon",
+      "topic": "Smart city",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://new.apu.edu.my/node/2586",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H093",
+      "title": "The Ultimate Internet of Things Innovation (AIoT) Hackathon 2025: “Anything is Possible!”",
+      "held_on": "2025-06-03",
+      "date_label": "Jun 2025",
+      "organiser": "Universiti Teknologi Malaysia (UTM) Center for Community and Industry Network (CCIN) and STEM-RBTK Club, Faculty of Electrical Engineering (FKE), UTM and Kolej Tuanku Canselor (KTC)",
+      "city": "Johor Bahru, Johor",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "RM4,800 cash shared by Top 10 teams (plus Raspberry Pi 5 sets)",
+      "winner": null,
+      "source_url": "https://news.utm.my/?p=863971",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H094",
+      "title": "Loophole Hackathon",
+      "held_on": "2025-06-15",
+      "date_label": "Jun 2025",
+      "organiser": null,
+      "city": "Bandar Sunway, Petaling Jaya, Selangor",
+      "type": "Hackathon",
+      "topic": "Software",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://luma.com/umx3eadl",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H095",
+      "title": "APU Sustainability Hackathon 2025",
+      "held_on": "2025-07-05",
+      "date_label": "Jul 2025",
+      "organiser": "APU School of Computing (SoC) and APU School of Marketing & Management (SoMM) and APU School of Mathematics, Actuarial and Quantitative Studies (SoMAQS)",
+      "city": "Kuala Lumpur (APU campus)",
+      "type": "Hackathon",
+      "topic": "Sustainability",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://apu.edu.my/node/2618",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H096",
+      "title": "IOTA Hackathon Malaysia 2025",
+      "held_on": "2025-07-21",
+      "date_label": "Jul 2025",
+      "organiser": "IOTA Ecosystem DLT Foundation and Growth Charger",
+      "city": "Kuala Lumpur",
+      "type": "Hackathon",
+      "topic": "Web3",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "USD 10,000",
+      "winner": null,
+      "source_url": "https://blog.iota.org/iota-hackathon-malaysia-2025/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H097",
+      "title": "FINVERSE Hackathon (ASBhive)",
+      "held_on": null,
+      "date_label": "Aug 2025",
+      "organiser": "ASBhive (Innovation and Entrepreneurship Center, Asia School of Business)",
+      "city": "Kuala Lumpur (Sasana Kijang, Bank Negara Malaysia)",
+      "type": "Hackathon",
+      "topic": "Fintech",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://asb.edu.my/?p=113703",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H098",
+      "title": "DEVMatch Hackathon 2025",
+      "held_on": "2025-08-10",
+      "date_label": "Aug 2025",
+      "organiser": "APU Blockchain & Crypto Club (APU BCC)",
+      "city": "Online",
+      "type": "Hackathon",
+      "topic": "Web3",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "USD 14,100",
+      "winner": null,
+      "source_url": "https://devmatch-hackathon.devfolio.co/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H099",
+      "title": "AAIMS25 AI Code Fest - Healthcare Reimagined (ASEAN AI Buildathon)",
+      "held_on": "2025-08-10",
+      "date_label": "Aug 2025",
+      "organiser": "AI Tinkerers - Kuala Lumpur",
+      "city": "Kuala Lumpur (Asia School of Business)",
+      "type": "Challenge",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://kuala-lumpur.aitinkerers.org/hackathons/h_2YdqIPR1yZs",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H100",
+      "title": "Future-Ready Hackathon 2025",
+      "held_on": "2025-09-26",
+      "date_label": "Sep 2025",
+      "organiser": "PIKOM (The National Tech Association of Malaysia)",
+      "city": "Online (Grand Finals at Youth Employment Initiative 2025)",
+      "type": "Hackathon",
+      "topic": "Software",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "Cash prizes worth up to RM5,000",
+      "winner": null,
+      "source_url": "https://mycareer.nottingham.edu.my/students/news/detail/128/hackathon-and-youth-employment",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H101",
+      "title": "InnoJam: Cyberjaya Smart City Gen AI Challenge (InnoJam 2025)",
+      "held_on": "2025-09-28",
+      "date_label": "Sep 2025",
+      "organiser": "Cyberview Sdn Bhd",
+      "city": "Cyberjaya, Selangor (Rekascape)",
+      "type": "Challenge",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "RM21,000",
+      "winner": null,
+      "source_url": "https://www.cyberview.com.my/innojam2025/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H102",
+      "title": "Hack4Coverage: A Citizen Science Hackathon using GNET-Track",
+      "held_on": "2025-11-05",
+      "date_label": "Nov 2025",
+      "organiser": "Universiti Kebangsaan Malaysia (UKM) and Sunway University",
+      "city": "Bangi, Selangor (Universiti Kebangsaan Malaysia)",
+      "type": "Hackathon",
+      "topic": "Cloud & networking",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://sunwayuniversity.edu.my/news/2025/congratulations-nadiva-nuriftitah-third-place-winner-of-hack4coverage-citizen-science",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H103",
+      "title": "MarineHack 2025",
+      "held_on": "2025-11-16",
+      "date_label": "Nov 2025",
+      "organiser": "PinC Technology and Universiti Malaysia Sabah (UMS)",
+      "city": "Labuan (UMS Labuan International Campus)",
+      "type": "Hackathon",
+      "topic": "Ocean",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://www.bernama.com/en/news.php?id=2425381",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H104",
+      "title": "Sabah Hackathon IPT Edition 2025",
+      "held_on": "2025-11-20",
+      "date_label": "Nov 2025",
+      "organiser": "Sabah Creative Economy and Innovation Centre (SCENIC) and State Ministry of Science, Technology and Innovation (Sabah) and Cradle Fund Sdn Bhd",
+      "city": "Kota Kinabalu, Sabah (Hilton Hotel)",
+      "type": "Hackathon",
+      "topic": "Software",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://newswav.com/article/hackathon-promotes-innovation-spirit-in-115-A2511_lBENVr",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H105",
+      "title": "NextUp Hackathon 2025",
+      "held_on": "2025-12-03",
+      "date_label": "Dec 2025",
+      "organiser": "iSpark and Centre for Business Incubation & Entrepreneurial Ventures (CBIEV)",
+      "city": "Kuala Lumpur (TAR UMT KL Main Campus)",
+      "type": "Hackathon",
+      "topic": "Software",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://johor.tarc.edu.my/events/achievements/hackathon2025",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H106",
+      "title": "UNIMAS PartyRock Challenge 2025",
+      "held_on": "2026-01-10",
+      "date_label": "Jan 2026",
+      "organiser": "UNIMAS (PERTEKMA and Faculty of Computer Science and Information Technology)",
+      "city": "Kota Samarahan, Sarawak (UNIMAS)",
+      "type": "Challenge",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://gazette.unimas.my/?p=11340",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H107",
+      "title": "GODAMLah! 2.0 Smart ID Hackathon",
+      "held_on": "2026-01-10",
+      "date_label": "Jan 2026",
+      "organiser": "Kolaxus and NexG Berhad",
+      "city": "Cyberjaya, Selangor (Cyberview)",
+      "type": "Hackathon",
+      "topic": "Cybersecurity",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "RM1,500 / RM1,000 / RM500 per track (3 tracks)",
+      "winner": null,
+      "source_url": "https://apu.edu.my/node/2928",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H108",
+      "title": "Chin Hin AI Hackathon 2026: From +AI to AI+",
+      "held_on": null,
+      "date_label": "Feb 2026",
+      "organiser": "Chin Hin Group Bhd",
+      "city": "Malaysia",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://focusmalaysia.my/chin-hin-group-concludes-ai-hackathon-2026-which-paves-the-way-from-ai-to-ai/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H109",
+      "title": "AI+Web3 Mini-Hackathon @KualaLumpur (AI³ Growth Journey 9th Stop)",
+      "held_on": "2026-02-09",
+      "date_label": "Feb 2026",
+      "organiser": "OpenBuild and HackathonWeekly and CCACC",
+      "city": "Kuala Lumpur (CCACC Innovation Hub)",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://luma.com/0gkcmnm7",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H110",
+      "title": "Build with AI: Gemini Hackathon with Google DeepMind",
+      "held_on": "2026-03-08",
+      "date_label": "Mar 2026",
+      "organiser": "GDG Cloud KL",
+      "city": "Kuala Lumpur (Xsolla Curine Academy, Bangsar)",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "USD 25,000 in Google Cloud credits",
+      "winner": null,
+      "source_url": "https://gdg.community.dev/events/details/google-gdg-cloud-kl-presents-build-with-ai-gemini-hackathon-with-google-deepmind/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H111",
+      "title": "NottsHack 26",
+      "held_on": "2026-04-12",
+      "date_label": "Apr 2026",
+      "organiser": "University of Nottingham Malaysia Computer Science Society",
+      "city": "Semenyih, Selangor (University of Nottingham Malaysia)",
+      "type": "Hackathon",
+      "topic": "Web3",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "USD 4,300",
+      "winner": null,
+      "source_url": "https://www.hackquest.io/hackathons/NottsHack-26",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H112",
+      "title": "Replit X Network School Hackathon",
+      "held_on": "2026-04-18",
+      "date_label": "Apr 2026",
+      "organiser": "Network School",
+      "city": "Forest City, Gelang Patah, Johor",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://luma.com/1o8w4zlk",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H113",
+      "title": "APU Sustainability Hackathon 2026",
+      "held_on": "2026-04-25",
+      "date_label": "Apr 2026",
+      "organiser": "APU School of Computing (SoC) and APU School of Marketing & Management (SoMM) and APU School of Mathematics, Actuarial and Quantitative Studies (SoMAQS)",
+      "city": "Kuala Lumpur (Asia Pacific University)",
+      "type": "Hackathon",
+      "topic": "Sustainability",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "RM2,200",
+      "winner": null,
+      "source_url": "https://apu.edu.my/news/apu-sustainability-hackathon-2026-empowers-students-innovate-greener-future",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H114",
+      "title": "ICYOUTH 2026 Hackathon Challenge",
+      "held_on": "2026-05-06",
+      "date_label": "May 2026",
+      "organiser": "Universiti Putra Malaysia (UPM)",
+      "city": "Putrajaya",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://www.mmu.edu.my/?p=51505",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H115",
+      "title": "Solana Mini Colosseum Hackathon",
+      "held_on": "2026-05-09",
+      "date_label": "May 2026",
+      "organiser": "Superteam Malaysia",
+      "city": "Forest City, Johor (Network School)",
+      "type": "Hackathon",
+      "topic": "Web3",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "USD 1,000",
+      "winner": null,
+      "source_url": "https://luma.com/p17ajmvg",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H116",
+      "title": "UM National Deep Tech Challenge 2026",
+      "held_on": "2026-05-23",
+      "date_label": "May 2026",
+      "organiser": "UM Centre of Innovation and Enterprise (UMCIE) and Student Entrepreneurship Centre (PKP)",
+      "city": "Kuala Lumpur (Universiti Malaya)",
+      "type": "Challenge",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://um.edu.my/news/um-national-deep-tech-challenge-2026",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H117",
+      "title": "Lovable Vibeathon KL (ft. OpenClaw KL)",
+      "held_on": "2026-05-24",
+      "date_label": "May 2026",
+      "organiser": "Lovable",
+      "city": "Kuala Lumpur (AWS Malaysia Office)",
+      "type": "Challenge",
+      "topic": "Health",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "RM1,500 per track winner (3 tracks)",
+      "winner": null,
+      "source_url": "https://luma.com/giop8lkh",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H118",
+      "title": "MASA Hackathon 2026: R-Ignite",
+      "held_on": "2026-06-06",
+      "date_label": "Jun 2026",
+      "organiser": "Malaysian Actuarial Student Association (MASA)",
+      "city": "Malaysia",
+      "type": "Hackathon",
+      "topic": "Data science",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "RM3,000 / RM2,000 / RM1,000 (champion / 1st / 2nd runner-up)",
+      "winner": null,
+      "source_url": "https://masahackathon2026.vercel.app",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H119",
+      "title": "MariaDB Hackathon Malaysia 2026",
+      "held_on": "2026-06-18",
+      "date_label": "Jun 2026",
+      "organiser": "Crest Infosolutions",
+      "city": "Malaysia",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://crestsolution.com/resources/events-and-albums/MariaDB-Hackathon-Malaysia-2026/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H120",
+      "title": "Solana KL Mini Hack",
+      "held_on": "2026-06-20",
+      "date_label": "Jun 2026",
+      "organiser": "Superteam Malaysia",
+      "city": "Kuala Lumpur (AWS office)",
+      "type": "Hackathon",
+      "topic": "Web3",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "USD 1,000 (in USDG)",
+      "winner": null,
+      "source_url": "https://luma.com/an4mvrgf",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H121",
+      "title": "Superteam MY x TxODDS World Cup Hackathon (KL edition)",
+      "held_on": "2026-07-17",
+      "date_label": "Jul 2026",
+      "organiser": "Superteam Malaysia",
+      "city": "Kuala Lumpur (AWS Malaysia, Mid Valley City)",
+      "type": "Hackathon",
+      "topic": "Web3",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "About USD 5,000 Malaysia local pool (global pool USD 50,000)",
+      "winner": null,
+      "source_url": "https://luma.com/7yvedc2g",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H122",
+      "title": "Monash AI Challenge Cup 2026",
+      "held_on": "2026-07-18",
+      "date_label": "Jul 2026",
+      "organiser": "School of Information Technology, Monash University Malaysia",
+      "city": "Bandar Sunway, Selangor (Monash University Malaysia)",
+      "type": "Challenge",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "RM5,000 / RM3,000 / RM1,000 (top three) plus two RM500 awards and Monash scholarships",
+      "winner": null,
+      "source_url": "https://www.monash.edu.my/it/monash-ai-challenge-cup-maicc/event-details",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H123",
+      "title": "SMD IC Design Make-A-Thon 2026",
+      "held_on": "2026-07-18",
+      "date_label": "Jul 2026",
+      "organiser": "SMD Semiconductor",
+      "city": "Kuching, Sarawak (Swinburne University of Technology Sarawak Campus)",
+      "type": "Challenge",
+      "topic": "Semiconductor",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://www.swinburne.edu.my/?p=65514",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H124",
+      "title": "Qwen Brainrot Hackathon",
+      "held_on": "2026-07-25",
+      "date_label": "Jul 2026",
+      "organiser": null,
+      "city": "Kuala Lumpur",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "Over USD 900",
+      "winner": null,
+      "source_url": "https://luma.com/2ptnvpgc",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H125",
+      "title": "Supervity Autopilot Asia Hackathon",
+      "held_on": "2026-08-09",
+      "date_label": "Aug 2026",
+      "organiser": "Supervity AI",
+      "city": "Kuala Lumpur (Asia Pacific University)",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "USD 5,000",
+      "winner": null,
+      "source_url": "https://luma.com/e9vlr7ge",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H126",
+      "title": "Creators Lab Hackathon 2026 Malaysia",
+      "held_on": "2026-08-15",
+      "date_label": "Aug 2026",
+      "organiser": "UNIFI and ProxifAI",
+      "city": "Kuala Lumpur (Muzium Telekom)",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://happeningnext.com/event/creators-lab-hackathon-2026-malaysia-eid3a0dw0iu4c",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H127",
+      "title": "SG-Sarawak Friendship AI Business Design Hackathon 2026",
+      "held_on": "2026-09-04",
+      "date_label": "Sep 2026",
+      "organiser": "Angkatan Zaman Mansang (Azam) Sarawak and ANCHR AI Labs Singapore and Ibrandium Resources",
+      "city": "Kuching, Sarawak",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://www.theborneopost.com/2026/08/03/cross-border-ai-hackathon-returns-to-kuching-next-month/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H128",
+      "title": "MUBA Hack 2026 (MUBA Blockchain Hackathon)",
+      "held_on": "2026-09-06",
+      "date_label": "Sep 2026",
+      "organiser": null,
+      "city": "Online",
+      "type": "Hackathon",
+      "topic": "Web3",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "USD 7,000",
+      "winner": null,
+      "source_url": "https://muba-hackathon.devfolio.co/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H129",
+      "title": "AI Video Hackathon KL 2026",
+      "held_on": "2026-09-06",
+      "date_label": "Sep 2026",
+      "organiser": null,
+      "city": "Kuala Lumpur (AWS Office)",
+      "type": "Hackathon",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "RM3,500",
+      "winner": null,
+      "source_url": "https://aivideohackathonkl.com",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H130",
+      "title": "i-Biohackathon 2026",
+      "held_on": "2026-09-07",
+      "date_label": "Sep 2026",
+      "organiser": "Institute of Systems Biology (INBIOSIS), Universiti Kebangsaan Malaysia",
+      "city": "Bangi, Selangor (UKM)",
+      "type": "Hackathon",
+      "topic": "Agriculture",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "RM4,000",
+      "winner": null,
+      "source_url": "https://www.ukm.my/inbiosis/en/i-biohackathon-competition/",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H131",
+      "title": "HackMY IoT 2026",
+      "held_on": "2026-09-20",
+      "date_label": "Sep 2026",
+      "organiser": "IEMMSS and La French Tech Malaysia",
+      "city": "Bandar Sunway, Selangor (Monash University Malaysia)",
+      "type": "Hackathon",
+      "topic": "Agriculture",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://www.monash.edu.my/pages/latest/articles/2026/students-tackle-real-world-challenges-at-hackmy-iot-2026",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H132",
+      "title": "ASEAN GeoAI Fusion 2026",
+      "held_on": "2026-09-22",
+      "date_label": "Sep 2026",
+      "organiser": "Malaysian Communications and Multimedia Commission (MCMC)",
+      "city": "Kuala Lumpur",
+      "type": "Challenge",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": "USD 5,000 grand prize (total pool not published)",
+      "winner": null,
+      "source_url": "https://www.bernama.com/en/general/news.php?id=2610513",
+      "program_code": null,
+      "is_demo": true
+    },
+    {
+      "code": "H133",
+      "title": "Sime Darby Young Innovators Challenge (SDYIC) 2026",
+      "held_on": "2026-09-28",
+      "date_label": "Sep 2026",
+      "organiser": "Yayasan Sime Darby (YSD)",
+      "city": "Malaysia",
+      "type": "Challenge",
+      "topic": "AI",
+      "sponsors_text": null,
+      "participants": null,
+      "prize": null,
+      "winner": null,
+      "source_url": "https://yayasansimedarby.com/ysd-opens-nationwide-registration-ai-driven-young-innovators-challenge-focusing-social-impact",
+      "program_code": null,
+      "is_demo": true
     }
   ],
   "sponsor_topics": [
@@ -269,6 +2309,74 @@
     {
       "topic": "Supply chain",
       "color": "#A16207"
+    },
+    {
+      "topic": "Governance",
+      "color": null
+    },
+    {
+      "topic": "Water & utilities",
+      "color": null
+    },
+    {
+      "topic": "Cybersecurity",
+      "color": null
+    },
+    {
+      "topic": "Web3",
+      "color": null
+    },
+    {
+      "topic": "Education",
+      "color": null
+    },
+    {
+      "topic": "Data science",
+      "color": null
+    },
+    {
+      "topic": "Software",
+      "color": null
+    },
+    {
+      "topic": "Cloud & networking",
+      "color": null
+    },
+    {
+      "topic": "Climate",
+      "color": null
+    },
+    {
+      "topic": "Space",
+      "color": null
+    },
+    {
+      "topic": "Ocean",
+      "color": null
+    },
+    {
+      "topic": "No-code",
+      "color": null
+    },
+    {
+      "topic": "Islamic finance",
+      "color": null
+    },
+    {
+      "topic": "Mobile apps",
+      "color": null
+    },
+    {
+      "topic": "Agriculture",
+      "color": null
+    },
+    {
+      "topic": "Manufacturing",
+      "color": null
+    },
+    {
+      "topic": "Health",
+      "color": null
     }
   ],
   "sponsors": [
@@ -298,7 +2406,8 @@
       "initials": "DT",
       "brand_color": null,
       "topics": [
-        "AI"
+        "AI",
+        "Software"
       ],
       "is_demo": true
     },
@@ -309,7 +2418,9 @@
       "brand_color": null,
       "topics": [
         "AI",
-        "Semiconductor"
+        "Semiconductor",
+        "Fintech",
+        "Health"
       ],
       "is_demo": true
     },
@@ -319,7 +2430,9 @@
       "initials": "M",
       "brand_color": null,
       "topics": [
-        "AI"
+        "AI",
+        "Sustainability",
+        "Mobile apps"
       ],
       "is_demo": true
     },
@@ -329,7 +2442,8 @@
       "initials": "G",
       "brand_color": null,
       "topics": [
-        "AI"
+        "AI",
+        "No-code"
       ],
       "is_demo": true
     },
@@ -359,7 +2473,8 @@
       "initials": "C",
       "brand_color": null,
       "topics": [
-        "Semiconductor"
+        "Semiconductor",
+        "Sustainability"
       ],
       "is_demo": true
     },
@@ -370,6 +2485,1531 @@
       "brand_color": null,
       "topics": [
         "Semiconductor"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP11",
+      "name": "Securities Commission Malaysia",
+      "initials": "SC",
+      "brand_color": null,
+      "topics": [
+        "Fintech",
+        "Climate"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP12",
+      "name": "WPH Digital",
+      "initials": "WD",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP13",
+      "name": "Air Selangor",
+      "initials": "AS",
+      "brand_color": null,
+      "topics": [
+        "Water & utilities"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP14",
+      "name": "PayNet",
+      "initials": "P",
+      "brand_color": null,
+      "topics": [
+        "Fintech"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP15",
+      "name": "Malaysian Armed Forces Cyber Division (BSEP)",
+      "initials": "MA",
+      "brand_color": null,
+      "topics": [
+        "Cybersecurity"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP16",
+      "name": "TM One",
+      "initials": "TO",
+      "brand_color": null,
+      "topics": [
+        "Cybersecurity"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP17",
+      "name": "MOSTI",
+      "initials": "M",
+      "brand_color": null,
+      "topics": [
+        "GovTech"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP18",
+      "name": "Cradle Fund",
+      "initials": "CF",
+      "brand_color": null,
+      "topics": [
+        "GovTech",
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP19",
+      "name": "UST",
+      "initials": "U",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP20",
+      "name": "Ethereum Foundation",
+      "initials": "EF",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP21",
+      "name": "Road to Devcon",
+      "initials": "RT",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP22",
+      "name": "KIP Protocol",
+      "initials": "KP",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP23",
+      "name": "Open Campus",
+      "initials": "OC",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP24",
+      "name": "SDEC",
+      "initials": "S",
+      "brand_color": null,
+      "topics": [
+        "Education",
+        "Cybersecurity",
+        "AI",
+        "Space",
+        "Software"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP25",
+      "name": "ZOHO Corporation",
+      "initials": "ZC",
+      "brand_color": null,
+      "topics": [
+        "Education"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP26",
+      "name": "MasChain",
+      "initials": "M",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP27",
+      "name": "Sui",
+      "initials": "S",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP28",
+      "name": "Blockchain For Good",
+      "initials": "BF",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP29",
+      "name": "Western Digital",
+      "initials": "WD",
+      "brand_color": null,
+      "topics": [
+        "Software"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP30",
+      "name": "ICP",
+      "initials": "I",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP31",
+      "name": "ORA",
+      "initials": "O",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP32",
+      "name": "Worldcoin",
+      "initials": "W",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP33",
+      "name": "Scroll",
+      "initials": "S",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP34",
+      "name": "RunCloud",
+      "initials": "R",
+      "brand_color": null,
+      "topics": [
+        "Sustainability",
+        "Software",
+        "Smart city"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP35",
+      "name": "Cybersphere Solution",
+      "initials": "CS",
+      "brand_color": null,
+      "topics": [
+        "Sustainability"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP36",
+      "name": "Huawei",
+      "initials": "H",
+      "brand_color": null,
+      "topics": [
+        "Cloud & networking",
+        "Mobile apps"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP37",
+      "name": "Cisco",
+      "initials": "C",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP38",
+      "name": "CelcomDigi",
+      "initials": "C",
+      "brand_color": null,
+      "topics": [
+        "Smart city",
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP39",
+      "name": "Ant International",
+      "initials": "AI",
+      "brand_color": null,
+      "topics": [
+        "Fintech",
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP40",
+      "name": "TechSource Systems",
+      "initials": "TS",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP41",
+      "name": "Maybank",
+      "initials": "M",
+      "brand_color": null,
+      "topics": [
+        "Cybersecurity"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP42",
+      "name": "Cursor",
+      "initials": "C",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP43",
+      "name": "Anthropic",
+      "initials": "A",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP44",
+      "name": "Vercel",
+      "initials": "V",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP45",
+      "name": "Groq",
+      "initials": "G",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP46",
+      "name": "ElevenLabs",
+      "initials": "E",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP47",
+      "name": "DataSonic Group",
+      "initials": "DG",
+      "brand_color": null,
+      "topics": [
+        "Cybersecurity"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP48",
+      "name": "CIMB",
+      "initials": "C",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP49",
+      "name": "Alibaba Cloud",
+      "initials": "AC",
+      "brand_color": null,
+      "topics": [
+        "AI",
+        "Fintech"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP50",
+      "name": "AGMO",
+      "initials": "A",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP51",
+      "name": "ASB",
+      "initials": "A",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP52",
+      "name": "SMD Semiconductor",
+      "initials": "SS",
+      "brand_color": null,
+      "topics": [
+        "Semiconductor"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP53",
+      "name": "US Embassy",
+      "initials": "UE",
+      "brand_color": null,
+      "topics": [
+        "Space"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP54",
+      "name": "French Embassy in Malaysia",
+      "initials": "FE",
+      "brand_color": null,
+      "topics": [
+        "Ocean"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP55",
+      "name": "Bank Negara Malaysia",
+      "initials": "BN",
+      "brand_color": null,
+      "topics": [
+        "Islamic finance"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP56",
+      "name": "Z.ai",
+      "initials": "Z",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP57",
+      "name": "YTL AI Labs",
+      "initials": "YA",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP58",
+      "name": "Etiqa",
+      "initials": "E",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP59",
+      "name": "Alphared",
+      "initials": "A",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP60",
+      "name": "TRAE",
+      "initials": "T",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP61",
+      "name": "GXBank",
+      "initials": "G",
+      "brand_color": null,
+      "topics": [
+        "Software"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP62",
+      "name": "Digital Penang",
+      "initials": "DP",
+      "brand_color": null,
+      "topics": [
+        "GovTech"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP63",
+      "name": "ICAEW Malaysia",
+      "initials": "IM",
+      "brand_color": null,
+      "topics": [
+        "Climate"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP64",
+      "name": "Lembaga Urus Air Selangor",
+      "initials": "LU",
+      "brand_color": null,
+      "topics": [
+        "Climate"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP65",
+      "name": "Landasan Lumayan",
+      "initials": "LL",
+      "brand_color": null,
+      "topics": [
+        "Climate"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP66",
+      "name": "Jeffrey Sachs Centre",
+      "initials": "JS",
+      "brand_color": null,
+      "topics": [
+        "Climate"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP67",
+      "name": "MCMC",
+      "initials": "M",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP68",
+      "name": "Google for Education",
+      "initials": "GF",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP69",
+      "name": "Sea",
+      "initials": "S",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP70",
+      "name": "OpenAI",
+      "initials": "O",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP71",
+      "name": "TNG Digital",
+      "initials": "TD",
+      "brand_color": null,
+      "topics": [
+        "Fintech"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP72",
+      "name": "OceanBase",
+      "initials": "O",
+      "brand_color": null,
+      "topics": [
+        "Fintech"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP73",
+      "name": "Visa",
+      "initials": "V",
+      "brand_color": null,
+      "topics": [
+        "Fintech"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP74",
+      "name": "Singapore Blockchain Association",
+      "initials": "SB",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP75",
+      "name": "Ultra Web3 Festival",
+      "initials": "UW",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP76",
+      "name": "Tencent Cloud",
+      "initials": "TC",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP77",
+      "name": "AmBank",
+      "initials": "A",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP78",
+      "name": "JCorp",
+      "initials": "J",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP79",
+      "name": "Silverlake",
+      "initials": "S",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP80",
+      "name": "Arkie AI",
+      "initials": "AA",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP81",
+      "name": "Sime Darby Property",
+      "initials": "SD",
+      "brand_color": null,
+      "topics": [
+        "Sustainability"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP82",
+      "name": "Microsoft",
+      "initials": "M",
+      "brand_color": null,
+      "topics": [
+        "Agriculture"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP83",
+      "name": "IP ServerOne",
+      "initials": "IS",
+      "brand_color": null,
+      "topics": [
+        "Education",
+        "Smart city"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP84",
+      "name": "Polygon",
+      "initials": "P",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP85",
+      "name": "Aptos",
+      "initials": "A",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP86",
+      "name": "Devcon",
+      "initials": "D",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP87",
+      "name": "Superteam Malaysia",
+      "initials": "SM",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP88",
+      "name": "Solana",
+      "initials": "S",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP89",
+      "name": "MRANTI",
+      "initials": "M",
+      "brand_color": null,
+      "topics": [
+        "AI",
+        "Manufacturing"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP90",
+      "name": "SCUTTLE Robotics LLC",
+      "initials": "SR",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP91",
+      "name": "Intel Corporation",
+      "initials": "IC",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP92",
+      "name": "Viam",
+      "initials": "V",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP93",
+      "name": "Junior Chamber International (JCI) Lutong",
+      "initials": "JC",
+      "brand_color": null,
+      "topics": [
+        "Space"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP94",
+      "name": "TEGAS",
+      "initials": "T",
+      "brand_color": null,
+      "topics": [
+        "Space"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP95",
+      "name": "Realfun",
+      "initials": "R",
+      "brand_color": null,
+      "topics": [
+        "Space"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP96",
+      "name": "SOL Digital",
+      "initials": "SD",
+      "brand_color": null,
+      "topics": [
+        "Space"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP97",
+      "name": "Sarawak Multimedia Authority",
+      "initials": "SM",
+      "brand_color": null,
+      "topics": [
+        "Space"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP98",
+      "name": "MEO Studio",
+      "initials": "MS",
+      "brand_color": null,
+      "topics": [
+        "Space"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP99",
+      "name": "Maxis",
+      "initials": "M",
+      "brand_color": null,
+      "topics": [
+        "Space"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP100",
+      "name": "SAINS",
+      "initials": "S",
+      "brand_color": null,
+      "topics": [
+        "Space"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP101",
+      "name": "SOCOE",
+      "initials": "S",
+      "brand_color": null,
+      "topics": [
+        "Space"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP102",
+      "name": "YTL AI",
+      "initials": "YA",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP103",
+      "name": "SUPA",
+      "initials": "S",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP104",
+      "name": "ANTLER",
+      "initials": "A",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP105",
+      "name": "MEITD Sarawak",
+      "initials": "MS",
+      "brand_color": null,
+      "topics": [
+        "Semiconductor"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP106",
+      "name": "Sarawak Research and Development Council (SRDC)",
+      "initials": "SR",
+      "brand_color": null,
+      "topics": [
+        "Semiconductor"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP107",
+      "name": "Chumbaka",
+      "initials": "C",
+      "brand_color": null,
+      "topics": [
+        "Semiconductor",
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP108",
+      "name": "Sarawak Transformation and Innovation Unit of the Department of the Premier of Sarawak",
+      "initials": "ST",
+      "brand_color": null,
+      "topics": [
+        "No-code"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP109",
+      "name": "Sarawak Skills",
+      "initials": "SS",
+      "brand_color": null,
+      "topics": [
+        "No-code"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP110",
+      "name": "VANAR",
+      "initials": "V",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP111",
+      "name": "The Graph",
+      "initials": "TG",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP112",
+      "name": "Great Eastern Malaysia",
+      "initials": "GE",
+      "brand_color": null,
+      "topics": [
+        "Data science"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP113",
+      "name": "Ministry of Finance Malaysia (MOF)",
+      "initials": "MO",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP114",
+      "name": "AT&S Austria Technologie & Systemtechnik (Malaysia)",
+      "initials": "AA",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP115",
+      "name": "Ensign InfoSecurity",
+      "initials": "EI",
+      "brand_color": null,
+      "topics": [
+        "Sustainability"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP116",
+      "name": "Ecosystem Support Program",
+      "initials": "ES",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP117",
+      "name": "Oasis",
+      "initials": "O",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP118",
+      "name": "ChatAndBuild",
+      "initials": "C",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP119",
+      "name": "ETHIndia",
+      "initials": "E",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP120",
+      "name": "National AI Office (NAIO)",
+      "initials": "NA",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP121",
+      "name": "Ministry of Health (MOH)",
+      "initials": "MO",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP122",
+      "name": "Global AI Village (GAIV)",
+      "initials": "GA",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP123",
+      "name": "The Hive",
+      "initials": "TH",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP124",
+      "name": "Asia School of Business (ASB)",
+      "initials": "AS",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP125",
+      "name": "TM R&D",
+      "initials": "TR",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP126",
+      "name": "IEEE Malaysia Communications & Vehicular Technology Joint Chapter",
+      "initials": "IM",
+      "brand_color": null,
+      "topics": [
+        "Cloud & networking"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP127",
+      "name": "Centre of Research PAKET",
+      "initials": "CO",
+      "brand_color": null,
+      "topics": [
+        "Cloud & networking"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP128",
+      "name": "GATETIC",
+      "initials": "G",
+      "brand_color": null,
+      "topics": [
+        "Software"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP129",
+      "name": "Press Metal",
+      "initials": "PM",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP130",
+      "name": "Yayasan Perkasa Siswa",
+      "initials": "YP",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP131",
+      "name": "Sarawak Economic Development Corporation (SEDC Sarawak)",
+      "initials": "SE",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP132",
+      "name": "SACOFA",
+      "initials": "S",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP133",
+      "name": "USM Cybersecurity Research Centre (CYRES)",
+      "initials": "UC",
+      "brand_color": null,
+      "topics": [
+        "Cybersecurity"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP134",
+      "name": "Google DeepMind",
+      "initials": "GD",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP135",
+      "name": "CCAC Innovation Hub",
+      "initials": "CI",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP136",
+      "name": "DCAI",
+      "initials": "D",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP137",
+      "name": "DASH",
+      "initials": "D",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP138",
+      "name": "Base",
+      "initials": "B",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP139",
+      "name": "HackQuest",
+      "initials": "H",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP140",
+      "name": "Replit",
+      "initials": "R",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP141",
+      "name": "OpenClaw KL",
+      "initials": "OK",
+      "brand_color": null,
+      "topics": [
+        "Health"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP142",
+      "name": "Doctor Anywhere",
+      "initials": "DA",
+      "brand_color": null,
+      "topics": [
+        "Health"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP143",
+      "name": "MariaDB Foundation",
+      "initials": "MF",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP144",
+      "name": "APU",
+      "initials": "A",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP145",
+      "name": "UPTM",
+      "initials": "U",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP146",
+      "name": "TxODDS",
+      "initials": "T",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP147",
+      "name": "OJH Academy Talent Hub",
+      "initials": "OA",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP148",
+      "name": "Affin Bank",
+      "initials": "AB",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP149",
+      "name": "Singapore Global Network",
+      "initials": "SG",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP150",
+      "name": "Women in Clode",
+      "initials": "WI",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP151",
+      "name": "Kimi AI",
+      "initials": "KA",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP152",
+      "name": "Thetanuts Finance",
+      "initials": "TF",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP153",
+      "name": "Gonka Router",
+      "initials": "GR",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP154",
+      "name": "GCC",
+      "initials": "G",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP155",
+      "name": "StarGlobal Recruitment Agency",
+      "initials": "SR",
+      "brand_color": null,
+      "topics": [
+        "Web3"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP156",
+      "name": "Topview",
+      "initials": "T",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP157",
+      "name": "GK Aqua",
+      "initials": "GA",
+      "brand_color": null,
+      "topics": [
+        "Agriculture"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP158",
+      "name": "MyEvolution",
+      "initials": "M",
+      "brand_color": null,
+      "topics": [
+        "Agriculture"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP159",
+      "name": "MyIoTA",
+      "initials": "M",
+      "brand_color": null,
+      "topics": [
+        "Agriculture"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP160",
+      "name": "Ministry of Education",
+      "initials": "MO",
+      "brand_color": null,
+      "topics": [
+        "AI"
+      ],
+      "is_demo": true
+    },
+    {
+      "code": "SP161",
+      "name": "MD MyDigitalMaker",
+      "initials": "MM",
+      "brand_color": null,
+      "topics": [
+        "AI"
       ],
       "is_demo": true
     }
@@ -418,6 +4058,826 @@
     {
       "sponsor_code": "SP10",
       "hackathon_code": "H012"
+    },
+    {
+      "sponsor_code": "SP11",
+      "hackathon_code": "H015"
+    },
+    {
+      "sponsor_code": "SP12",
+      "hackathon_code": "H016"
+    },
+    {
+      "sponsor_code": "SP13",
+      "hackathon_code": "H017"
+    },
+    {
+      "sponsor_code": "SP14",
+      "hackathon_code": "H018"
+    },
+    {
+      "sponsor_code": "SP15",
+      "hackathon_code": "H019"
+    },
+    {
+      "sponsor_code": "SP16",
+      "hackathon_code": "H019"
+    },
+    {
+      "sponsor_code": "SP17",
+      "hackathon_code": "H002"
+    },
+    {
+      "sponsor_code": "SP18",
+      "hackathon_code": "H002"
+    },
+    {
+      "sponsor_code": "SP19",
+      "hackathon_code": "H020"
+    },
+    {
+      "sponsor_code": "SP20",
+      "hackathon_code": "H021"
+    },
+    {
+      "sponsor_code": "SP21",
+      "hackathon_code": "H021"
+    },
+    {
+      "sponsor_code": "SP22",
+      "hackathon_code": "H021"
+    },
+    {
+      "sponsor_code": "SP23",
+      "hackathon_code": "H021"
+    },
+    {
+      "sponsor_code": "SP14",
+      "hackathon_code": "H022"
+    },
+    {
+      "sponsor_code": "SP24",
+      "hackathon_code": "H023"
+    },
+    {
+      "sponsor_code": "SP25",
+      "hackathon_code": "H023"
+    },
+    {
+      "sponsor_code": "SP17",
+      "hackathon_code": "H024"
+    },
+    {
+      "sponsor_code": "SP18",
+      "hackathon_code": "H024"
+    },
+    {
+      "sponsor_code": "SP24",
+      "hackathon_code": "H025"
+    },
+    {
+      "sponsor_code": "SP26",
+      "hackathon_code": "H027"
+    },
+    {
+      "sponsor_code": "SP27",
+      "hackathon_code": "H027"
+    },
+    {
+      "sponsor_code": "SP28",
+      "hackathon_code": "H027"
+    },
+    {
+      "sponsor_code": "SP29",
+      "hackathon_code": "H028"
+    },
+    {
+      "sponsor_code": "SP30",
+      "hackathon_code": "H029"
+    },
+    {
+      "sponsor_code": "SP31",
+      "hackathon_code": "H029"
+    },
+    {
+      "sponsor_code": "SP32",
+      "hackathon_code": "H029"
+    },
+    {
+      "sponsor_code": "SP33",
+      "hackathon_code": "H029"
+    },
+    {
+      "sponsor_code": "SP05",
+      "hackathon_code": "H030"
+    },
+    {
+      "sponsor_code": "SP34",
+      "hackathon_code": "H030"
+    },
+    {
+      "sponsor_code": "SP09",
+      "hackathon_code": "H030"
+    },
+    {
+      "sponsor_code": "SP35",
+      "hackathon_code": "H030"
+    },
+    {
+      "sponsor_code": "SP36",
+      "hackathon_code": "H031"
+    },
+    {
+      "sponsor_code": "SP37",
+      "hackathon_code": "H032"
+    },
+    {
+      "sponsor_code": "SP05",
+      "hackathon_code": "H032"
+    },
+    {
+      "sponsor_code": "SP38",
+      "hackathon_code": "H008"
+    },
+    {
+      "sponsor_code": "SP06",
+      "hackathon_code": "H033"
+    },
+    {
+      "sponsor_code": "SP24",
+      "hackathon_code": "H034"
+    },
+    {
+      "sponsor_code": "SP14",
+      "hackathon_code": "H035"
+    },
+    {
+      "sponsor_code": "SP39",
+      "hackathon_code": "H035"
+    },
+    {
+      "sponsor_code": "SP11",
+      "hackathon_code": "H036"
+    },
+    {
+      "sponsor_code": "SP19",
+      "hackathon_code": "H037"
+    },
+    {
+      "sponsor_code": "SP40",
+      "hackathon_code": "H038"
+    },
+    {
+      "sponsor_code": "SP24",
+      "hackathon_code": "H039"
+    },
+    {
+      "sponsor_code": "SP24",
+      "hackathon_code": "H040"
+    },
+    {
+      "sponsor_code": "SP41",
+      "hackathon_code": "H041"
+    },
+    {
+      "sponsor_code": "SP42",
+      "hackathon_code": "H042"
+    },
+    {
+      "sponsor_code": "SP43",
+      "hackathon_code": "H042"
+    },
+    {
+      "sponsor_code": "SP04",
+      "hackathon_code": "H042"
+    },
+    {
+      "sponsor_code": "SP44",
+      "hackathon_code": "H042"
+    },
+    {
+      "sponsor_code": "SP45",
+      "hackathon_code": "H042"
+    },
+    {
+      "sponsor_code": "SP46",
+      "hackathon_code": "H042"
+    },
+    {
+      "sponsor_code": "SP47",
+      "hackathon_code": "H043"
+    },
+    {
+      "sponsor_code": "SP48",
+      "hackathon_code": "H044"
+    },
+    {
+      "sponsor_code": "SP49",
+      "hackathon_code": "H045"
+    },
+    {
+      "sponsor_code": "SP50",
+      "hackathon_code": "H045"
+    },
+    {
+      "sponsor_code": "SP51",
+      "hackathon_code": "H046"
+    },
+    {
+      "sponsor_code": "SP24",
+      "hackathon_code": "H048"
+    },
+    {
+      "sponsor_code": "SP52",
+      "hackathon_code": "H009"
+    },
+    {
+      "sponsor_code": "SP24",
+      "hackathon_code": "H050"
+    },
+    {
+      "sponsor_code": "SP53",
+      "hackathon_code": "H050"
+    },
+    {
+      "sponsor_code": "SP54",
+      "hackathon_code": "H051"
+    },
+    {
+      "sponsor_code": "SP06",
+      "hackathon_code": "H052"
+    },
+    {
+      "sponsor_code": "SP55",
+      "hackathon_code": "H053"
+    },
+    {
+      "sponsor_code": "SP36",
+      "hackathon_code": "H054"
+    },
+    {
+      "sponsor_code": "SP05",
+      "hackathon_code": "H054"
+    },
+    {
+      "sponsor_code": "SP06",
+      "hackathon_code": "H055"
+    },
+    {
+      "sponsor_code": "SP56",
+      "hackathon_code": "H057"
+    },
+    {
+      "sponsor_code": "SP57",
+      "hackathon_code": "H057"
+    },
+    {
+      "sponsor_code": "SP58",
+      "hackathon_code": "H057"
+    },
+    {
+      "sponsor_code": "SP39",
+      "hackathon_code": "H057"
+    },
+    {
+      "sponsor_code": "SP59",
+      "hackathon_code": "H057"
+    },
+    {
+      "sponsor_code": "SP60",
+      "hackathon_code": "H057"
+    },
+    {
+      "sponsor_code": "SP24",
+      "hackathon_code": "H058"
+    },
+    {
+      "sponsor_code": "SP61",
+      "hackathon_code": "H059"
+    },
+    {
+      "sponsor_code": "SP34",
+      "hackathon_code": "H059"
+    },
+    {
+      "sponsor_code": "SP62",
+      "hackathon_code": "H060"
+    },
+    {
+      "sponsor_code": "SP11",
+      "hackathon_code": "H062"
+    },
+    {
+      "sponsor_code": "SP63",
+      "hackathon_code": "H062"
+    },
+    {
+      "sponsor_code": "SP64",
+      "hackathon_code": "H062"
+    },
+    {
+      "sponsor_code": "SP65",
+      "hackathon_code": "H062"
+    },
+    {
+      "sponsor_code": "SP66",
+      "hackathon_code": "H062"
+    },
+    {
+      "sponsor_code": "SP67",
+      "hackathon_code": "H063"
+    },
+    {
+      "sponsor_code": "SP38",
+      "hackathon_code": "H063"
+    },
+    {
+      "sponsor_code": "SP68",
+      "hackathon_code": "H063"
+    },
+    {
+      "sponsor_code": "SP69",
+      "hackathon_code": "H064"
+    },
+    {
+      "sponsor_code": "SP70",
+      "hackathon_code": "H064"
+    },
+    {
+      "sponsor_code": "SP71",
+      "hackathon_code": "H065"
+    },
+    {
+      "sponsor_code": "SP49",
+      "hackathon_code": "H065"
+    },
+    {
+      "sponsor_code": "SP72",
+      "hackathon_code": "H065"
+    },
+    {
+      "sponsor_code": "SP73",
+      "hackathon_code": "H065"
+    },
+    {
+      "sponsor_code": "SP04",
+      "hackathon_code": "H065"
+    },
+    {
+      "sponsor_code": "SP06",
+      "hackathon_code": "H066"
+    },
+    {
+      "sponsor_code": "SP18",
+      "hackathon_code": "H066"
+    },
+    {
+      "sponsor_code": "SP74",
+      "hackathon_code": "H068"
+    },
+    {
+      "sponsor_code": "SP75",
+      "hackathon_code": "H068"
+    },
+    {
+      "sponsor_code": "SP76",
+      "hackathon_code": "H069"
+    },
+    {
+      "sponsor_code": "SP77",
+      "hackathon_code": "H069"
+    },
+    {
+      "sponsor_code": "SP78",
+      "hackathon_code": "H069"
+    },
+    {
+      "sponsor_code": "SP79",
+      "hackathon_code": "H069"
+    },
+    {
+      "sponsor_code": "SP80",
+      "hackathon_code": "H069"
+    },
+    {
+      "sponsor_code": "SP81",
+      "hackathon_code": "H070"
+    },
+    {
+      "sponsor_code": "SP82",
+      "hackathon_code": "H072"
+    },
+    {
+      "sponsor_code": "SP83",
+      "hackathon_code": "H076"
+    },
+    {
+      "sponsor_code": "SP84",
+      "hackathon_code": "H077"
+    },
+    {
+      "sponsor_code": "SP26",
+      "hackathon_code": "H077"
+    },
+    {
+      "sponsor_code": "SP85",
+      "hackathon_code": "H077"
+    },
+    {
+      "sponsor_code": "SP86",
+      "hackathon_code": "H077"
+    },
+    {
+      "sponsor_code": "SP33",
+      "hackathon_code": "H077"
+    },
+    {
+      "sponsor_code": "SP28",
+      "hackathon_code": "H077"
+    },
+    {
+      "sponsor_code": "SP87",
+      "hackathon_code": "H078"
+    },
+    {
+      "sponsor_code": "SP88",
+      "hackathon_code": "H078"
+    },
+    {
+      "sponsor_code": "SP84",
+      "hackathon_code": "H078"
+    },
+    {
+      "sponsor_code": "SP89",
+      "hackathon_code": "H079"
+    },
+    {
+      "sponsor_code": "SP90",
+      "hackathon_code": "H079"
+    },
+    {
+      "sponsor_code": "SP91",
+      "hackathon_code": "H079"
+    },
+    {
+      "sponsor_code": "SP92",
+      "hackathon_code": "H079"
+    },
+    {
+      "sponsor_code": "SP89",
+      "hackathon_code": "H080"
+    },
+    {
+      "sponsor_code": "SP53",
+      "hackathon_code": "H081"
+    },
+    {
+      "sponsor_code": "SP93",
+      "hackathon_code": "H081"
+    },
+    {
+      "sponsor_code": "SP94",
+      "hackathon_code": "H081"
+    },
+    {
+      "sponsor_code": "SP24",
+      "hackathon_code": "H081"
+    },
+    {
+      "sponsor_code": "SP95",
+      "hackathon_code": "H081"
+    },
+    {
+      "sponsor_code": "SP96",
+      "hackathon_code": "H081"
+    },
+    {
+      "sponsor_code": "SP97",
+      "hackathon_code": "H081"
+    },
+    {
+      "sponsor_code": "SP98",
+      "hackathon_code": "H081"
+    },
+    {
+      "sponsor_code": "SP99",
+      "hackathon_code": "H081"
+    },
+    {
+      "sponsor_code": "SP100",
+      "hackathon_code": "H081"
+    },
+    {
+      "sponsor_code": "SP101",
+      "hackathon_code": "H081"
+    },
+    {
+      "sponsor_code": "SP102",
+      "hackathon_code": "H083"
+    },
+    {
+      "sponsor_code": "SP103",
+      "hackathon_code": "H083"
+    },
+    {
+      "sponsor_code": "SP104",
+      "hackathon_code": "H083"
+    },
+    {
+      "sponsor_code": "SP105",
+      "hackathon_code": "H085"
+    },
+    {
+      "sponsor_code": "SP106",
+      "hackathon_code": "H085"
+    },
+    {
+      "sponsor_code": "SP107",
+      "hackathon_code": "H085"
+    },
+    {
+      "sponsor_code": "SP108",
+      "hackathon_code": "H087"
+    },
+    {
+      "sponsor_code": "SP109",
+      "hackathon_code": "H087"
+    },
+    {
+      "sponsor_code": "SP33",
+      "hackathon_code": "H090"
+    },
+    {
+      "sponsor_code": "SP110",
+      "hackathon_code": "H090"
+    },
+    {
+      "sponsor_code": "SP111",
+      "hackathon_code": "H090"
+    },
+    {
+      "sponsor_code": "SP112",
+      "hackathon_code": "H091"
+    },
+    {
+      "sponsor_code": "SP83",
+      "hackathon_code": "H092"
+    },
+    {
+      "sponsor_code": "SP34",
+      "hackathon_code": "H092"
+    },
+    {
+      "sponsor_code": "SP113",
+      "hackathon_code": "H093"
+    },
+    {
+      "sponsor_code": "SP07",
+      "hackathon_code": "H093"
+    },
+    {
+      "sponsor_code": "SP114",
+      "hackathon_code": "H093"
+    },
+    {
+      "sponsor_code": "SP115",
+      "hackathon_code": "H095"
+    },
+    {
+      "sponsor_code": "SP27",
+      "hackathon_code": "H098"
+    },
+    {
+      "sponsor_code": "SP116",
+      "hackathon_code": "H098"
+    },
+    {
+      "sponsor_code": "SP28",
+      "hackathon_code": "H098"
+    },
+    {
+      "sponsor_code": "SP111",
+      "hackathon_code": "H098"
+    },
+    {
+      "sponsor_code": "SP117",
+      "hackathon_code": "H098"
+    },
+    {
+      "sponsor_code": "SP118",
+      "hackathon_code": "H098"
+    },
+    {
+      "sponsor_code": "SP119",
+      "hackathon_code": "H098"
+    },
+    {
+      "sponsor_code": "SP120",
+      "hackathon_code": "H099"
+    },
+    {
+      "sponsor_code": "SP121",
+      "hackathon_code": "H099"
+    },
+    {
+      "sponsor_code": "SP122",
+      "hackathon_code": "H099"
+    },
+    {
+      "sponsor_code": "SP123",
+      "hackathon_code": "H099"
+    },
+    {
+      "sponsor_code": "SP124",
+      "hackathon_code": "H099"
+    },
+    {
+      "sponsor_code": "SP125",
+      "hackathon_code": "H101"
+    },
+    {
+      "sponsor_code": "SP126",
+      "hackathon_code": "H102"
+    },
+    {
+      "sponsor_code": "SP127",
+      "hackathon_code": "H102"
+    },
+    {
+      "sponsor_code": "SP128",
+      "hackathon_code": "H105"
+    },
+    {
+      "sponsor_code": "SP129",
+      "hackathon_code": "H106"
+    },
+    {
+      "sponsor_code": "SP05",
+      "hackathon_code": "H106"
+    },
+    {
+      "sponsor_code": "SP130",
+      "hackathon_code": "H106"
+    },
+    {
+      "sponsor_code": "SP131",
+      "hackathon_code": "H106"
+    },
+    {
+      "sponsor_code": "SP132",
+      "hackathon_code": "H106"
+    },
+    {
+      "sponsor_code": "SP04",
+      "hackathon_code": "H106"
+    },
+    {
+      "sponsor_code": "SP133",
+      "hackathon_code": "H107"
+    },
+    {
+      "sponsor_code": "SP134",
+      "hackathon_code": "H110"
+    },
+    {
+      "sponsor_code": "SP135",
+      "hackathon_code": "H111"
+    },
+    {
+      "sponsor_code": "SP28",
+      "hackathon_code": "H111"
+    },
+    {
+      "sponsor_code": "SP136",
+      "hackathon_code": "H111"
+    },
+    {
+      "sponsor_code": "SP137",
+      "hackathon_code": "H111"
+    },
+    {
+      "sponsor_code": "SP138",
+      "hackathon_code": "H111"
+    },
+    {
+      "sponsor_code": "SP139",
+      "hackathon_code": "H111"
+    },
+    {
+      "sponsor_code": "SP140",
+      "hackathon_code": "H112"
+    },
+    {
+      "sponsor_code": "SP09",
+      "hackathon_code": "H113"
+    },
+    {
+      "sponsor_code": "SP18",
+      "hackathon_code": "H116"
+    },
+    {
+      "sponsor_code": "SP141",
+      "hackathon_code": "H117"
+    },
+    {
+      "sponsor_code": "SP142",
+      "hackathon_code": "H117"
+    },
+    {
+      "sponsor_code": "SP04",
+      "hackathon_code": "H117"
+    },
+    {
+      "sponsor_code": "SP143",
+      "hackathon_code": "H119"
+    },
+    {
+      "sponsor_code": "SP144",
+      "hackathon_code": "H119"
+    },
+    {
+      "sponsor_code": "SP145",
+      "hackathon_code": "H119"
+    },
+    {
+      "sponsor_code": "SP146",
+      "hackathon_code": "H121"
+    },
+    {
+      "sponsor_code": "SP105",
+      "hackathon_code": "H123"
+    },
+    {
+      "sponsor_code": "SP107",
+      "hackathon_code": "H123"
+    },
+    {
+      "sponsor_code": "SP147",
+      "hackathon_code": "H125"
+    },
+    {
+      "sponsor_code": "SP148",
+      "hackathon_code": "H127"
+    },
+    {
+      "sponsor_code": "SP149",
+      "hackathon_code": "H127"
+    },
+    {
+      "sponsor_code": "SP150",
+      "hackathon_code": "H127"
+    },
+    {
+      "sponsor_code": "SP151",
+      "hackathon_code": "H127"
+    },
+    {
+      "sponsor_code": "SP27",
+      "hackathon_code": "H128"
+    },
+    {
+      "sponsor_code": "SP152",
+      "hackathon_code": "H128"
+    },
+    {
+      "sponsor_code": "SP153",
+      "hackathon_code": "H128"
+    },
+    {
+      "sponsor_code": "SP154",
+      "hackathon_code": "H128"
+    },
+    {
+      "sponsor_code": "SP155",
+      "hackathon_code": "H128"
+    },
+    {
+      "sponsor_code": "SP156",
+      "hackathon_code": "H129"
+    },
+    {
+      "sponsor_code": "SP157",
+      "hackathon_code": "H130"
+    },
+    {
+      "sponsor_code": "SP158",
+      "hackathon_code": "H131"
+    },
+    {
+      "sponsor_code": "SP159",
+      "hackathon_code": "H131"
+    },
+    {
+      "sponsor_code": "SP107",
+      "hackathon_code": "H133"
+    },
+    {
+      "sponsor_code": "SP160",
+      "hackathon_code": "H133"
+    },
+    {
+      "sponsor_code": "SP161",
+      "hackathon_code": "H133"
     }
   ]
 }

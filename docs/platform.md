@@ -9,8 +9,8 @@ as a comment on the same work item.**
 
 ![Front page of IndustryBridge](pictures/front.webp)
 
-- Try it, no account needed: **https://moyu0717.github.io/industrybridge-platform/** and press **Try it without an account**
-- Straight to the Jira bridge: [index.html?trial=company#jira](https://moyu0717.github.io/industrybridge-platform/index.html?trial=company#jira)
+- Try it, no account needed: **https://moyu0717.github.io/industrybridge-ultra/** and press **Try it without an account**
+- Straight to the Jira bridge: [index.html?trial=company#jira](https://moyu0717.github.io/industrybridge-ultra/index.html?trial=company#jira)
 
 ## The problem
 
@@ -36,19 +36,19 @@ The trial needs no sign-up. It uses made-up people and sample data, stays in you
 
 | Side | Do this | You will see |
 | --- | --- | --- |
-| [Company, Jira bridge](https://moyu0717.github.io/industrybridge-platform/index.html?trial=company#jira) | Open `FAC-15`, press **Add the label industrybridge**. Then follow the link in the shortlist comment and invite Dr. Lim. | Brief, shortlist and invitation arrive as comments on the work item |
-| [Company, a problem nobody fits](https://moyu0717.github.io/industrybridge-platform/index.html?trial=company#jira) | Open `FAC-16` and add the label. Follow the bar at the bottom: **Open it to students**, check the text, add a prize if you like, publish. Then ask the AI jury, or switch to Student and hand in an entry yourself. | Nobody scores high enough for the shortlist, and the comment says so. The problem becomes a student hackathon, and every verdict comes back to the same work item |
-| [Company, nobody on the list fits](https://moyu0717.github.io/industrybridge-platform/index.html?trial=company#jira) | Open `FAC-17`, add the label, then follow the bar at the bottom: **Let the agents look on the web**. Tick a company and press **Invite the ticked companies**. | Six agents search the web, read the companies' own websites, argue and score. Every company comes with a quote, an objection and a question to ask first. The Messenger writes the letter with that question in it; nothing is sent |
-| [Company, bids](https://moyu0717.github.io/industrybridge-platform/index.html?trial=company) | Open `CH001` under **My challenges**, press **Compare bids**, then accept one or send a counter-offer. | Three sealed bids scored against the brief, then a plan with milestones |
+| [Company, Jira bridge](https://moyu0717.github.io/industrybridge-ultra/index.html?trial=company#jira) | Open `FAC-15`, press **Add the label industrybridge**. Then follow the link in the shortlist comment and invite Dr. Lim. | Brief, shortlist and invitation arrive as comments on the work item |
+| [Company, a problem nobody fits](https://moyu0717.github.io/industrybridge-ultra/index.html?trial=company#jira) | Open `FAC-16` and add the label. Follow the bar at the bottom: **Open it to students**, check the text, add a prize if you like, publish. Then ask the AI jury, or switch to Student and hand in an entry yourself. | Nobody scores high enough for the shortlist, and the comment says so. The problem becomes a student hackathon, and every verdict comes back to the same work item |
+| [Company, nobody on the list fits](https://moyu0717.github.io/industrybridge-ultra/index.html?trial=company#jira) | Open `FAC-17`, add the label, then follow the bar at the bottom: **Let the agents look on the web**. Tick a company and press **Invite the ticked companies**. | Six agents search the web, read the companies' own websites, argue and score. Every company comes with a quote, an objection and a question to ask first. The Messenger writes the letter with that question in it; nothing is sent |
+| [Company, bids](https://moyu0717.github.io/industrybridge-ultra/index.html?trial=company) | Open `CH001` under **My challenges**, press **Compare bids**, then accept one or send a counter-offer. | Three sealed bids scored against the brief, then a plan with milestones |
 | Company, government money | In the same problem, scroll to **Government funding**. Switch between the bids, open a scheme, press **Write a draft**. | Nine Malaysian schemes checked against the company, the problem and the solver: what fits, whether it is open today, what the company still pays, and a first draft of the application |
 | Company, your own problem | **My challenges**, **Post a new problem**, write anything. | A live brief from the public AI router, usually within seconds |
-| [Organiser](https://moyu0717.github.io/industrybridge-platform/index.html?trial=organiser) | Open the draft in **Program plan** and create the program, add the dates in **Design & publish**, publish it. | One line becomes a hackathon that students can find and join |
+| [Organiser](https://moyu0717.github.io/industrybridge-ultra/index.html?trial=organiser) | Open the draft in **Program plan** and create the program, add the dates in **Design & publish**, publish it. | One line becomes a hackathon that students can find and join |
 | Organiser, judging | **Jury panel**, ask the AI jury about an entry. | Five judges who debate, with the dissent kept |
 | Organiser, poster | **Manage programs**, pick the Smart Factory Sprint, **Poster**. Choose a design and approve it. | The agents write the headline and draw backgrounds. Dates and prize come from the program |
-| [Student](https://moyu0717.github.io/industrybridge-platform/index.html?trial=student) | Open an event, register a team, walk into the **Meetup Hall**. In the workspace of the Smart Factory Sprint, open **Team** and let the agents find you one. | Four people who fit together, asked one by one, and time with a mentor |
-| [Expert](https://moyu0717.github.io/industrybridge-platform/index.html?trial=expert) or [solution company](https://moyu0717.github.io/industrybridge-platform/index.html?trial=partner) | Answer the counter-offer, open the new invitation and bid. Then **Price talks** and **My agent**. | Two agents bargained within limits neither side can see. Only a person can accept |
-| [Mentor](https://moyu0717.github.io/industrybridge-platform/index.html?trial=mentor) | Accept the invite, read an entry, offer a free hour. | A team books it and sends its question |
-| [Admin](https://moyu0717.github.io/industrybridge-platform/index.html?trial=admin) | Give somebody a role, publish or reject a competition found online, open **Agent runs**. | What still needs a person, and what every agent did |
+| [Student](https://moyu0717.github.io/industrybridge-ultra/index.html?trial=student) | Open an event, register a team, walk into the **Meetup Hall**. In the workspace of the Smart Factory Sprint, open **Team** and let the agents find you one. | Four people who fit together, asked one by one, and time with a mentor |
+| [Expert](https://moyu0717.github.io/industrybridge-ultra/index.html?trial=expert) or [solution company](https://moyu0717.github.io/industrybridge-ultra/index.html?trial=partner) | Answer the counter-offer, open the new invitation and bid. Then **Price talks** and **My agent**. | Two agents bargained within limits neither side can see. Only a person can accept |
+| [Mentor](https://moyu0717.github.io/industrybridge-ultra/index.html?trial=mentor) | Accept the invite, read an entry, offer a free hour. | A team books it and sends its question |
+| [Admin](https://moyu0717.github.io/industrybridge-ultra/index.html?trial=admin) | Give somebody a role, publish or reject a competition found online, open **Agent runs**. | What still needs a person, and what every agent did |
 
 **What happened** in the bottom bar lists every agent step, and says which answers were recorded and which are live.
 

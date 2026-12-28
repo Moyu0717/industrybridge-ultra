@@ -136,8 +136,9 @@
     if (!T.managed.find(x => x.id === T.mgCur)) T.mgCur = T.managed[0] ? T.managed[0].id : null;
     return T.managed;
   }
+  T.loadManaged = loadManaged; T.loadSponsors = loadSponsorsDB;
   async function loadSponsorsDB() {
-    await loadLibrary();
+    await Promise.all([loadLibrary(), loadManaged()]);
     const rows = await soft(db().from('sponsor_outreach').select('id,stage,contact,message,sponsor_id,program_id,sponsors(name),programs(name)').order('updated_at', { ascending: false }));
     OUTREACH.splice(0, OUTREACH.length, ...rows.map(r => ({ sp: r.sponsors ? r.sponsors.name : 'Sponsor', ev: r.programs ? r.programs.name : '', stage: STAGE_PAGE[r.stage] || 'todo', contact: r.contact || '', dbId: r.id })));
     try { renderOutreach(); } catch (e) { console.warn(e); }
@@ -156,7 +157,7 @@
     const s = spByKey(send.dataset.k), contact = ($('#sp-contact') || {}).value || '', message = ($('#sp-msg') || {}).value || '';
     await loadManaged();
     const prog = T.managed.find(x => x.id === T.mgCur);
-    if (!prog) { toast('Host a program first: outreach belongs to one of your programs.'); return; }
+    if (!prog) { toast('Create a program first: a sponsor is kept for one of your programs.'); return; }
     try {
       const sp = await q(db().from('sponsors').select('id').eq('name', s.n).maybeSingle(), 'Sponsor');
       if (!sp) throw new Error(`${s.n} is not in the sponsor list yet.`);

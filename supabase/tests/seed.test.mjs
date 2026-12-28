@@ -101,9 +101,9 @@ check('DX03 opted out, so Guardian can block it', !!(await one(`select 1 from op
 check('bids are not loaded yet (they wait until CH001 is receiving)', (await n(`select count(*) n from proposals`)) === 0);
 
 // library behind "one sentence → hackathon"
-check('13 past hackathons, 10 sponsors, 11 topics; H013 links to P006',
-  (await n(`select count(*) n from hackathon_library`)) === 13 && (await n(`select count(*) n from sponsors`)) === 10
-  && (await n(`select count(*) n from sponsor_topics`)) === 11
+check('133 past hackathons, 161 sponsors, 28 topics; H013 links to P006',
+  (await n(`select count(*) n from hackathon_library`)) === 133 && (await n(`select count(*) n from sponsors`)) === 161
+  && (await n(`select count(*) n from sponsor_topics`)) === 28
   && !!(await one(`select 1 from hackathon_library h join programs p on p.id = h.program_id where h.code = 'H013' and p.code = 'P006'`)));
 // the solvers-only files, for a database that is already in use
 const solverDir = path.join(here, '..', 'seed', 'solvers');

@@ -161,9 +161,19 @@ if (LIVE) {
   await page.locator('[data-plan]').first().click(); await page.click('#og-plan-create', { timeout: 15000 });
   await page.waitForSelector('text=Your draft is created', { timeout: 15000 });
   ok('organiser: the saved plan becomes a draft program', true);
-  await v.go('sponsors', '#sp-note a'); await page.waitForFunction(() => HACKATHON_ARCHIVE.length < 20);   // the rows of the database are in
+  const fits = page.locator('#og-sponsors .sp-item');
+  ok('organiser: the plan names sponsors that backed events like it', await fits.first().waitFor({ timeout: 8000 }).then(() => fits.count(), () => 0) >= 2 && await fits.first().locator('[data-sp-intro]').count() === 1, await page.locator('#og-sponsors').innerText());
+  await v.shot('plan-sponsors'); await fits.first().locator('[data-sp-why]').click(); ok('organiser: and says why', await fits.first().locator('.sp-why').isVisible());
+  await v.go('sponsors', '#sp-note a'); await page.waitForFunction(() => HACKATHON_ARCHIVE.some(a => a.id === 'ar-H003'));   // the rows of the database are in
   const past = await page.evaluate(() => HACKATHON_ARCHIVE.filter(a => !a.src || a.year < 2024 || /demo/i.test(a.title)).map(a => a.title));
   ok('organiser: the sponsor numbers count only real events from 2024 on', !past.length, past.join());
+  ok('organiser: all of the known events and sponsors are there', await page.evaluate(() => HACKATHON_ARCHIVE.length > 120 && spAll('All').length > 150), await page.innerText('#sp-note'));
+  await page.click('#view-sponsors [data-sp-open=maybank]'); await page.click('#modal-body [data-sp-intro]'); await page.waitForSelector('#sp-msg');
+  const letter = await page.inputValue('#sp-msg');
+  ok('organiser: the letter to a sponsor names the program and the organiser', letter.includes('Campus Canteen Zero Waste Hack') && !/undefined|Green Logistics/.test(letter), letter);
+  await page.fill('#sp-contact', 'the inbox they gave us'); await page.click('#sp-send');
+  await page.click('[data-tabs=sponsors] [data-tab=outreach]');
+  ok('organiser: a sponsor from the list is kept on the outreach board', await page.waitForSelector('[data-panel="sponsors:outreach"] >> text=Maybank', { timeout: 8000 }).then(() => true, () => false), await page.textContent('#toast'));
   const title = 'Campus Canteen Zero Waste Hack';
   await v.go('studio-design', `#details >> text=${title}`);
   await page.click('#publish-btn');

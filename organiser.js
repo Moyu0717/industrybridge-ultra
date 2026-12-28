@@ -59,7 +59,7 @@ button.og-row{width:100%;text-align:left;cursor:pointer;font:inherit;color:inher
 .og-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .og-form{display:grid;gap:12px}.og-form .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .og-msg{font-size:12.5px;margin:0;color:var(--muted)}.og-msg.bad{color:var(--bad)}.og-msg.ok{color:var(--ok)}
-.og-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.og-sec h3{font-size:14.5px;margin:0;display:flex;gap:8px;align-items:center}
+.og-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}#og-sponsors .sp-sug{padding:0;border:0}#og-sponsors .sp-item-foot{padding-left:0}.og-sec h3{font-size:14.5px;margin:0;display:flex;gap:8px;align-items:center}
 .og-sec p{margin:0;font-size:13.5px}
 .og-kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:13px;margin:0}.og-kv dt{color:var(--muted)}.og-kv dd{margin:0}
 .og-tags{display:flex;gap:6px;flex-wrap:wrap}.og-tags .badge{max-width:100%;height:auto;min-height:26px;padding-block:6px;line-height:1.3;white-space:normal;text-align:left}#og-ch,#og-jury{margin-top:16px}
@@ -195,10 +195,22 @@ button.og-row{width:100%;text-align:left;cursor:pointer;font:inherit;color:inher
     const create = p.challenge_id ? '<div class="og-acts"><a class="btn primary" href="#challenges">Back to the problem in My challenges</a></div>' : p.status === 'ready' && !p.program_id ? `<div class="og-acts"><button class="btn primary" id="og-plan-create">Create the draft program</button><span class="og-note">It stays a draft with empty dates and prize until you publish it.</span></div><p class="og-msg" id="og-plan-cmsg"></p>` : '';
     return `<div class="og-sec" style="margin-bottom:12px"><span class="og-note">Your line: “${esc(p.brief || '')}”</span>${top}${warn}${create}</div>
       <div class="og-grid"><div class="og-list">${box('plan', 'Plan', plan)}${box('milestones', 'Milestones', ms)}${box('rubric', 'Judging rubric', rb)}</div>
-      <div class="og-list">${box('poster_copy', 'Poster copy', pc)}${box('outreach', 'Outreach', ou)}${refs}</div></div>`;
+      <div class="og-list">${box('poster_copy', 'Poster copy', pc)}${box('outreach', 'Outreach', ou)}${pl ? '<section class="card panel og-sec" id="og-sponsors"></section>' : ''}${refs}</div></div>`;
+  }
+  // who has backed events like this one, from the public record: no AI, so it is here before the agents are done
+  async function planSponsors(p) {
+    const box = $('#og-sponsors'), pl = (p.draft || {}).plan; if (!box || !pl || !IB.staff) return;
+    if (p.program_id) IB.staff.mgCur = p.program_id;
+    const key = p.id + p.program_id;   // the page asks for the draft again and again while the agents write
+    if (!S.sponsors || S.sponsors.key !== key) S.sponsors = { key, got: IB.staff.loadSponsors() };
+    await S.sponsors.got;
+    if (!box.isConnected) return;
+    spPlan = { topics: planTopics([pl.program_name, pl.theme, (pl.tracks || []).join(' '), pl.objective].join(' ')), ready: !!p.program_id && !!IB.staff.managed.find(x => x.id === p.program_id) };
+    box.innerHTML = spSuggestHTML();
   }
   function wirePlan(p) {
     if (p.program_id) D.id = p.program_id;             // Design & publish opens on this draft
+    planSponsors(p);
     const b = $('#og-plan-create'); if (!b) return;
     b.onclick = async () => {
       busy(b, true, 'Creating…');
